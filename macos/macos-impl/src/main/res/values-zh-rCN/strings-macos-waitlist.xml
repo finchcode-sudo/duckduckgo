@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="macos_app">DuckDuckGo Mac 版</string>
+    <string name="macos_title">获取 DuckDuckGo Mac 版！</string>
+    <string name="macos_share_title">分享链接</string>
+    <string name="macos_description_text">DuckDuckGo Mac 版速度快，具备你期待的浏览器功能，还内置一流的隐私保护工具。\n\n请在 Mac 上访问：</string>
+    <string name="macos_description_link">duckduckgo.com/mac</string>
+    <string name="macos_share_text">准备好在 Mac 上私密浏览了吗？\n\n在 Mac 上访问此网址即可下载：\nhttps://duckduckgo.com/mac?origin=funnel_browser_android_settings</string>
+    <string name="macos_waitlist_windows_link">在找 Windows 版？</string>
+    <string name="macos_waitlist_footer">加入等候名单无需提供任何个人信息。我们用只保存在你设备上的时间戳记录你的排队位置，轮到你时会通知你。</string>
+</resources>

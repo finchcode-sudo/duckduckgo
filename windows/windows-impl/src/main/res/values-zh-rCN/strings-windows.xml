@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="windows_app">DuckDuckGo Windows 版</string>
+    <string name="windows_title">获取 DuckDuckGo Windows 版！</string>
+    <string name="windows_description">DuckDuckGo Windows 版提供更私密浏览所需的功能：私密搜索、跟踪器拦截、强制加密和 Cookie 弹窗拦截，更多一流保护功能即将推出。\n\n请在 Windows 电脑上访问：</string>
+    <string name="windows_description_link">duckduckgo.com/windows</string>
+    <string name="windows_share_title">分享链接</string>
+    <string name="windows_share_text">准备好在 Windows 上私密浏览了吗？\n\n在 Windows 电脑上访问此网址即可下载：\nhttps://duckduckgo.com/windows?origin=funnel_browser_android_settings</string>
+    <string name="windows_mac_link">在找 Mac 版？</string>
+</resources>

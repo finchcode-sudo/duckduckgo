@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="desktopAppPromotionToolbarTitle">获取桌面浏览器</string>
+    <string name="desktopAppPromotionTitle">在 Mac 和 Windows 上也能保护你的个人信息！</string>
+    <string name="desktopAppPromotionBody">要在 Mac 或 Windows 上下载 DuckDuckGo，请访问：</string>
+    <string name="desktopAppPromotionUrl">duckduckgo.com/browser</string>
+    <string name="desktopAppPromotionShareDownloadLink">分享下载链接</string>
+    <string name="desktopAppPromotionNoThanks">不用了</string>
+    <string name="desktopAppPromotionLinkCopied">链接已复制</string>
+</resources>

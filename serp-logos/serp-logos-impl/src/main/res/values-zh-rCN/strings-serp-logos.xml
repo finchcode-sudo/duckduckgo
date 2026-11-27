@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cdClose">关闭</string>
+    <string name="serpLogoSetAsFavourite">切换到此徽标</string>
+    <string name="serpLogoResetToDefault">重置搜索徽标</string>
+    <string name="serpLogoDiscoveryText">你发现了一个隐藏徽标！</string>
+</resources>

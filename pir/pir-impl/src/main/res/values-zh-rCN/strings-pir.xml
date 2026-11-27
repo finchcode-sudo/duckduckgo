@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pirTitle">在电脑上激活 DuckDuckGo 订阅以设置个人信息移除</string>
+    <string name="pirDescription">在 DuckDuckGo 桌面浏览器中，前往<b>设置 > 订阅 DuckDuckGo</b>，然后点击<b>我已有订阅</b>即可开始。</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dax_prompt_browser_comparison_title">浏览器对比</string>
+    <string name="dax_prompt_browser_comparison_close">关闭</string>
+    <string name="dax_prompt_browser_comparison_message_title">DuckDuckGo 拥有其他浏览器没有的保护功能。</string>
+    <string name="dax_prompt_browser_comparison_message_primary_button">用 DuckDuckGo 打开链接</string>
+    <string name="dax_prompt_browser_comparison_message_ghost_button">以后再说</string>
+    <string name="dax_prompt_browser_comparison_item1">默认私密搜索</string>
+    <string name="dax_prompt_browser_comparison_item2">拦截第三方跟踪器</string>
+    <string name="dax_prompt_browser_comparison_item3">拦截 Cookie 弹窗</string>
+    <string name="dax_prompt_browser_comparison_item4">拦截定向广告</string>
+</resources>
