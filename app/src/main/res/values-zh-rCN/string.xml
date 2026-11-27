@@ -1,0 +1,1007 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+  ~ Copyright (c) 2022 DuckDuckGo
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~     http://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  -->
+<!-- smartling.entity_escaping = false -->
+<!-- smartling.instruction_attributes = instruction -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="appName" translatable="false">DuckDuckGo</string>
+    <string name="appDescription" translatable="false">DuckDuckGo</string>
+    <string name="duckDuckGoLogoDescription">DuckDuckGo 标志</string>
+    <string name="duckDuckGoProtectionPrivacyPeaceTagLine">保护。隐私。安心。</string>
+    <string name="yes">是的</string>
+    <string name="no">不</string>
+    <string name="open">打开</string>
+    <string name="cancel">取消</string>
+
+    <!--Duck.ai contextual fire-->
+    <string name="duckAiChatDeletedSnackbar">聊天记录已删除</string>
+
+    <!-- Onboarding Activity -->
+    <string name="onboardingDefaultBrowserDescription">访问设置，即可每次都使用 DuckDuckGo 进行搜索和浏览。</string>
+    <string name="onboardingDefaultBrowserTitle">将 DuckDuckGo 设置为默认浏览器</string>
+
+    <!-- Default Browser -->
+    <string name="cannotLaunchDefaultAppSettings">无法启动默认应用程序设置屏幕</string>
+    <string name="setAsDefaultBrowser">设置为默认浏览器</string>
+    <string name="defaultBrowserMaybeLater">也许以后</string>
+    <string name="defaultBrowserDescriptionNoDefault">每次都能安心打开链接。</string>
+    <string name="defaultBrowserInstructions">选择 DuckDuckGo 并点击 <font color='#678fff'>总是</font>.</string>
+
+    <!-- Browser Activity -->
+    <string name="browserPopupMenu">浏览器菜单</string>
+    <string name="refresh">刷新</string>
+    <string name="back">后退</string>
+    <string name="forward">向前</string>
+
+    <string name="omnibarInputHint">搜索或输入网址</string>
+    <string name="clearButtonContentDescription">清除搜索输入</string>
+    <string name="no_compatible_third_party_app_installed">未安装兼容的应用程序</string>
+
+    <string name="addFavoriteMenuTitle">添加收藏</string>
+    <string name="removeFavoriteMenuTitle">移除收藏</string>
+    <string name="favoriteAddedMessage">已添加至收藏夹</string>
+    <string name="bookmarkAddedMessage">已添加书签</string>
+    <string name="downloadsMenuTitle">下载</string>
+    <string name="favoriteDeleteConfirmationMessage">已移除收藏</string>
+    <string name="fireproofDeleteConfirmationMessage">防火材料已拆除</string>
+    <string name="privacyProtectionEnabledConfirmationMessage" instruction="Placeholder is a website">已为 %1$s 启用隐私保护</string>
+    <string name="privacyProtectionDisabledConfirmationMessage" instruction="Placeholder is a website">%1$s 的隐私保护已禁用</string>
+    <string name="undoSnackbarAction">撤销</string>
+    <!-- Trackers blocked animation-->
+    <plurals name="trackersBlockedAnimationMessage" tools:ignore="ImpliedQuantity">
+        <item quantity="one" instruction="This sentence is preceded by a number greater than zero, i.e. 1 Tracker Blocked">追踪器已屏蔽</item>
+        <item quantity="other" instruction="This sentence is preceded by a number greater than zero, i.e. 5 Trackers Blocked">追踪器已屏蔽</item>
+    </plurals>
+
+    <!-- Downloading files -->
+    <string name="downloadImage">下载图片</string>
+    <string name="permissionRequiredToDownload">下载需要存储权限</string>
+
+    <!-- Sharing options -->
+    <string name="options">选项</string>
+    <string name="shareLink">分享链接</string>
+    <string name="copyUrl">复制链接地址</string>
+    <string name="urlCopiedToClipboard">URL 已复制到剪贴板</string>
+
+    <!-- Find in page -->
+    <string name="nextSearchTermDescription">查找下一个</string>
+    <string name="previousSearchTermDescription">查找上一个</string>
+    <string name="closeFindInPageButtonDescription">关闭页面视图中的查找</string>
+    <string name="findInPageHint">在页面中查找</string>
+    <string name="findInPageMatches" translatable="false">%1$d/%2$d</string>
+
+    <!-- AutoComplete Suggestions -->
+    <string name="editQueryBeforeSubmitting">搜索前请先编辑查询语句</string>
+    <string name="autocompleteRemoveItemTitle">删除搜索建议？</string>
+    <string name="autocompleteRemoveItemCancel">取消</string>
+    <string name="autocompleteRemoveItemRemove">消除</string>
+    <string name="autocompleteSwitchToTab" instruction="Placeholder is a website">切换到 Tab 键 · %1$s</string>
+
+    <!-- Opening external apps -->
+    <string name="openExternalApp">打开外部应用程序</string>
+    <string name="launchingExternalApp">在其他应用中打开</string>
+    <string name="confirmOpenExternalApp">您是否要离开 DuckDuckGo 以查看此内容？</string>
+    <string name="unableToOpenLink">无法打开此类链接</string>
+
+    <!-- Tabs -->
+    <string name="homeTab" translatable="false">DuckDuckGo</string>
+    <string name="tabActivityTitle">标签页</string>
+    <string name="tabsMenuItem">标签页</string>
+    <string name="newTabMenuItem">新标签页</string>
+    <string name="openInNewTab">在新标签页中打开</string>
+    <string name="openInNewBackgroundTab">在后台标签页中打开</string>
+    <string name="openImageInNewTab">在后台标签页中打开图像</string>
+    <string name="faviconContentDescription">网站图标</string>
+    <string name="closeContentDescription">关闭</string>
+    <string name="closeAllTabsMenuItem">关闭所有标签页</string>
+    <string name="closeTab">关闭标签页</string>
+    <string name="tabClosed">标签页已关闭</string>
+    <string name="tabClosedUndo">撤销</string>
+    <string name="downloadsMenuItemTitle">下载</string>
+    <string name="tabSwitcherListViewMenu">列表视图</string>
+    <string name="tabSwitcherGridViewMenu">网格视图</string>
+
+    <!--Tab Switcher Animation-->
+    <string name="trackersBlockedInTheLast7days" instruction="Placeholder is the number of trackers blocked > 1">&lt;b&gt;%1$s 追踪器已屏蔽 &lt;/b&gt;过去7天</string>
+    <string name="trackersBlocked" instruction="Placeholder is the number of trackers blocked">&lt;b&gt;%1$s 追踪器已屏蔽 &lt;/b&gt;</string>
+    <string name="inTheLast7Days">过去7天</string>
+
+    <!-- Fire -->
+    <string name="fireMenu">清晰数据</string>
+    <string name="fireClearAll">删除标签和数据</string>
+    <string name="fireCancel">取消</string>
+    <string name="fireDataCleared">数据已清除</string>
+
+    <!-- Settings Activity -->
+    <string name="settingsActivityTitle">设置</string>
+    <string name="settingsMenuItemTitle">设置</string>
+    <string name="settingsHeadingProtections">保护措施</string>
+    <string name="settingsHeadingAppearance">外貌</string>
+    <string name="settingsWhatsNew">什么是新的</string>
+    <string name="settingsHeadingAbout">关于</string>
+    <string name="settingsAboutDuckduckgo">关于 DuckDuckGo</string>
+    <string name="settingsVersion">版本</string>
+    <string name="leaveFeedback">分享反馈</string>
+    <string name="leaveFeedbackNew">发送反馈</string>
+    <string name="settingsEmailProtectionTitle">电子邮件保护</string>
+    <string name="settingsHeadingNextSteps">后续步骤</string>
+    <string name="settingsNextStepsHideItem">隐藏</string>
+    <string name="settingsLightTheme">光</string>
+    <string name="settingsTheme">主题</string>
+    <string name="settingsDarkTheme">黑暗的</string>
+    <string name="settingsSystemTheme">系统默认设置</string>
+    <string name="settingsThemeDialogSave">设置主题</string>
+    <string name="settingsTitleAppLinks">在应用中打开链接</string>
+    <string name="settingsTitleAppLinksDialog">在应用中打开链接</string>
+    <string name="settingsAppLinksAskEveryTime">每次都要问</string>
+    <string name="settingsAppLinksAlways">总是</string>
+    <string name="settingsAppLinksNever">绝不</string>
+    <string name="settingsTitleNotifications">通知</string>
+    <string name="settingsSubtitleNotificationsDisabled">已禁用</string>
+    <string name="settingsSubtitleNotificationsEnabled">已启用</string>
+    <string name="settingsDefaultBrowserTitle">默认浏览器</string>
+    <string name="settingsPrivateSearchTitle">私人搜索</string>
+    <string name="settingsGeneral" instruction="List item for general settings">一般的</string>
+    <string name="settingsWebTrackingProtectionTitle">网络跟踪保护</string>
+    <string name="settingsHeadingMainSettings">其他设置</string>
+    <string name="settingsPermissionsSetting">权限</string>
+    <string name="settingsSyncSetting">同步 &amp; 备份</string>
+    <string name="settingsDataClearing">数据清除</string>
+    <string name="settingsAddWidget">将小部件添加到主屏幕</string>
+    <string name="settingsAddressBarPosition">设置地址栏位置</string>
+    <string name="settingsEnableVoiceSearch">启用私人语音搜索</string>
+    <string name="settingsDDGOnOtherPlatforms">DuckDuckGo 在其他平台上的应用</string>
+    <string name="settingsDuckAi">人工智能功能</string>
+
+    <!-- Private Search -->
+    <string name="privateSearchActivityTitle">私人搜索</string>
+    <string name="privateSearchDescription">DuckDuckGo 私密搜索是您的默认搜索引擎，因此您可以搜索网络而不会被跟踪。</string>
+    <string name="privateSearchMoreSearchSettingsPrimaryText">更多搜索设置</string>
+    <string name="privateSearchMoreSearchSettingsSecondaryText">自定义搜索语言、地区等</string>
+    <string name="privateSearchMoreSearchSettingsTitle">更多搜索设置</string>
+    <string name="privateSearchAutocompleteToggle">搜索建议</string>
+    <string name="privateSearchAutocompleteHint">输入时显示搜索建议，包括您的书签。所有搜索均保密。</string>
+    <string name="privateSearchAutocompleteRecentlyVisitedSitesToggle">最近访问过的网站</string>
+    <string name="privateSearchAutocompleteRecentlyVisitedSitesHint">在搜索结果中显示最近访问过的网站。最近访问过的网站属于隐私信息，仅存储在您的设备上，您可以使用“开机”按钮清除这些信息。</string>
+    <string name="privateSearchChatSuggestionsToggle">聊天建议</string>
+    <string name="privateSearchAutocompleteHintWithChatSuggestions">在搜索栏中输入内容时，系统会根据您的历史记录、书签以及（可选）Duck.ai 聊天记录显示搜索建议。所有搜索均私密进行。</string>
+
+    <!-- General Settings -->
+    <string name="generalSettingsActivityTitle" instruction="Title of the general settings screen">一般的</string>
+
+    <!-- Web Tracking Protection -->
+    <string name="webTrackingProtectionActivityTitle">网络跟踪保护</string>
+    <string name="webTrackingProtectionLearnMoreTitle">网络跟踪保护</string>
+    <string name="webTrackingProtectionTitle">网络跟踪保护</string>
+    <string name="webTrackingProtectionExplanationDescription"><![CDATA[The DuckDuckGo browser provides tracking protections, which are always active.\n<a href="">了解更多</a>]]></string>
+    <string name="webTrackingProtectionExplanationTitle">我们如何保护您</string>
+    <string name="webTrackingProtectionThirdPartyTrackersTitle">阻止第三方追踪器</string>
+    <string name="webTrackingProtectionThirdPartyTrackersDescription">通过阻止第三方跟踪器加载，帮助阻止第三方 cookie 跟踪您在不同网站之间的活动。</string>
+    <string name="webTrackingProtectionTargetedAdsTitle">屏蔽定向广告</string>
+    <string name="webTrackingProtectionTargetedAdsDescription">在侵入式跟踪器加载之前将其阻止，从而有效消除依赖跟踪的广告。</string>
+    <string name="webTrackingProtectionFingerprintTrackingTitle">防止指纹追踪</string>
+    <string name="webTrackingProtectionFingerprintTrackingDescription">帮助阻止跟踪公司获取有关您的浏览器和设备的唯一标识符，这些标识符用于在网络上跟踪您。</string>
+    <string name="webTrackingProtectionLinkTrackingTitle">阻止链接跟踪</string>
+    <string name="webTrackingProtectionLinkTrackingDescription">移除链接中的跟踪参数，以防止第三方跟踪您在不同网站上的行为。</string>
+    <string name="webTrackingProtectionReferrerTrackingTitle">防止引荐来源跟踪</string>
+    <string name="webTrackingProtectionReferrerTrackingDescription">有助于阻止公司识别您最后访问的网站。</string>
+    <string name="webTrackingProtectionFirstPartyCookiesTitle">第一方 Cookie 过期</string>
+    <string name="webTrackingProtectionFirstPartyCookiesDescription">第一方 cookie 会在 30 天后自动过期，确保网站在您退出登录后无法无限期地跟踪您。</string>
+    <string name="webTrackingProtectionDnsCnameCloakingTitle">防止 DNS CNAME 伪装</string>
+    <string name="webTrackingProtectionDnsCnameCloakingDescription">有助于阻止试图通过 DNS 伪装成网站内容的第三方跟踪器。</string>
+    <string name="webTrackingProtectionGoogleAmpTrackingTitle">阻止谷歌的AMP跟踪</string>
+    <string name="webTrackingProtectionGoogleAmpTrackingDescription">将 Google AMP 链接替换为原始发布商的网站链接。</string>
+    <string name="webTrackingProtectionGoogleSigninPopupsTitle">阻止谷歌的登录弹窗</string>
+    <string name="webTrackingProtectionGoogleSigninPopupsDescription">阻止在非谷歌拥有的网站上弹出谷歌登录窗口。</string>
+    <string name="webTrackingProtectionGlobalPrivacyControlTitle">全球隐私控制</string>
+    <string name="webTrackingProtectionGlobalPrivacyControlDescription">代表您表达选择退出权，告诉网站不要出售或分享您的个人信息。</string>
+
+    <!-- Get Desktop Browser -->
+    <string name="getDesktopBrowserSettingItemTitle">获取桌面浏览器</string>
+    <string name="getDesktopBrowserSettingItemSubtitleTitle">适用于 Mac 和 Windows 的 DuckDuckGo</string>
+    <string name="getDesktopBrowserHideItem">隐藏</string>
+
+    <!-- Cookie Pop-Up Protection -->
+    <string name="cookiePopupProtectionTitle">Cookie 弹出窗口保护</string>
+
+    <!-- Fire Button -->
+    <string name="dataClearingActivityTitle">数据清除</string>
+    <string name="dataClearingDescription">删除数据有助于保护您的在线隐私。您可以使用“删除”按钮手动删除数据，或设置自动删除。</string>
+    <plurals name="dataClearingExcludedSites" tools:ignore="ImpliedQuantity">
+        <item quantity="one">1 个地点不参与清理</item>
+        <item quantity="other" instruction="Placeholder is the number of sites excluded">%1$d 个站点被排除在清理范围之外</item>
+    </plurals>
+    <string name="dataClearingAutomaticClearingOn">在</string>
+    <string name="dataClearingAutomaticClearingOff">离开</string>
+    <string name="dataClearingClearBrowsingData">清除浏览数据</string>
+    <string name="dataClearingAutomaticDataClearing">自动删除数据</string>
+    <string name="dataClearingAutomaticallyClearDataToggle">自动删除数据</string>
+    <string name="dataClearingAutomaticTabsOptionDescription">关闭所有打开的标签页。</string>
+    <string name="dataClearingAutomaticDataOptionDescription">删除所有网站数据，包括访问过的网站。可能会导致您退出帐户。</string>
+    <string name="dataClearingAutomaticChatsOptionDescription">删除所有聊天记录，包括置顶聊天记录。</string>
+
+    <!-- Fire Dialog Granular Options -->
+    <string name="dataClearingOptionTabs">标签页</string>
+    <string name="dataClearingOptionData">Cookie 和网站数据</string>
+    <string name="dataClearingDuckAiChats">Duck.ai聊天</string>
+
+    <!-- Single tab burning -->
+    <string name="singleTabFireDialogTitle">删除标签页和网站数据？</string>
+    <string name="singleTabFireDialogTitleWithChats">删除标签页、网站数据和聊天记录？</string>
+    <string name="singleTabFireDialogDeleteAll">全部删除</string>
+    <string name="singleTabFireDialogDeleteThisTab">删除此标签页</string>
+    <string name="singleTabFireDialogDeleteChat">删除聊天记录</string>
+    <string name="singleTabFireDialogDeleteChats">删除聊天记录</string>
+    <string name="singleTabFireDialogTitleDuckAi">删除这条聊天记录？</string>
+    <string name="singleTabFireDialogSubtitleSiteData">删除网站数据可能会导致您退出帐户。</string>
+    <string name="singleTabFireDialogSubtitleDownloads">这将取消正在进行的下载。</string>
+    <plurals name="tabsClearedSnackbarMessage">
+        <item quantity="one" instruction="Placeholder is the number of tabs deleted, e.g. 1 tab and its data deleted">%1$d 标签页及其数据已删除</item>
+        <item quantity="other" instruction="Placeholder is the number of tabs deleted, e.g. 3 tabs and their data deleted">%1$d 标签页及其数据已删除</item>
+    </plurals>
+    <string name="singleTabFireDialogClearNotSupportedSnackbar">网站数据无法删除。请更新 WebView。</string>
+    <string name="singleTabFireDialogClearErrorSnackbar">由于错误，网站数据无法删除。</string>
+
+    <!-- Permissions -->
+    <string name="permissionsActivityTitle">权限</string>
+    <string name="permissionsGeneralPermissionsTitle" instruction="Section header on the Permissions settings screen, above the Notifications and Open Links in Apps settings">通用权限</string>
+
+    <!-- Appearance -->
+    <string name="appearanceActivityTitle">外貌</string>
+    <string name="settingsShowFullUrlTitle">显示完整网站地址</string>
+
+    <!-- Settings - Automatically clearing data -->
+    <string name="settingsAutomaticallyClearingDialogSave">节省</string>
+    <string name="settingsAutomaticallyClearWhatDialogTitle">自动清除…</string>
+    <string name="settingsAutomaticallyClearWhatOptionNone">没有任何</string>
+    <string name="settingsAutomaticallyClearWhatOptionTabs">标签页</string>
+    <string name="settingsAutomaticallyClearWhatOptionTabsAndData">表格和数据</string>
+    <string name="settingsAutomaticallyClearWhatOptionTabsAndDataAndChats">标签页、数据和 Duck.ai 聊天记录</string>
+
+    <string name="settingsAutomaticallyClearWhen">删除开启…</string>
+    <string name="settingsAutomaticallyClearWhenDialogTitle">删除于…</string>
+    <string name="settingsAutomaticallyClearWhenAppExitOnly">仅退出应用程序</string>
+    <string name="settingsAutomaticallyClearWhenAppExit5Seconds">应用退出，5 秒无活动。</string>
+    <string name="settingsAutomaticallyClearWhenAppExit5Minutes">应用退出，5 分钟无活动</string>
+    <string name="settingsAutomaticallyClearWhenAppExit15Minutes">应用退出，15 分钟未活动</string>
+    <string name="settingsAutomaticallyClearWhenAppExit30Minutes">应用退出，30 分钟未活动</string>
+    <string name="settingsAutomaticallyClearWhenAppExit60Minutes">应用已退出，1 小时未活动</string>
+    <string name="settingsClearAiDataTitle">删除 Duck.ai 聊天记录</string>
+    <string name="settingsClearAiDataDeleteMessage">按下“开火按钮”还会删除 Duck.ai 的历史记录，包括置顶的聊天记录。</string>
+    <!-- About Activity -->
+    <string name="aboutActivityTitle">关于 DuckDuckGo</string>
+    <string name="aboutActivityTitleNew">关于</string>
+    <string name="aboutHeaderNewTagLine">保护。隐私。安心。</string>
+    <string name="aboutDescriptionBrandUpdate2025">欢迎来到鸭子阵营！\n\nDuckDuckGo 是一家独立的在线保护公司，致力于帮助所有想要重新掌控个人信息的用户。\n\n我们相信，保护您的个人信息免受黑客、诈骗犯和侵犯隐私公司侵害的最佳方法是阻止他们收集您的信息。这就是为什么数百万人选择使用 DuckDuckGo 的原因。 <annotation type="chart_comparison">选择 DuckDuckGo 而不是 Chrome 和其他浏览器。</annotation>方便您在线搜索和浏览。我们内置的搜索引擎类似于谷歌，但绝不会追踪您的搜索记录。此外，我们的浏览保护功能，例如广告追踪器拦截和 Cookie 拦截，可以帮助阻止其他公司收集您的数据。对了，我们的浏览器是免费的——我们通过以下方式盈利： <annotation type="privacy_respecting_ads">尊重隐私的搜索广告</annotation>而不是通过滥用您的数据。\n\n此外，我们还提供 <annotation type="ppro_help_page">DuckDuckGo订阅</annotation>已集成到我们的浏览器中。订阅用户可通过快速简便的方式获得更多隐私保护。 <annotation type="vpn_help_page">VPN</annotation>它有助于保护您的在线活动，让您能够访问我们私密人工智能聊天服务 Duck.ai 中的高级人工智能模型，该服务可以查找并删除您在寻人网站上的个人信息，并在您的身份被盗时恢复您的身份。\n\n使用这款专为数据保护而非数据收集而设计的浏览器，重新掌控您的个人信息。</string>
+    <string name="no_suggestions">暂无建议</string>
+
+    <!-- Broken Site Activity -->
+
+
+    <string name="brokenSiteProtectionsOn">保护措施是 <b>在</b>本网站</string>
+    <string name="brokenSiteProtectionsOff">保护措施是 <b>离开</b>本网站</string>
+    <string name="brokenSiteProtectionsOnBannerMessage">关闭保护功能或许会有帮助。</string>
+
+    <!-- Widget -->
+    <string name="searchWidgetTextHint">搜索 DuckDuckGo</string>
+
+    <!-- Favorites widget -->
+    <string name="addFavoriteMenuTitleHighlighted">👋 添加收藏</string>
+    <string name="widgetConfigurationTitleText">选择主题</string>
+    <string name="widgetConfigurationSystemThemeOption">系统默认设置</string>
+    <string name="widgetConfigurationLightThemeOption">光</string>
+    <string name="widgetConfigurationDarkThemeOption">黑暗的</string>
+    <string name="widgetConfigurationAddWidgetOption">添加小部件</string>
+    <string name="searchWidgetEmtpyFavoritesHint">尚未添加收藏夹</string>
+    <string name="searchWidgetEmtpyFavoritesCta">添加收藏</string>
+    <string name="widgetConfigurationActivityTitle">小部件配置</string>
+    <string name="favoritesWidgetLabel">搜索和收藏夹</string>
+    <string name="searchWidgetLabel">搜索和 Duck.ai</string>
+
+    <!-- Home Screen Shortcuts -->
+
+    <string name="shortcutAddedText" instruction="Placeholder is the name of a website">成功！%1$s 已添加到您的主屏幕。</string>
+
+    <!-- User Survey -->
+    <string name="surveyCtaTitle">请帮助我们改进应用！</string>
+    <string name="surveyCtaDescription">请填写我们的简短调查问卷，分享您的反馈意见。</string>
+    <string name="surveyCtaLaunchButton">参与调查</string>
+    <string name="surveyCtaDismissButton">不，谢谢</string>
+    <string name="surveyActivityTitle">用户调查</string>
+    <string name="surveyTitle">DuckDuckGo 调查</string>
+    <string name="surveyDismissContentDescription">驳回调查</string>
+    <string name="surveyLoadingErrorTitle">哦不！</string>
+    <string name="surveyLoadingErrorText">我们的调查问卷目前无法加载。\n请稍后再试。</string>
+
+    <!-- Add widget -->
+    <string name="addWidgetInstructionsActivityTitle">添加小部件</string>
+    <string name="addWidgetInstruction1Label">1</string>
+    <string name="addWidgetInstruction1">长按主屏幕，然后打开小部件菜单。</string>
+    <string name="addWidgetInstruction2Label">2</string>
+    <string name="addWidgetInstruction2">找到 DuckDuckGo 小部件。</string>
+    <string name="addWidgetInstruction3Label">3</string>
+    <string name="addWidgetInstruction3">将小部件拖到您的主屏幕。</string>
+    <string name="addWidgetInstructionsButtonGoHome">返回主屏幕</string>
+    <string name="addWidgetInstructionsButtonClose">关闭</string>
+
+    <!-- App Enjoyment / Rating / Feedback -->
+    <string name="appEnjoymentDialogTitle">喜欢DuckDuckGo吗？</string>
+    <string name="appEnjoymentDialogMessage">我们很想知道您的想法。</string>
+    <string name="appEnjoymentDialogPositiveButton">我喜欢它</string>
+    <string name="appEnjoymentDialogNegativeButton">它需要改进</string>
+
+    <string name="rateAppDialogTitle">给应用评分</string>
+    <string name="rateAppDialogMessage">您的反馈对我们非常重要。请留下评论，分享您的喜爱。</string>
+    <string name="rateAppDialogPositiveButton">评分应用</string>
+    <string name="rateAppDialogNegativeButton" translatable="false">@string/noThanks</string>
+
+    <string name="giveFeedbackDialogTitle">听到这个消息我们感到很遗憾。</string>
+    <string name="giveFeedbackDialogMessage">请告诉我们如何才能改进这款应用，以便更好地为您服务。</string>
+    <string name="giveFeedbackDialogPositiveButton">分享反馈</string>
+    <string name="giveFeedbackDialogNegativeButton" translatable="false">@string/noThanks</string>
+
+    <string name="noThanks">不，谢谢</string>
+
+    <!-- Notification Channel Names -->
+    <string name="notificationChannelTutorials">教程</string>
+
+    <!-- Clear Notification -->
+    <string name="clearNotificationTitle">数据清除设置为手动</string>
+    <string name="clearNotificationDescription">自定义 DuckDuckGo，使其在每次会话结束后自动清除浏览数据。</string>
+
+    <!-- Privacy Protection Notification -->
+    <string name="privacyProtectionNotificationDefaultTitle">我们会保护您的隐私</string>
+    <string name="privacyProtectionNotificationReportTitle">您的隐私报告</string>
+    <string name="privacyProtectionNotificationDefaultDescription">使用 DuckDuckGo 应用可以通过阻止追踪器和加密连接来保护您的数据。</string>
+    <string name="privacyProtectionNotificationUpgadeDescription" instruction="Placeholder is a the number of connections we have protected">您在使用 DuckDuckGo 时，通过保护 %1$d  个未加密的连接来保护您的数据。</string>
+    <string name="privacyProtectionNotificationTrackerDescription" instruction="Placeholder is the numer of trackers blocked">您在使用 DuckDuckGo 时通过阻止 %1$d 跟踪器保护了您的数据。</string>
+    <string name="privacyProtectionNotificationBothDescription" instruction="%1$d is the number of trackers blocked and %2$d is the number of unencrypted connections">您在使用 DuckDuckGo 时，通过阻止 %1$d 跟踪器和保护 %2$d 未加密连接来保护您的数据。</string>
+    <string name="privacyProtectionNotificationLaunchButton">简历浏览</string>
+
+    <!-- Authentication -->
+    <string name="authenticationDialogTitle">登入</string>
+    <string name="authenticationDialogMessage" instruction="Placeholder is the name of a website">%1$s 需要用户名和密码。</string>
+    <string name="authenticationDialogPositiveButton">登入</string>
+    <string name="authenticationDialogNegativeButton">取消</string>
+    <string name="authenticationDialogUsernameHint">用户名</string>
+    <string name="authenticationDialogPasswordHint">密码</string>
+
+    <!-- User-facing label for when a user selects text and might want to search for that text -->
+    <string name="systemTextSearchMessage">搜索 DuckDuckGo</string>
+
+    <!-- Webview Recovery -->
+    <string name="crashedWebViewErrorMessage">“网页无法显示。”</string>
+    <string name="crashedWebViewErrorAction">重新加载</string>
+
+    <!-- System Search-->
+    <string name="systemSearchAppNotFound">找不到应用程序</string>
+    <string name="systemSearchOnboardingThanks">感谢您选择 DuckDuckGo！使用我们的浏览器可以帮助您免受黑客、诈骗犯和贪婪公司的数据侵害。</string>
+    <string name="systemSearchOnboardingFeaturesIntroText">DuckDuckGo 应用也：</string>
+    <string name="systemSearchOnboardingFeatureOneText">屏蔽不安全的追踪器。</string>
+    <string name="systemSearchOnboardingFeatureTwoText">强制网站加密。</string>
+    <string name="systemSearchOnboardingFeatureThreeText">一键清除数据。</string>
+    <string name="systemSearchOnboardingButtonMore">显示更多</string>
+    <string name="systemSearchOnboardingButtonLess">隐藏</string>
+    <string name="systemSearchOnboardingButtonOk">知道了</string>
+
+    <!-- Dax Dialog -->
+    <string name="daxDialogHighFive">击掌！</string>
+    <string name="daxDialogGotIt">知道了</string>
+
+    <!-- AppTP Retention Experiment Dax Dialog -->
+    <string name="daxDialogAppTpRetentionText"><![CDATA[You\'re now blocking trackers across the web 🎉<br/><br/>即使您未使用手机，我也可以屏蔽隐藏在其他应用程序中的追踪器。]]></string>
+    <string name="daxDialogAppTpRetentionPrimaryButtonText">启用应用跟踪保护</string>
+    <string name="daxDialogAppTpRetentionSecondaryButtonText">现在不要</string>
+
+    <!-- New Onboarding Experience -->
+    <string name="onboardingWelcomeTitle">欢迎使用 DuckDuckGo！</string>
+    <string name="onboardingDaxText"><![CDATA[The Internet can be kinda creepy.<br/><br/>别担心！私密搜索和浏览比你想象的要容易得多。]]></string>
+    <string name="onboardingLetsDoItButton">我们开始做吧！</string>
+    <string name="daxNonSerpCtaText"><![CDATA[As you tap and scroll, I\'ll block pesky trackers. <br/><br/>请继续浏览！]]></string>
+    <string name="daxMainNetworkCtaText" instruction="%1$s is the name of a company, %2$s is the website where the tracking is happening, %3$s is the name of the company showing in %1$s">注意！我无法阻止 %1$s  查看您在 %2$s 上的活动。 &lt;br/&gt;&lt;br/&gt;但是，如果您与我一起浏览，我可以通过屏蔽许多其他网站上的跟踪器来减少 %3$s  对您整体的了解。</string>
+    <string name="daxMainNetworkOwnedCtaText" instruction="%1$s is the name of a company, %2$s is the website where the tracking is happening, %3$s is the name of the company showing in %1$s">注意！由于 %1$s  拥有 %2$s，我无法阻止他们看到您在这里的活动。&lt;br/&gt;&lt;br/&gt;但是，如果您与我一起浏览，我可以通过屏蔽许多其他网站上的跟踪器来减少 %3$s  对您整体的了解。</string>
+
+    <!-- Download Confirmation -->
+    <string name="downloadConfirmationSaveFileTitle" instruction="Placeholder is the name of a file">保存 %1$s</string>
+    <string name="downloadConfirmationKeepBothFilesText">保留两者</string>
+    <string name="downloadConfirmationReplaceOldFileText">代替</string>
+    <string name="downloadConfirmationOpenFileText">打开</string>
+    <string name="downloadConfirmationUnableToOpenFileText">无法打开文件</string>
+    <string name="downloadConfirmationUnableToDeleteFileText">无法删除旧文件</string>
+
+    <!-- Change Icon Activity -->
+    <string name="changeIconActivityTitle">应用图标</string>
+    <string name="changeIconCtaLabel">应用图标</string>
+    <string name="changeIconCtaAccept">申请</string>
+    <string name="changeIconCtaCancel">取消</string>
+    <string name="changeIconDialogTitle">应用新图标？</string>
+    <string name="changeIconDialogMessage">应用可能会暂时关闭以应用更改。欣赏完帅气的新头像后再回来吧。</string>
+
+    <!-- New dashboard / menu buttons -->
+    <string name="manageAllowlist">未受保护的站点</string>
+    <string name="reportBrokenSite">报告网站故障</string>
+
+    <!-- Dialogs -->
+    <string name="dialogAddTitle">添加</string>
+    <string name="dialogEditTitle">编辑</string>
+    <string name="dialogSaveAction">节省</string>
+
+    <!-- Allowlist -->
+    <string name="allowlistActivityTitle">未受保护的站点</string>
+    <string name="allowlistEntryOverflowContentDescription" instruction="Placeholder is a website">针对未受保护站点的更多选项 %1$s</string>
+    <string name="allowlistEntryDeleteConfirmMessage" instruction="Placeholder is a website">您确定要删除吗？ &lt;b>%1$s&lt;来自未受保护的站点？</string>
+    <string name="allowlistExplanation">这些网站不会启用隐私保护功能。</string>
+    <string name="allowlistNoEntries">所有网站均已启用隐私保护功能</string>
+    <string name="allowlistDomainHint">www.example.com</string>
+    <string name="allowlistFormatError">请输入域名，例如 <b>example.com</b>再试一次</string>
+
+    <!-- Settings -->
+    <string name="settingsPrivacyProtectionAllowlist">未受保护的站点</string>
+
+    <!-- Fireproof websites -->
+    <string name="fireproofWebsitesActivityTitle">防火场所</string>
+    <string name="settingsFireproofWebsites">防火场所</string>
+    <string name="fireproofWebsiteMenuTitleAdd">防火措施</string>
+    <string name="fireproofWebsiteSnackbarConfirmation" instruction="Placeholder is a website">&lt;b>%1$s&lt;现在是防火的</string>
+    <string name="fireproofWebsiteSnackbarAction">撤销</string>
+    <string name="fireproofWebsiteDeleteConfirmMessage" instruction="Placeholder is a website">您确定要删除吗？ &lt;b>%1$s&lt;/b>?</string>
+    <string name="fireproofWebsiteFeatureDescription">网站依靠 Cookie 来保持您的登录状态。当您使用 Fireproof 保护网站时，Cookie 不会被删除，即使您使用 Fire 按钮，您仍将保持登录状态。我们仍然会屏蔽 Fireproof 网站上的第三方追踪器。</string>
+    <string name="fireproofWebsiteOverflowContentDescription" instruction="Placeholder is a website">更多防火网站选项 %1$s</string>
+    <string name="fireproofWebsiteLoginDialogTitle" instruction="Placeholder is a website">您想对 %1$s 进行防火处理吗？</string>
+    <string name="fireproofWebsiteLoginDialogDescription">启用此网站的防火功能后，即使使用“开火”按钮，您仍将保持登录状态。</string>
+    <string name="fireproofWebsiteLoginDialogPositive">防火</string>
+    <string name="fireproofWebsiteLoginDialogNegative">现在不要</string>
+    <string name="fireproofWebsiteItemsSectionTitle">防火场所</string>
+    <string name="fireproofWebsiteEmptyListHint">目前还没有防火场所</string>
+    <string name="fireproofWebsiteSettingSelectionTitle">登录时的防火网站</string>
+    <string name="fireproofWebsiteRemoveAllConfirmation">所有工地的防火措施均已拆除</string>
+    <string name="fireproofWebsiteRemovalConfirmation" instruction="Placeholder is a website">已移除防火材料 &lt;b>%1$s&lt;/b></string>
+    <string name="fireproofWebsiteSettingsSelectionDialogAskEveryTime">每次都要问</string>
+    <string name="fireproofWebsiteSettingsSelectionDialogAlways">总是</string>
+    <string name="fireproofWebsiteSettingsSelectionDialogNever">绝不</string>
+    <string name="disableLoginDetectionDialogTitle">登录网站时禁用防火提醒？</string>
+    <string name="disableLoginDetectionDialogDescription">您可以在“设置”中随时更改此偏好设置。</string>
+    <string name="disableLoginDetectionDialogPositive">禁用</string>
+    <string name="disableLoginDetectionDialogNegative">取消</string>
+    <string name="automaticFireproofWebsiteLoginDialogTitle">登录时自动启用防火网站？</string>
+    <string name="automaticFireproofWebsiteLoginDialogDescription">启用防火功能后，您在使用防火按钮后仍将保持登录状态。您随时可以在“设置”中更改此设置。</string>
+    <string name="automaticFireproofWebsiteLoginDialogFirstOption">始终防火</string>
+    <string name="automaticFireproofWebsiteLoginDialogSecondOption">保护此网站防火</string>
+    <string name="automaticFireproofWebsiteLoginDialogThirdOption">现在不要</string>
+
+
+    <!-- Fire Animation settings -->
+    <string name="settingsFireAnimation">开火按钮动画</string>
+    <string name="settingsHeroFireAnimation">地狱</string>
+    <string name="settingsHeroFireAnimationClassic">炼狱经典</string>
+    <string name="settingsHeroWaterAnimation">惠而浦</string>
+    <string name="settingsHeroAbstractAnimation">气流</string>
+    <string name="settingsNoneAnimation">没有任何</string>
+    <string name="settingsSelectFireAnimationDialog">开火按钮动画</string>
+    <string name="settingsSelectFireAnimationDialogSave">节省</string>
+
+    <!-- Dos Attack error-->
+    <string name="dosErrorMessage">连接已断开。此网站可能对您的设备有害。</string>
+
+    <!-- Precise Location -->
+    <string name="preciseLocationSystemDialogTitle">为 DuckDuckGo Privacy Browser 启用设备定位？</string>
+    <string name="preciseLocationSystemDialogSubtitle" instruction="%1$s and %2$s are both the name of the website requesting the location">%1$s 正在请求您的设备位置信息。您需要先允许应用发送您的设备位置信息，然后%2$s 才能请求权限。</string>
+    <string name="preciseLocationSystemDialogAllow">使能够</string>
+    <string name="preciseLocationSystemDialogDeny">也许以后</string>
+    <string name="preciseLocationSystemDialogNeverAllow">请勿再次索要此网站</string>
+    <string name="preciseLocationSiteDialogTitle" instruction="Placeholder is the name of a website">是否允许 %1$s 访问位置信息？</string>
+    <string name="preciseLocationSiteDialogSubtitle">您可以在“设置”中管理您授予各个网站的位置访问权限。</string>
+    <string name="preciseLocationDDGDialogSubtitle">我们仅使用您的匿名位置信息，以便为您提供更精准、更贴近您需求的搜索结果。您可以在“设置”中管理您授予各个网站的位置访问权限。</string>
+    <string name="preciseLocationSiteDialogAllowAlways">总是</string>
+    <string name="preciseLocationSiteDialogAllowOnce">仅限本次会议</string>
+    <string name="preciseLocationSiteDialogDenyAlways">永远否认</string>
+    <string name="preciseLocationSiteDialogDenyOnce">拒绝本次会话</string>
+    <string name="preciseLocationFeatureDescription">您访问的网站可能会请求获取您的设备位置信息。在您明确授予权限之前，他们无法访问您的位置信息。DuckDuckGo 仅匿名使用您的位置信息来提供本地搜索结果。</string>
+    <string name="preciseLocationToggleText">网站可能会询问我的位置信息</string>
+    <string name="preciseLocationEmptyListHint">任何网站均未获得访问位置信息的权限</string>
+    <string name="preciseLocationNoSystemPermission">要管理您授予各个网站的位置访问权限，请在 Android 设置中为此应用启用位置信息。</string>
+    <string name="preciseLocationActivityTitle">地点</string>
+    <string name="preciseLocationDeleteConfirmMessage" instruction="Placeholder is the name of a website">您确定要删除吗？ &lt;b>%1$s&lt;/b>?</string>
+    <string name="preciseLocationDeleteContentDescription" instruction="Placeholder is the domain of a website">域 %1$s 中位置权限的更多选项</string>
+    <string name="preciseLocationAllowedSitesSectionTitle">的确</string>
+    <string name="preciseLocationDeniedSitesSectionTitle">否认</string>
+    <string name="preciseLocationSnackbarMessage" instruction="Placeholder is the name of a website">您之前已授予 %1$s  访问您设备位置的权限。</string>
+
+    <!--Fire button education-->
+    <string name="daxClearDataCtaText">个人数据会在你的浏览器中不断积累。真恶心！使用“清除”按钮将它们全部清除。现在就试试吧！ &#128071;</string>
+
+    <!--  Global Privacy Control-->
+    <string name="globalPrivacyControlActivityTitle">全球隐私控制（GPC）</string>
+    <string name="globalPrivacyControlDescription"><![CDATA[DuckDuckGo automatically blocks many trackers. With Global Privacy Control (GPC), you can also ask participating websites to restrict selling or sharing your personal data with other companies. <u><a href="">了解更多</a><u/>]]></string>
+    <string name="globalPrivacyControlSetting">全球隐私控制（GPC）</string>
+    <string name="globalPrivacyControlToggle">全球隐私控制（GPC）</string>
+    <string name="disabled">已禁用</string>
+    <string name="enabled">已启用</string>
+
+    <!-- Opening app links -->
+    <string name="settingTitleOpenLinksInAssociatedApps">在关联应用中打开链接</string>
+    <string name="settingSubtitleOpenLinksInAssociatedApps">禁用此功能可防止链接自动在其他已安装的应用程序中打开。</string>
+    <string name="appLinkDialogTitle">在其他应用中打开？</string>
+    <string name="appLinkSnackBarAction">在应用中打开</string>
+    <string name="appLinkMultipleSnackBarAction">选择应用</string>
+    <string name="appLinkSnackBarMessage" instruction="Placeholder is the name of an app">您可以在 %1$s 中打开此链接。</string>
+    <string name="appLinkMultipleSnackBarMessage">您可以在其他应用中打开此链接。</string>
+    <string name="appLinkIntentChooserTitle">打开</string>
+
+    <!-- Email Autofill -->
+    <string name="aliasToClipboardMessage">新地址已复制到剪贴板</string>
+
+    <!-- Autofill -->
+    <string name="autofillSnackbarAction" instruction="Label for a button that lets the user view the details for a login credential">看法</string>
+
+    <!-- Waitlist Notification -->
+    <string name="waitlistNotificationDialogDescription">轮到您时，您是否希望我们向您发送通知？</string>
+    <string name="waitlistNotificationDialogNoThanks">不，谢谢</string>
+    <string name="waitlistNotificationDialogNotifyMe">通知我</string>
+
+    <!-- Email Protection -->
+    <string name="emailProtectionActivityTitle">电子邮件保护</string>
+    <string name="emailNotSupported">设备不支持</string>
+    <string name="emailNotSupportedExplanation">电子邮件保护功能允许您创建私密电子邮件地址，从而移除邮件追踪器。我们需要对您创建的这些地址进行加密并存储在您的本地设备上。由于您的设备不支持加密存储，因此无法使用电子邮件保护功能。</string>
+
+    <!-- Accessibility-->
+    <string name="settingsAccessibility">无障碍</string>
+    <string name="accessibilityActivityTitle">无障碍</string>
+    <string name="accessibilityFontSizeTitle">文本大小</string>
+    <string name="accessibilityFontSizeHint">拖动滑块，直到您可以舒适地阅读此文本。您在 DuckDuckGo 中浏览的网站会自动调整大小。</string>
+    <string name="accessibilityForceZoomTitle">强制手动页面缩放</string>
+    <string name="accessibilityForceZoomSubtitle">在任何网站上都可以进行捏合缩放，即使是那些通常会阻止这种操作的网站。</string>
+    <string name="accessibilityTextSizeOverrideTitle">管理文本大小</string>
+    <string name="accessibilityTextSizeOverrideSubtitle">在 DuckDuckGo 中浏览的网站上的文本将根据以下设置进行调整。</string>
+
+    <!-- Privacy Policy -->
+    <string name="settingsPrivacyPolicyDuckduckgo">隐私政策</string>
+
+    <!-- Home Screen Widget -->
+    <string name="homeScreenWidgetAdded" instruction="Placeholder is the name of the widget">%1$s 小部件已添加到主屏幕</string>
+
+    <!-- MacOs Settings -->
+
+    <!-- Downloads -->
+    <string name="downloadsMenuItem">下载</string>
+    <string name="downloadsDownloadFinishedActionName">打开</string>
+
+    <!-- App Tracking Protection -->
+    <string name="atp_SettingsTitle">应用程序跟踪保护</string>
+    <string name="atp_SettingsDeviceShieldNeverEnabled">阻止设备上的应用追踪器</string>
+    <string name="atp_SettingsDeviceShieldEnabled">已启用</string>
+    <string name="atp_SettingsDeviceShieldDisabled">已禁用</string>
+
+    <!-- Autoconsent -->
+    <!-- smartling.character_limit = 82 -->
+    <string name="autoconsentDialogTitle"><![CDATA[<b>需要我处理 cookie 弹窗吗？</b>]]></string>
+    <!-- smartling.character_limit = 160 -->
+    <string name="autoconsentDialogDescription">我可以尝试选择最私密的设置，并隐藏这类弹出窗口。</string>
+    <!-- smartling.character_limit = 42 -->
+    <string name="autoconsentPrimaryCta">帮我处理弹出窗口</string>
+    <!-- smartling.character_limit = 42 -->
+    <string name="autoconsentSecondaryCta">不，我会自己处理。</string>
+
+    <string name="autoconsentCosmeticNoticeAnimationText">弹出式隐藏</string>
+    <string name="autoconsentManagedNoticeAnimationText">管理 Cookie</string>
+
+    <!-- Notify Me View on Downloads -->
+
+    <!-- Windows Settings -->
+
+    <!-- Full screen message-->
+    <string name="fullScreenMessage">从屏幕顶部向下滑动，然后点击返回按钮即可退出全屏模式。</string>
+
+    <!-- Tab Switcher -->
+    <string name="closeAppTabsConfirmationDialogTitle" instruction="Dialog title for deleting all open tabs">关闭所有标签页？</string>
+    <string name="closeAppTabsConfirmationDialogDescription">您确定要关闭所有标签页吗？</string>
+    <string name="closeAppTabsConfirmationDialogCancel">取消</string>
+    <string name="closeAppTabsConfirmationDialogClose">关闭</string>
+
+    <string name="selectTabsMenuItem">选择标签页</string>
+    <string name="selectAllTabsMenuItem">全选</string>
+    <string name="deselectAllTabsMenuItem">取消选择所有</string>
+    <string name="tabSelectionTitle" tools:ignore="MissingInstruction">%1$d 已选择</string>
+    <string name="tabSelectedIndicator">Tab 键选定的指示器</string>
+    <string name="tabNotSelectedIndicator">未选择选项卡指示器</string>
+
+    <string name="shareMultipleLinksTitle" tools:ignore="MissingInstruction">来自 DuckDuckGo 的 %1$d 链接</string>
+    <plurals name="shareLinksMenuItem" tools:ignore="ImpliedQuantity,MissingInstruction">
+        <item quantity="one">分享链接</item>
+        <item quantity="other">分享 %1$d 链接</item>
+    </plurals>
+
+    <plurals name="tabSwitcherBookmarkDialogTitle" tools:ignore="ImpliedQuantity,MissingInstruction">
+        <item quantity="one">收藏标签页？</item>
+        <item quantity="other">收藏 %1$d 标签页？</item>
+    </plurals>
+    <plurals name="tabSwitcherBookmarkToast" tools:ignore="ImpliedQuantity,MissingInstruction">
+        <item quantity="one">已添加 %1$d 书签</item>
+        <item quantity="other">已添加 %1$d 个书签</item>
+    </plurals>
+    <string name="tabSwitcherBookmarkDialogPositiveButton">收藏</string>
+    <plurals name="bookmarkTabsMenuItem" tools:ignore="ImpliedQuantity,MissingInstruction">
+        <item quantity="one">书签标签</item>
+        <item quantity="other">收藏 %1$d 标签页</item>
+    </plurals>
+    <string name="tabSwitcherBookmarkDialogDescription">现有书签不会被复制。</string>
+
+    <plurals name="tabSwitcherCloseAllTabsDialogTitle" tools:ignore="ImpliedQuantity,MissingInstruction">
+        <item quantity="one">关闭标签页？</item>
+        <item quantity="other">关闭所有 %1$d 标签页？</item>
+    </plurals>
+    <plurals name="tabSwitcherCloseOtherTabsDialogTitle" tools:ignore="ImpliedQuantity,MissingInstruction">
+        <item quantity="one">关闭其他标签页？</item>
+        <item quantity="other">关闭其他标签页？</item>
+    </plurals>
+    <plurals name="tabSwitcherCloseTabsDialogTitle" tools:ignore="ImpliedQuantity,MissingInstruction">
+        <item quantity="one">关闭标签页？</item>
+        <item quantity="other">关闭 %1$d 标签页？</item>
+    </plurals>
+    <plurals name="tabSwitcherCloseAllTabsDialogDescription" tools:ignore="ImpliedQuantity,MissingInstruction">
+        <item quantity="one">您确定要关闭此标签页吗？</item>
+        <item quantity="other">您确定要关闭所有标签页吗？</item>
+    </plurals>
+    <plurals name="tabSwitcherCloseTabsDialogDescription" tools:ignore="ImpliedQuantity,MissingInstruction">
+        <item quantity="one">您确定要关闭此标签页吗？</item>
+        <item quantity="other">您确定要关闭这些标签页吗？</item>
+    </plurals>
+    <plurals name="closeTabsConfirmationDialogCloseTabs" tools:ignore="ImpliedQuantity,MissingInstruction">
+        <item quantity="one">关闭标签页</item>
+        <item quantity="other">关闭标签页</item>
+    </plurals>
+    <plurals name="closeTabsMenuItem" tools:ignore="ImpliedQuantity,MissingInstruction">
+        <item quantity="one">关闭标签页</item>
+        <item quantity="other">关闭 %1$d 标签页</item>
+    </plurals>
+    <string name="closeOtherTabsMenuItem">关闭其他标签页</string>
+    <plurals name="tabSwitcherCloseTabsSnackbar" tools:ignore="ImpliedQuantity,MissingInstruction">
+        <item quantity="one">标签页已关闭</item>
+        <item quantity="other">%1$d 标签页已关闭</item>
+    </plurals>
+
+    <plurals name="tabSwitcherTitle" tools:ignore="ImpliedQuantity,MissingInstruction">
+        <item quantity="one">1 表</item>
+        <item quantity="other">%1$d 标签页</item>
+    </plurals>
+
+    <!-- Private voice search -->
+    <string name="accessibilityVoiceSearchSubtitle">在地址栏添加“私密语音搜索”选项。音频不会被存储或与任何人共享，包括 DuckDuckGo。</string>
+    <string name="accessibilityVoiceSearchTitle">私人语音搜索</string>
+
+    <!-- Uploading an image from the camera or choosing to use existing image -->
+    <string name="imageCaptureCameraUnavailable">无法访问摄像头</string>
+    <string name="imageCaptureCameraGalleryDisambiguationTitle">上传图片</string>
+    <string name="imageCaptureCameraGalleryDisambiguationGalleryOption">选择文件</string>
+    <string name="imageCaptureCameraGalleryDisambiguationCameraOption">拍照</string>
+    <string name="imageCaptureCameraPermissionDeniedTitle">允许 DuckDuckGo 请求访问此设备的摄像头。</string>
+    <string name="imageCaptureCameraPermissionDeniedMessage">只有允许 DuckDuckGo 请求访问权限，网站才能使用您的摄像头。</string>
+    <string name="imageCaptureCameraPermissionDeniedPositiveButton">打开设置</string>
+    <string name="imageCaptureCameraPermissionDeniedNegativeButton">取消</string>
+
+    <!-- Autofill -->
+    <string name="settingsPasswordsAndAutofillLoginsSetting">密码 &amp; 自动填充</string>
+    <string name="autofillLoginSavedSnackbarMessage">密码已保存</string>
+    <string name="autofillLoginUpdatedSnackbarMessage">密码已更新</string>
+
+    <!-- SSL Error -->
+    <string name="sslErrorTitle">警告：此网站可能不安全</string>
+    <string name="sslErrorHeadline" instruction="Placeholder is domain with certificate issues">此站点的证书无效。您可能正在连接到一个伪装成 %1$s  的服务器，这可能会使您的机密信息面临风险。</string>
+    <string name="sslErrorLeaveCTA">离开本网站</string>
+    <string name="sslErrorAdvancedCTA">先进的</string>
+    <string name="sslErrorExpandedHeadline">当网站证书无效时，DuckDuckGo 会发出警告。</string>
+    <string name="sslErrorExpandedCTA"><![CDATA[<u>接受风险并访问网站</u>]]></string>
+    <string name="sslErrorExpiredMessage" instruction="Placeholder is domain with certificate issues">%1$s 的安全证书已过期。可能是网站配置错误、您的连接遭到攻击，或者您的系统时钟不正确。</string>
+    <string name="sslErrorWrongHostMessage" instruction="Placeholder is domain with certificate issues">%1$s 的安全证书与*.%2$s不匹配。可能是网站配置错误、攻击者入侵了您的连接，或者您的系统时钟不正确。</string>
+    <string name="sslErrorUntrustedMessage" instruction="Placeholder is domain with certificate issues">您的设备操作系统不信任 %1$s  的安全证书。可能是网站配置错误、攻击者入侵了您的连接，或者您的系统时钟不正确。</string>
+
+    <!-- Extended Onboarding-->
+    <string name="preOnboardingDaxDialog1ButtonBrandDesign">让我们开始吧！</string>
+    <string name="preOnboardingDaxDialog1SecondaryButton">我以前来过这里。</string>
+    <string name="preOnboardingDaxDialog2Title">防护措施已启动！</string>
+    <string name="preOnboardingDaxDialog2Button">选择您的浏览器</string>
+    <string name="preOnboardingDaxDialog3Title"><![CDATA[Got it! I\'ll skip the other tips.]]></string>
+    <string name="preOnboardingDaxDialog3Text"><![CDATA[Remember: you can delete all your tabs, history, and browsing data in two taps with the <b>开火按钮</b> 🔥]]></string>
+    <string name="preOnboardingDaxDialog3SecondaryButton">显示教程</string>
+    <string name="preOnboardingComparisonChartItem1">默认启用私密搜索</string>
+    <string name="preOnboardingComparisonChartItem2">阻止第三方追踪器</string>
+    <string name="preOnboardingComparisonChartItem3">阻止 Cookie 弹出窗口</string>
+    <string name="preOnboardingComparisonChartItem4">屏蔽定向广告</string>
+    <string name="preOnboardingComparisonChartItem5">一键删除浏览数据</string>
+    <string name="preOnboardingComparisonChartDuckAi">使用内置 Duck.ai 的 ChatGPT 私密地使用</string>
+    <string name="preOnboardingComparisonChartAdAndCookiePopupBlocker">屏蔽定向广告 &amp; cookie 弹窗</string>
+    <string name="preOnboardingComparisonChartYoutubeAdBlocker">无广告播放 YouTube 视频</string>
+    <string name="preOnboardingDaxDialog3Button">开始浏览</string>
+    <string name="preOnboardingAddressBarTitle">地址栏应该放在哪里？</string>
+    <string name="preOnboardingAddressBarOkButton">下一个</string>
+    <string name="preOnboardingAddressBarPositionTop">顶部</string>
+    <string name="preOnboardingAddressBarPositionBottom">底部</string>
+    <string name="preOnboardingAddressBarPositionSplit">分裂</string>
+    <string name="highlightsPreOnboardingAddressBarOption1Title">顶部（默认）</string>
+    <string name="highlightsPreOnboardingAddressBarOption1Description">很容易看到</string>
+    <string name="highlightsPreOnboardingAddressBarOption2Title">底部</string>
+    <string name="highlightsPreOnboardingAddressBarOption2Description">交通便利</string>
+    <string name="onboardingSearchDaxDialogTitle">试试搜索！</string>
+    <string name="onboardingSearchDaxDialogDescription">您在DuckDuckGo上的搜索记录始终是私密的。</string>
+    <string name="onboardingSearchQueryOption1">鸭子用英语怎么说</string>
+    <string name="onboardingSearchQueryOption1English">西班牙语中“鸭子”怎么说？</string>
+    <string name="onboardingSearchDaxDialogOption2">阿凡达演员表</string>
+    <string name="onboardingSearchDaxDialogOption2US">大力鸭演员表</string>
+    <string name="onboardingSearchDaxDialogOption3">当地天气</string>
+    <string name="onboardingSearchDaxDialogOption4">给我个惊喜！</string>
+    <string name="onboardingSearchQueryOption4">小鸭子</string>
+    <string name="onboardingSitesDaxDialogTitle">试试访问网站！</string>
+    <string name="onboardingSitesDaxDialogDescription">我会屏蔽追踪器，这样他们就监视不了你了。</string>
+    <string name="onboardingSitesDaxDialogOption1">espn.com</string>
+    <string name="onboardingSitesDaxDialogOption2">yahoo.com</string>
+    <string name="onboardingSitesDaxDialogOption3">ebay.com</string>
+    <string name="onboardingSitesDaxDialogOption4">给我个惊喜！</string>
+    <string name="onboardingSerpDaxDialogDescription"><![CDATA[That\'s <b>DuckDuckGo 搜索</b>私密、快速、广告更少。]]></string>
+    <string name="onboardingSerpDaxDialogBrandDesignTitle">这就是 DuckDuckGo 搜索！</string>
+    <string name="onboardingSerpDaxDialogBrandDesignDescription">私密。快速。广告少。</string>
+    <string name="onboardingSerpDaxDialogButton">知道了！</string>
+    <string name="onboardingSitesSuggestionsDaxDialogTitle">接下来，尝试访问一个网站！</string>
+    <plurals name="onboardingTrackersBlockedDialogDescription">
+        <item quantity="one" instruction="Placeholder is a number. This sentence is preceded by the name of a company, i.e. Facebook and 1 other..."><![CDATA[&#160;and <b>%1$d 其他</b>他们试图在这里追踪你。我已经屏蔽了他们！<br/><br/>☝️点击盾牌了解更多信息。]]></item>
+        <item quantity="other" instruction="Placeholder is a number. This sentence is preceded by the name of a company, i.e. Facebook and 3 others..."><![CDATA[&#160;and <b>%1$d 其他</b>他们试图在这里追踪你。我已经屏蔽了他们！<br/><br/>☝️点击盾牌了解更多信息。]]></item>
+    </plurals>
+    <plurals name="onboardingTrackersBlockedZeroDialogDescription" tools:ignore="ImpliedQuantity">
+        <item quantity="one" instruction="This sentence is preceded by the name of a company, i.e. Facebook was trying to track..."><![CDATA[&#160;was trying to track you here. I blocked them!<br/><br/>☝️点击盾牌了解更多信息。]]></item>
+        <item quantity="other" instruction="This sentence is preceded by the name of several companies, i.e. Facebook and Google were trying to track..."><![CDATA[&#160;were trying to track you here. I blocked them!<br/><br/>☝️点击盾牌了解更多信息。]]></item>
+    </plurals>
+    <string name="onboardingTrackersBlockedDaxDialogButton">知道了！</string>
+    <string name="onboardingFireButtonDaxDialogDescription"><![CDATA[Instantly clear your browsing activity with the <b>开火按钮</b>.<br/><br/>试试看！ &#128293;]]></string>
+    <string name="onboardingFireButtonDaxDialogOkButton">试试看</string>
+    <string name="onboardingFireButtonDaxDialogCancelButton">跳过</string>
+    <string name="onboardingEndDaxDialogTitle">你一定能行！</string>
+    <string name="onboardingEndDaxDialogDescription">记住：每次你和我一起浏览，就会有一个令人毛骨悚然的广告失去翅膀。</string>
+    <string name="onboardingInContextEndDaxDialogDescription">记住：每次你和我一起浏览，就会有一个令人毛骨悚然的广告失去翅膀。👌</string>
+    <string name="onboardingEndDaxDialogButton">击掌！</string>
+    <string name="onboardingPrivacyProDaxDialogTitle">哦，差点忘了……</string>
+    <string name="onboardingPrivacyProDaxDialogDescription"><![CDATA[DuckDuckGo also has an <b>可选付费订阅</b>具有安全性 <b>VPN</b>和 <b>先进的私有人工智能</b>.]]></string>
+    <string name="onboardingPrivacyProDaxDialogOkButton">了解更多</string>
+    <string name="onboardingPrivacyProDaxDialogFreeTrialOkButton">免费试用！</string>
+    <string name="onboardingPrivacyProDaxDialogFreeTrialOkButtonBrandDesign">免费试用！</string>
+    <string name="onboardingPrivacyProDaxDialogCancelButton">跳过</string>
+    <string name="onboardingSkippedPrivacyProDaxDialogTitle">你可知道？</string>
+
+    <!-- Input Screen Onboarding step -->
+    <string name="preOnboardingInputScreenTitle">想轻松访问私密AI聊天？</string>
+    <string name="preOnboardingInputScreenTitleUpdated">想在地址栏轻松访问私密AI聊天吗？</string>
+    <string name="preOnboardingInputScreenButton">下一个</string>
+    <string name="preOnboardingInputScreenDescription"><![CDATA[AI features are private and optional. You can make changes in <b>设置 > AI 功能</b>.]]></string>
+
+    <!--Onboarding Reinstall Quick Setup-->
+    <string name="preOnboardingReinstallQuickSetupTitle">欢迎回来！&lt;br/&gt;想要定制任何内容吗？</string>
+    <string name="preOnboardingReinstallSetDefaultLabel">将 DuckDuckGo 设置为默认值</string>
+    <string name="preOnboardingReinstallAddHomeScreenWidgetLabel">添加主屏幕小部件</string>
+    <string name="preOnboardingReinstallAddressBarLabel">地址栏位置</string>
+    <string name="preOnboardingReinstallAddressBarSearchOptionsLabel">地址栏搜索选项</string>
+    <string name="preOnboardingReinstallStartBrowsing">开始浏览</string>
+
+    <!-- Quick setup bottom sheets -->
+    <string name="quickSetupAddressBarPositionTitle">您希望地址栏放在哪里？</string>
+    <string name="quickSetupAddressBarPositionCaption"><![CDATA[You can make changes in <b>设置 > 外观</b>.]]></string>
+    <string name="quickSetupSearchOptionsTitle">想要搜索 &amp; 在地址栏中显示AI聊天？</string>
+    <string name="quickSetupBottomSheetDone">完毕</string>
+    <string name="quickSetupInputScreenSearchOnly">仅搜索</string>
+    <string name="quickSetupInputScreenSearchAndDuckAi">搜索和 Duck.ai</string>
+    <string name="quickSetupRemoveHomeScreenWidgetTitle">如何移除主屏幕小部件</string>
+    <string name="quickSetupRemoveHomeScreenWidgetStep1">返回主屏幕</string>
+    <string name="quickSetupRemoveHomeScreenWidgetStep2">触摸并按住该小部件</string>
+    <string name="quickSetupRemoveHomeScreenWidgetStep3">点击或拖动即可移除</string>
+
+    <!-- Appearance settings -->
+    <string name="settingsAddressBarPositionTitle">地址栏</string>
+    <string name="settingsAddressBarPositionHeaderTitle">地址栏位置</string>
+    <string name="settingsAddressBarPositionTop">顶部</string>
+    <string name="settingsAddressBarPositionBottom">底部</string>
+    <string name="settingsAddressBarPositionSplit">分裂</string>
+
+    <!-- Show on App Launch Option -->
+    <string name="showOnAppLaunchOptionTitle">应用启动时显示</string>
+    <string name="showOnAppLaunchOptionLastUsedTab">上次使用的标签页</string>
+    <string name="showOnAppLaunchOptionOpenNewTab">新标签页</string>
+    <string name="showOnAppLaunchOptionSpecificPage">特定页面</string>
+
+    <!-- Privacy Dashboard -->
+    <string name="brokenSiteSubmittedReportMessage">谢谢！您的报告有助于让 DuckDuckGo 变得更好，造福所有人！</string>
+
+    <!--    Default Browser Bottom Sheet Dialog -->
+    <string name="defaultBrowserBottomSheetDialogTitle">让 DuckDuckGo 保护您更多的在线活动</string>
+    <string name="defaultBrowserBottomSheetDialogSubTitle">将默认浏览器切换为 DuckDuckGo，使链接在 DuckDuckGo 中打开。</string>
+    <string name="defaultBrowserBottomSheetDialogGhostButton" instruction="This text appears on a button">现在不要</string>
+
+    <!-- Default Browser message -->
+    <string name="newTabPageDefaultBrowserMessageHeading">DuckDuckGo 不是你的默认浏览器。获取更多保护。</string>
+    <string name="newTabPageDefaultBrowserMessagePrimaryCta" instruction="This text appears on a button">设置为默认值</string>
+    <string name="newTabPageDefaultBrowserMessageSecondaryCta" instruction="This text appears on a button">不要再问了</string>
+
+    <!-- Threat protection -->
+    <string name="maliciousSiteTitle">警告：此网站可能存在安全风险。</string>
+    <string name="maliciousSiteMalwareHeadline"><![CDATA[DuckDuckGo blocked this page because it may be distributing malware designed to compromise your device or steal your personal information.\n<a href="">了解更多</a>]]></string>
+    <string name="maliciousSitePhishingHeadline"><![CDATA[This website may be impersonating a legitimate site in order to trick you into providing personal information, such as passwords or credit card numbers.\n<a href="">了解更多</a>]]></string>
+    <string name="maliciousSiteScamHeadline"><![CDATA[DuckDuckGo blocked this page because it may be trying to deceive or manipulate you into transferring money, buying counterfeit goods, or installing malware under false pretenses.\n<a href="">了解更多</a>]]></string>
+    <string name="maliciousSiteLeaveCTA">离开本网站</string>
+    <string name="maliciousSiteAdvancedCTA">先进的</string>
+    <string name="maliciousSiteExpandedHeadline"><![CDATA[If you believe this website is safe, you can <a href="">报告错误</a>您仍然可以自行承担风险访问该网站。]]></string>
+    <string name="maliciousSiteExpandedCTA"><![CDATA[<u>接受风险并访问网站</u>]]></string>
+    <string name="maliciousSiteReportErrorTitle">举报被错误标记为恶意网站</string>
+    <string name="maliciousSiteLearnMoreTitle">了解更多</string>
+    <string name="maliciousSiteSettingTitle">网站安全警告</string>
+    <string name="maliciousSiteToggleHint">如果网站被标记为钓鱼网站或恶意软件，请发出警告。</string>
+    <string name="maliciousSiteSettingLearnMore"><annotation type="learn_more_link">了解更多</annotation></string>
+    <string name="maliciousSiteSettingDisabled">禁用此功能可能会危及您的信息安全。</string>
+    <string name="threatProtectionTitle">威胁防护</string>
+    <string name="threatProtectionDescription">DuckDuckGo 的增强型保护功能可以阻止常见威胁，同时确保您的连接安全。</string>
+    <string name="smarterEncryptionTitle">更智能的加密</string>
+    <string name="smarterEncryptionDescription"><![CDATA[Automatically upgrades links to HTTPS whenever possible.<br><a href="">了解更多</a>]]></string>
+    <string name="scamBlockerTitle">诈骗拦截器</string>
+    <string name="scamBlockerDescription">对被标记为诈骗、网络钓鱼和恶意软件的网站发出警告。</string>
+    <string name="threatProtectionLearnMoreTitle">了解更多</string>
+
+    <!-- Experiment: Improve prompts for "homescreen widget" -->
+    <string name="experimentHomeScreenWidgetBottomSheetDialogTitle">试试我们的主屏幕小部件！</string>
+    <string name="experimentHomeScreenWidgetBottomSheetDialogSubTitle">将我们的搜索小部件添加到您的主屏幕，以便快速轻松地访问。</string>
+    <string name="experimentHomeScreenWidgetBottomSheetDialogGhostButton">现在不要</string>
+
+    <!-- Change under remote feature flag: Widget as a Protection -->
+    <string name="settingsAddHomeWidgetTitle">主屏幕小部件</string>
+
+    <!-- Section in main app settings -->
+    <string name="settingsHeadingCompleteSetup">完成设置</string>
+
+    <!--TabSwitcher Trackers Animation-->
+    <string name="trackerBlockedInTheLast7days" instruction="Placeholder is 1 tracker blocked" >&lt;b&gt;%1$s 追踪器已阻止 &lt;/b&gt;过去7天</string>
+    <string name="tabSwitcherAnimationTileRemovalDialogTitle" instruction="A title for a dialog that shows when a user clicks a tile that shows them their current blocked tracker count">隐藏追踪器计数？</string>
+    <string name="tabSwitcherAnimationTileRemovalDialogBody" instruction="A message for a dialog that shows when a user clicks a tile that shows them their current blocked tracker count">您可以在“设置”>“外观”中重新启用此功能。</string>
+    <string name="tabSwitcherAnimationTileRemovalDialogPositiveButton">隐藏</string>
+    <string name="tabSwitcherAnimationTileRemovalDialogNegativeButton">保持</string>
+
+    <!-- Trackers blocked animation-->
+    <string name="settingsTrackersBlockedAnimationHeaderTitle">追踪器阻塞动画</string>
+    <string name="showTrackerCountInAddressBar">在地址栏中显示</string>
+    <string name="showWeeklyTrackerCountInTabSwitcher">在标签页管理器中显示</string>
+
+    <!-- Widgets -->
+    <string name="searchOnlyWidgetLabel" instruction="Label for the search-only widget">仅搜索</string>
+    <string name="searchOnlyWidgetDescription" instruction="Description for the search-only widget">使用 DuckDuckGo 快速发起私密搜索。</string>
+    <string name="searchWidgetDescription" instruction="Description for the search widget, which may include Duck.ai and voice search">使用 DuckDuckGo 进行私密搜索，或咨询 Duck.ai。语音搜索和 Duck.ai 功能需启用。</string>
+    <string name="searchAndFavoritesWidgetDescription" instruction="Description for the search and favorites widget">一键即可私密搜索或访问您喜爱的网站。启用后，还可使用语音搜索和 Duck.ai 功能。</string>
+    <string name="duckAiOnlyPinShortcutLabel" instruction="Label for the Duck.ai pinned shortcut. Should be Duck.ai in all languages">Duck.ai</string>
+
+    <!-- Sync Restore (onboarding) -->
+    <string name="syncRestoreDialogTitle">让我们继续刚才没说完的话。</string>
+    <string name="syncRestoreDialogDescription">想从之前的 DuckDuckGo 同步中恢复您的书签、密码等内容吗？</string>
+    <string name="syncRestoreDialogPrimaryCta">恢复我的文件</string>
+    <string name="syncRestoreDialogSecondaryCta">跳过</string>
+
+    <!-- Sync Restore (brand-design onboarding) -->
+    <string name="syncRestoreDialogBrandDesignTitle">让我们继续你在 DuckDuckGo 上的探索。</string>
+    <string name="syncRestoreDialogBrandDesignBody1">您保存的书签、密码等信息已准备就绪。</string>
+
+    <!-- PDF download tooltip -->
+    <string name="pdfDownloadTooltipText">下载PDF</string>
+
+    <!-- Sharing options -->
+    <string name="copyLinkText">复制链接文本</string>
+    <string name="linkTextCopied">链接文本已复制</string>
+    <string name="linkTextCopyFailed">无法复制链接文本</string>
+
+    <string name="preOnboardingWelcomeDialogTitle">你好呀。</string>
+    <string name="preOnboardingWelcomeDialogBody1">准备好体验速度更快、操控更自如的浏览器了吗？</string>
+    <string name="preOnboardingWelcomeDialogBody2">人工智能始终是可选的，隐私保护始终是开启的。</string>
+
+    <string name="onboardingStepIndicatorText" instruction="a counter above our instructions in onboarding that tells a user what step they are on, for example, 1 of 5">%1$d 的{​​{MTK_2}}</string>
+    <string name="onboardingSearchDaxDialogOption1Quoted" instruction="translate 'duck' too.">英文中“鸭子”怎么说</string>
+    <string name="onboardingSearchDaxDialogOption1EnglishQuoted" instruction="translate 'duck' too. Don't add question mark">西班牙语中“鸭子”怎么说？</string>
+
+    <string name="onboardingDuckAiFireButtonDaxDialogTitle">那就是 Duck.ai！</string>
+    <string name="onboardingDuckAiFireButtonDaxDialogDescription"><![CDATA[Private AI chats you can delete anytime with the <b>开火按钮</b>试试看！🔥]]></string>
+    <string name="onboardingDuckAiEndCtaTitle">你一定能行！</string>
+    <string name="onboardingDuckAiEndCtaDescription"><![CDATA[Use the address bar to search and visit sites or toggle to Duck.ai for private AI chat.<br/><br/>只要看到聊天图标，你就可以使用 Duck.ai。]]></string>
+    <string name="onboardingDuckAiEndCtaButton">击掌！</string>
+
+    <!-- Input Mode Demo Onboarding step -->
+    <string name="preOnboardingInputModeDemoTitle">准备好开始了吗？&lt;br/&gt;试试搜索或AI聊天！</string>
+    <string name="preOnboardingInputModeDemoSearchHint">私密搜索</string>
+    <string name="preOnboardingInputModeDemoChatHint">私下询问任何问题</string>
+    <string name="preOnboardingInputModeDemoChatSuggestion1">请用通俗易懂的方式向10岁小孩解释股票市场。</string>
+    <string name="preOnboardingInputModeDemoChatSuggestion2">在伦敦规划完美的一天</string>
+    <string name="preOnboardingInputModeDemoChatSuggestion3">给我个惊喜！</string>
+    <string name="preOnboardingInputModeDemoChatSuggestion3Prompt">科学、自然和历史领域有哪些令人着迷的10个事实？</string>
+
+    <!-- Custom AI onboarding flow -->
+    <!-- Pre-onboarding: initial screens -->
+    <string name="preOnboardingWelcomeDialogBodyCustomAi">准备好在能够主动保护您的浏览器中，与 ChatGPT、Claude 和其他人工智能进行免费私密聊天了吗？</string>
+    <string name="preOnboardingDaxDialog3ButtonCustomAi">开始人工智能聊天</string>
+    <!-- Pre-onboarding: AI comparison chart screen. -->
+    <string name="preOnboardingDaxDialogAiTitle">人工智能防护已启动！</string>
+    <string name="preOnboardingAiComparisonChartPopularAis">热门人工智能</string>
+    <string name="preOnboardingAiComparisonChartItem1">所有聊天记录均匿名化</string>
+    <string name="preOnboardingAiComparisonChartItem2">无需注册账号即可访问所有人工智能功能</string>
+    <string name="preOnboardingAiComparisonChartItem3">绝不会使用您的聊天记录来训练人工智能</string>
+    <string name="preOnboardingAiComparisonChartItem4">在一个地方即可访问 ChatGPT、Claude 等应用。</string>
+    <string name="preOnboardingAiComparisonChartButton">试试 Duck.ai 吧！</string>
+    <!-- Pre-onboarding: input demo screen -->
+    <string name="preOnboardingInputModeDemoTitleCustomAi">现在，试试私人AI聊天吧！</string>
+    <!-- Pre-onboarding: browser comparison screen -->
+    <string name="preOnboardingDaxDialog2TitleCustomAi">想把 DuckDuckGo 设置为默认浏览器吗？</string>
+
+    <!-- Pre-onboarding: widget prompt -->
+    <string name="preOnboardingWidgetPromptTitle">试试我们的主屏幕小部件。</string>
+    <string name="preOnboardingWidgetPromptBody">将我们的搜索小部件添加到您的主屏幕，以便快速轻松地访问。</string>
+    <string name="preOnboardingWidgetPromptPrimaryCta">添加小部件</string>
+    <string name="preOnboardingWidgetPromptSecondaryCta">跳过</string>
+
+    <!-- Pre-onboarding: import passwords -->
+    <string name="preOnboardingImportPasswordsTitle">从 Google 导入密码</string>
+    <string name="preOnboardingImportPasswordsBody">Google可能会要求您登录或输入密码进行确认。</string>
+    <string name="preOnboardingImportPasswordsPrimaryCta">从 Google 导入</string>
+    <string name="preOnboardingImportCompleteTitle">导入完成</string>
+    <string name="preOnboardingImportCompleteCta">继续</string>
+    <string name="preOnboardingImportCompleteParsingTitle">导入密码</string>
+    <string name="preOnboardingImportCompleteParsingBody">这只需要片刻时间。</string>
+    <string name="preOnboardingImportCompleteFailedTitle">导入失败</string>
+    <string name="preOnboardingImportCompleteFailed">密码导入失败</string>
+    <string name="preOnboardingImportCompleteImported" instruction="Placeholder is the number of passwords that were imported.">已导入的密码：%1$s</string>
+    <string name="preOnboardingImportCompleteSkipped" instruction="Placeholder is the number of passwords that were not imported.">已跳过（重复或无效）：%1$s</string>
+    <string name="preOnboardingImportErrorTitle">出问题了</string>
+    <string name="preOnboardingImportErrorBody">请重试。</string>
+    <string name="preOnboardingImportErrorRetry">再试一次</string>
+
+    <!-- Pre-onboarding: add to home screen -->
+
+    <!-- In-context onboarding. -->
+    <string name="onboardingEndCustomAiFlowDaxDialogDescription"><![CDATA[Start a private AI chat with Duck.ai or toggle to Search for protected browsing.<br/><br/>只要看到聊天图标，你就可以使用 Duck.ai。]]></string>
+    <string name="onboardingPrivacyProCustomAiFlowDaxDialogDescription">我们还提供付费订阅服务，其中包括 GPT 和 Claude 的高级 AI 模型（聊天限制更高）、安全 VPN 等。</string>
+
+    <string name="input_screen_user_pref_without_ai_updated">仅搜索</string>
+    <string name="input_screen_user_pref_with_ai_updated">在搜索和 Duck.ai 之间切换</string>
+
+    <!-- New Address Bar Picker -->
+    <string name="newAddressBarPickerDuckDuckGo" translatable="false">DuckDuckGo</string>
+    <string name="newAddressBarPickerConfirm">确认</string>
+
+    <!-- App feedback -->
+    <string name="thanksForTheFeedback">感谢您的反馈！</string>
+
+    <!-- Fire mode -->
+    <string name="openInFireTab">在 Fire Tab 中打开</string>
+    <string name="openInBackgroundTab">在后台打开</string>
+    <string name="browserModeToggleFireDescription">切换到射击模式标签页</string>
+    <string name="browserModeToggleRegularDescription">切换到普通标签页</string>
+    <string name="browserModeToggleTabCountInfinite">∞</string>
+    <string name="fireTabMenuItem">火灾标签</string>
+    <string name="fireTabNewTabPageTitle">火灾标签</string>
+    <string name="fireTabsEmptyStateTitle">消防标签</string>
+    <string name="fireTabsFeatureNoHistory">浏览而不保存本地历史记录</string>
+    <string name="fireTabsFeatureDifferentAccount">使用其他帐户登录网站</string>
+    <string name="fireTabsFeatureTroubleshoot">网站故障排除</string>
+    <string name="fireTabsExplainer">Fire Tabs 与其他浏览器数据隔离。当您关闭所有 Fire Tabs 时，它们的数据将被清除。它们提供的跟踪保护与其他标签页相同。</string>
+    <string name="fireTabsNewTabButton">新 Fire 标签页</string>
+    <string name="fireTabsPromoTabSwitcherText"><![CDATA[<b>新的！</b>试试 Fire Tabs，浏览网页时不会保存本地历史记录。]]></string>
+    <string name="singleTabFireDialogTitleFireMode">删除 Fire Tabs 及其数据？</string>
+
+    <string name="downloadsCannotOpenFileErrorMessage">无法打开文件。请检查是否有兼容的应用程序。</string>
+
+    <!-- Error pages -->
+    <string name="webViewErrorTitle" instruction="Title shown on the error pages">DuckDuckGo 无法加载此页面</string>
+    <string name="webViewErrorNoConnection" instruction="Message shown when the page fails to load because the device has no internet connection">网络连接似乎已断开。</string>
+    <string name="webViewErrorBadUrl" instruction="Message shown when the hostname of the website could not be resolved">找不到具有指定主机名的服务器。</string>
+    <string name="webViewErrorSslProtocol" instruction="Message shown when the website's SSL certificate is invalid. Placeholder is the website's address"><![CDATA[The certificate for this server is invalid. You might be connecting to a server that is pretending to be <b>%1$s</b>这可能会使您的机密信息面临风险。]]></string>
+    <string name="webViewErrorRedirectSuggestionMessage" instruction="Shown when a domain fails to load, offering a link to the www. version of the address. Placeholder is a tappable link to the suggested address.">你的意思 <annotation type="redirect_link">^1</annotation>?</string>
+    <string name="webViewErrorTimeout" instruction="Message shown when a website is taking too long to load">页面加载时间过长。</string>
+</resources>
