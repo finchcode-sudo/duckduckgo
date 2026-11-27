@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+  ~ Copyright (c) 2026 DuckDuckGo
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~     http://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  -->
+<!-- smartling.entity_escaping = false -->
+<!-- smartling.instruction_attributes = instruction -->
+<resources>
+    <string name="segment_skip_settings_title">跳过赞助内容</string>
+    <string name="segment_skip_mode_always_ask">要求跳过</string>
+    <string name="segment_skip_mode_always_skip">总是</string>
+    <string name="segment_skip_mode_off">绝不</string>
+    <string name="ad_blocking_settings_title">YouTube广告拦截</string>
+    <string name="ad_blocking_settings_toggle_title">在 YouTube 上屏蔽广告</string>
+    <string name="ad_blocking_settings_duck_player_header">鸭子玩家</string>
+    <string name="ad_blocking_settings_duck_player_description">以无干扰的影院模式打开视频，防止您观看的内容影响您的 YouTube 信息流。</string>
+    <string name="ad_blocking_settings_duck_player_link">寻找鸭子玩家？</string>
+    <string name="ad_blocking_settings_title_v2">广告拦截</string>
+    <string name="contingencyMessageTitle">YouTube 广告拦截功能不可用</string>
+    <string name="contingencyMessageContent">由于 YouTube 近期进行了更改，广告拦截功能受到影响。我们正在努力修复这些问题，感谢您的理解。</string>
+    <string name="contingencyMessagePrimaryButton">知道了</string>
+    <string name="contingencyMessageCloseContentDescription">关闭</string>
+    <string name="ad_blocking_menu_disable">关闭 YouTube 广告拦截</string>
+    <string name="ad_blocking_menu_enable">启用 YouTube 广告拦截</string>
+    <string name="ad_blocking_menu_title">YouTube广告拦截</string>
+    <string name="ad_blocking_menu_close_content_description">关闭</string>
+    <string name="ad_blocking_menu_always_on">始终开启</string>
+    <string name="ad_blocking_menu_disable_until_relaunch">禁用直至重新启动</string>
+    <string name="ad_blocking_menu_always_off">始终关闭</string>
+    <string name="ad_blocking_disabled_popup_title">YouTube广告拦截功能失效了吗？</string>
+    <string name="ad_blocking_disabled_popup_description">向 DuckDuckGo 发送匿名举报，帮助改善广告拦截体验，让每个人都能从中受益！</string>
+    <string name="ad_blocking_disabled_primary_action">发送破损报告</string>
+    <string name="ad_blocking_disabled_secondary_action">取消</string>
+    <string name="ad_blocking_settings_disabled_until_relaunch">已禁用，直至重新启动。</string>
+    <!-- smartling.character_limit = 19 -->
+    <string name="ad_blocking_omnibar_badge_text" instruction="Short status pill shown in the address bar while ad blocking is active on a page. The status word (&quot;On&quot;) can be dropped if needed, since the pill only appears when blocking is active. Translation should refer to the feature, not imply ads blocked">广告拦截开启</string></resources>

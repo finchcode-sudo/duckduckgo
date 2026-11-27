@@ -1,0 +1,264 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+  ~ Copyright (c) 2022 DuckDuckGo
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~     http://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  -->
+<!-- smartling.entity_escaping = false -->
+<!-- smartling.instruction_attributes = instruction -->
+<resources>
+    <string name="netp_name" translatable="false">DuckDuckGo VPN</string>
+    <string name="netpManagementTitle" translatable="false">DuckDuckGo VPN</string>
+    <string name="netpManagementHeadlineStatusOn">DuckDuckGo VPN 已开启</string>
+    <string name="netpManagementHeadlineStatusOff">DuckDuckGo VPN 已关闭</string>
+    <string name="netpManagementDescriptionOff">连接以保护您设备的所有互联网流量。</string>
+    <string name="netpManagementDescriptionOn">所有设备的互联网流量都通过 VPN 进行保护。</string>
+    <string name="netpManagementToggleTitle" translatable="false">VPN</string>
+    <string name="netpManagementToggleSubtitleConnecting">正在连接…</string>
+    <string name="netpManagementToggleSubtitleConnected" instruction="Placeholder is elapsed time in hh:MM:ss format.">已连接 · %1$s</string>
+    <string name="netpManagementToggleSubtitleDisconnected">未连接</string>
+    <string name="netpManagementBetaDescription">DuckDuckGo VPN目前处于测试阶段。 <annotation type="report_issues_link">分享反馈</annotation>帮助我们改进！</string>
+
+    <!-- Exclude App Prompt -->
+    <string name="netpManagementExcludeAppPromptTitle">VPN 是否导致应用程序出现问题？</string>
+    <string name="netpManagementExcludeAppPromptSubtitle">您可以在不关闭 VPN 的情况下，将应用程序从 VPN 中排除。</string>
+    <string name="netpManagementExcludeAppPromptActionDisableOne">排除某个应用</string>
+    <string name="netpManagementExcludeAppPromptActionDisableAll">关闭 VPN</string>
+    <string name="netpManagementExcludeAppPromptActionDisablePermanent">永远不要再问了</string>
+
+    <!-- Location -->
+    <string name="netpManagementLocationHeaderVpnOff">选定位置</string>
+    <string name="netpManagementLocationHeaderVpnOn">连接位置</string>
+    <string name="netpManagementLocationNearest">（最近的）</string>
+    <string name="netpManagementLocationPlaceholder">最近地点</string>
+    <string name="netpManagementLocationCustom">（风俗）</string>
+
+    <!-- Connection details -->
+    <string name="netpManagementConnectionDetailsHeader">连接详情</string>
+    <string name="netpManagementConnectionDetailsIp">IP地址</string>
+    <string name="netpManagementConnectionDetailsDns">DNS服务器</string>
+    <string name="netpManagementConnectionDetailsDataVolume">数据量</string>
+
+    <!-- NetP enabled notification -->
+    <string name="netpEnabledNotificationInitialTitle">VPN已连接。</string>
+    <string name="netpEnabledNotificationTitle" instruction="Placeholder is location of server with format City,Country">VPN已连接，并通过VPN路由设备流量。 &lt;b>%1$s&lt;/b>。</string>
+
+    <!-- VPN conflict -->
+    <string name="netpVpnConflictTitle">您的 VPN 应用可能已断开连接。</string>
+    <string name="netpVpnConflictMessage">Android 系统一次只允许一个 VPN 连接处于活动状态。启用 DuckDuckGo VPN 可能会断开设备上任何正在使用的 VPN 连接。</string>
+    <string name="netpActionGotIt">知道了</string>
+
+    <!-- Always on -->
+    <string name="netpAlwaysOnVpnConflictTitle">您的 VPN 应用正在阻止 DuckDuckGo VPN。</string>
+    <string name="netpAlwaysOnVpnConflictMessage">Android 系统一次只允许一个 VPN 连接处于活动状态。打开“网络设置”>“VPN”。找到“始终开启”的 VPN 应用并将其关闭，然后继续。</string>
+    <string name="netpActionOpenSettings">打开设置</string>
+    <string name="netpActionCancel">取消</string>
+    <string name="netpActionNotNow">现在不要</string>
+    <string name="netpActionGoToSettings">前往设置</string>
+    <string name="netpAlwaysOnPromotionHeading">设置为始终开启</string>
+    <string name="netpAlwaysOnPromotionBody">前往设备的 DuckDuckGo VPN 设置并启用 <b>始终开启的 VPN</b>为防止安卓系统禁用保护功能。\n\n请确保将其他设置关闭。</string>
+    <string name="netpAlwaysOnLockdownBody">为避免应用出现问题，请前往您设备的…… <b>DuckDuckGo 的 VPN 设置</b>并禁用 <b>阻止未使用 VPN 的连接。</b></string>
+    <string name="netpAlwaysOnLockdownHeading">更改您的 VPN 设置</string>
+    <string name="netpBannerVpnRevoked"><b>VPN已禁用。</b>您设备上的某个 VPN 应用可能已将其禁用。请使用开关重新启用。</string>
+    <string name="netpBannerAlwaysOnLockDownEnabled"><b>必须采取行动！</b>为避免应用出现问题，您需要更改安卓系统设置。 <annotation type="open_settings_link">更改设置</annotation></string>
+
+    <!--Breakage reporting -->
+    <string name="netpReportBreakageCategoryCrashes">应用程序卡顿或崩溃</string>
+    <string name="netpReportBreakageCategoryMessages">消息传递失败</string>
+    <string name="netpReportBreakageCategoryCalls">语音通话无法进行</string>
+    <string name="netpReportBreakageCategoryContent">内容加载缓慢</string>
+    <string name="netpReportBreakageCategoryConnection">应用无连接</string>
+    <string name="netpReportBreakageCategoryIot">无法连接本地设备</string>
+    <string name="netpReportBreakageCategoryFeatureRequest">功能请求</string>
+    <string name="netpReportBreakageCategoryOther">其他</string>
+
+    <string name="netpBetaDisclaimerFooter">DuckDuckGo VPN 在测试期间可免费使用。</string>
+
+    <!-- Manage -->
+    <string name="netpManagementManageHeader">管理</string>
+    <string name="netpManagementManageItemExclusion">排除的应用</string>
+    <string name="netpManagementManageItemExclusionSubtitleEmpty">没有任何</string>
+    <plurals name="netpManagementManageItemExclusionSubtitleAppCount">
+        <item quantity="one" instruction="Placeholder is a number">%1$d 应用程序</item>
+        <item quantity="other" instruction="Placeholder is a number">%1$d 应用</item>
+    </plurals>
+    <string name="netpManagementVpnSettings">VPN设置</string>
+
+    <!-- VPN settings -->
+    <string name="netpVpnSettingsGeneralHeader">一般的</string>
+    <string name="netpVpnSettingsSystemHeader">系统</string>
+    <string name="netpVpnNotificationSettingsTitle">VPN通知</string>
+    <string name="netpVpnSettingsTitle">VPN设置</string>
+    <string name="netpVpnSettingKillSwitch">始终开启</string>
+    <string name="netpVpnSettingAlwaysOn">始终开启</string>
+    <string name="netpManageRecentAppsProtectionAllowUnrestrictedBattTitle">允许应用不受限制地使用电池</string>
+    <string name="netpManageRecentAppsProtectionAllowUnrestrictedBattByline">在应用电池设置中，允许“无限制使用”，以防止 Android 在后台禁用 VPN。</string>
+    <string name="netpManageRecentAppsProtectionUnrestrictedBattTitle">应用电池使用不受限制</string>
+    <string name="netpManageRecentAppsProtectionUnrestrictedBattByline">在应用电池设置中，此设置可防止 Android 在后台禁用 VPN。</string>
+    <string name="netpVpnSettingAlwaysOnByline">VPN连接中断后自动恢复</string>
+    <string name="netpVpnSettingExcludeLocalNetworks">排除本地网络</string>
+    <string name="netpVpnSettingExcludeLocalNetworksByline">对于本地网络连接（例如连接到打印机），可以绕过 VPN。</string>
+    <string name="netpVpnSettingDnsLeak">DuckDuckGo VPN 通过将 DNS 查询通过 VPN 隧道路由到我们自己的解析器，防止 DNS 泄漏到您的互联网服务提供商。</string>
+    <string name="netpVpnSettingGeoswitching">首选地点</string>
+    <string name="netpVpnSettingGeoswitchingDefault">最近的可用</string>
+
+    <string name="netpVpnNotificationSettings">VPN通知</string>
+    <string name="netpVpnNotificationSettingsByLine">如果您的连接断开或 VPN 状态发生变化，您将收到通知。</string>
+    <string name="netpVpnSettingExcludeLocalNetworksBatteryUsage">不受限制的电池使用</string>
+    <string name="netpVpnSettingExcludeLocalNetworksBatteryUsageByline">防止安卓系统停止 VPN 连接。</string>
+
+    <string name="netpVpnSettingsPauseDuringCalls">Wi-Fi通话期间暂停VPN</string>
+    <string name="netpVpnSettingsPauseDuringCallsByline">Wi-Fi 通话进行中时暂时断开 VPN 连接，通话结束后自动重新连接。</string>
+
+    <!-- Pause during calls -->
+    <string name="netpGrantPhonePermissionTitle">需要电话权限</string>
+    <string name="netpGrantPhonePermissionByline">要启用此设置，您需要允许 DuckDuckGo 通过系统设置拨打和管理电话。</string>
+    <string name="netpGrantPhonePermissionActionPositive">设置</string>
+    <string name="netpGrantPhonePermissionActionNegative">取消</string>
+
+    <!-- VPN Notification settings -->
+    <string name="netpVpnNotifyMeTitle">通知已禁用</string>
+    <string name="netpVpnNotifyMeByLine">获取 VPN 事件通知</string>
+
+    <!-- Exclusion list -->
+    <string name="netpExclusionListTitle">管理应用</string>
+    <string name="netpExclusionListHeaderDefault">DuckDuckGo VPN 默认在所有应用中启用。如果启用 VPN 后应用出现问题，请尝试禁用该应用的 VPN 保护。</string>
+    <string name="netpExclusionListHeaderDisabled">DuckDuckGo VPN 已禁用。</string>
+    <string name="netpExclusionListExcludedReasonManuallyDisabled">手动禁用</string>
+    <string name="netpExclusionListExcludedReasonManuallyEnabled">手动启用</string>
+    <string name="netpExclusionListExcludedReasonIssuesMayOccur">启用后可能会出现应用程序问题</string>
+    <string name="netpExclusionListFilterMenuProtectedLabel">保护已启用</string>
+    <string name="netpExclusionListFilterMenuUnprotectedLabel">保护已禁用</string>
+    <string name="netpExclusionListFilterMenuAllLabel">全部</string>
+    <string name="netpExclusionListManuallyDisableAppDialogTitle">报告问题？</string>
+    <string name="netpExclusionListManuallyDisableAppDialogLabel" instruction="Placeholder is the name of an app">如果您因为遇到应用问题而禁用了 %1$s  的 VPN，请告知我们。\n\n我们还将禁用 %1$s 的应用跟踪保护。</string>
+    <string name="netpExclusionListManuallyCTAReportIssue">报告问题</string>
+    <string name="netpExclusionListManuallyCTANotNow">现在不要</string>
+    <string name="netpExclusionListManuallyCTACancel">取消</string>
+    <string name="netpExclusionListManuallyCTARestore">恢复</string>
+    <string name="netpExclusionListManuallyMenuRestore">恢复所有应用的保护</string>
+    <string name="netpExclusionListManuallyMenuReport">报告应用问题</string>
+    <string name="netpExclusionListRestoreDefaultsTitle">恢复所有应用的保护？</string>
+    <string name="netpExclusionListRestoreDefaultsMessage">这将更新您的自定义保护设置，并为所有应用程序启用 VPN。您以后随时可以再次更改您的保护设置。</string>
+    <string name="netpExclusionListRestoreDefaultSnackbar">保护功能已恢复为默认设置</string>
+    <string name="netpExclusionListRestoreDefaultsDisclaimer">启用保护功能会将应用程序的名称发送给 DuckDuckGo。</string>
+
+    <!-- System apps exclusion list -->
+    <string name="netpExclusionListSystemAppsHeader">Android 系统应用</string>
+    <string name="netpExclusionListWarningTitle">关于系统应用排除项</string>
+    <string name="netpExclusionListWarningMessage">这组应用程序使用的互联网流量（包括后台连接）将不受 VPN 保护。如果问题仍然存在，请考虑重新启用 VPN 以防止意外数据泄露。</string>
+    <string name="netpExclusionListWarningActionPositive">好的</string>
+
+    <!-- About -->
+    <string name="netpManagementAboutHeader">关于</string>
+    <string name="netpManagementAboutItemFaqs">常见问题解答和支持</string>
+    <string name="netpManagementAboutItemShareFeedback">发送反馈</string>
+
+    <!-- FAQS -->
+    <string name="netpFaqTitle">常见问题解答和支持</string>
+    <string name="netpFaqQuestionOne">DuckDuckGo VPN 的工作原理是什么？</string>
+    <string name="netpFaqAnswerOne">VPN 使用开源的 WireGuard 协议在您的设备上配置虚拟专用网络 (VPN)。启用后，您设备上的所有流量都会先进行加密，然后通过最近的 VPN 服务器进行路由，从而保护您的浏览活动不被互联网服务提供商知晓，并对您访问的应用和网站隐藏您的位置信息。</string>
+    <string name="netpFaqQuestionTwo">只有我的网页浏览活动受到保护吗？</string>
+    <string name="netpFaqAnswerTwo">您设备上的所有网络活动均受到保护。</string>
+    <string name="netpFaqQuestionThree">DuckDuckGo 会保留我的数据日志吗？</string>
+    <string name="netpFaqAnswerThree">不，我们不存储日志。</string>
+    <string name="netpFaqQuestionFour">VPN服务器位于哪里？</string>
+    <string name="netpFaqAnswerFour">DuckDuckGo 提供的服务器数量有限，而 DuckDuckGo VPN 处于测试阶段，服务器位于美国、加拿大和欧洲。</string>
+    <string name="netpFaqQuestionSix">为什么有些应用在开启 VPN 后无法正常工作？</string>
+    <string name="netpFaqAnswerSix">有些网站和应用会故意限制使用 VPN 的用户访问。例如，它们可能会要求你完成验证码 (CAPTCHA) 以确认你是真人而非机器人。如果你在使用某个应用时反复遇到问题，可以在 DuckDuckGo VPN 设置中将其完全排除在 VPN 连接之外。</string>
+    <string name="netpFaqQuestionSeven">为什么我无法关闭 VPN 通知？</string>
+    <string name="netpFaqAnswerSeven">Android 系统要求 VPN 在启用期间显示持续通知。</string>
+    <string name="netpFaqQuestionEight">该VPN是否兼容应用跟踪保护？</string>
+    <string name="netpFaqAnswerEight">是的，VPN 和应用追踪保护可以同时开启。其他 VPN 与 DuckDuckGo 应用追踪保护不兼容。</string>
+    <string name="netpFaqQuestionNine">VPN可以免费使用吗？</string>
+    <string name="netpFaqAnswerNine">DuckDuckGo VPN目前处于测试阶段，可免费使用。最终将作为付费服务提供。</string>
+
+    <!-- Notifications -->
+    <string name="netpNotificationCTAEnableNetp">连接</string>
+    <string name="netpNotificationCTAReportIssue">应用程序出现问题？</string>
+    <string name="netpNotificationDisabled">VPN 已断开连接。点击以继续保护您的设备流量。</string>
+    <string name="netpNotificationDisabledByVpn">您设备上的 VPN 应用断开了 DuckDuckGo VPN 的连接。点击重新连接。</string>
+    <string name="netpUnsafeWifi">连接到了不安全的无线网络。</string>
+    <string name="netpNotificationCTAReconnectNow">立即重新连接</string>
+    <string name="netpNotificationSnoozeTitle">VPN 暂停使用</string>
+    <string name="netpNotificationSnoozeBody" instruction="Placeholder is time in hh:mm format">VPN 将在 %1$s 重新连接</string>
+    <string name="netpNotificationVpnAccessRevoked">由于订阅过期，VPN 已断开连接。请订阅 DuckDuckGo 以重新连接 VPN。</string>
+
+    <!-- Geoswitching -->
+    <string name="netpGeoswitchingTitle">VPN位置</string>
+    <string name="netpGeoswitchingHeaderRecommended">受到推崇的</string>
+    <string name="netpGeoswitchingDefaultTitle">最近的可用</string>
+    <string name="netpGeoswitchingDefaultSubtitle">自动连接到我们能找到的最近的服务器</string>
+    <string name="netpGeoswitchingHeaderCustom">风俗</string>
+    <string name="netpGeoswitchingHeaderCountrySubtitle" instruction="Placeholder is a number greater than 1">%1$d 城市</string>
+
+    <!-- Access revoked-->
+    <string name="netpDialogVpnAccessRevokedTitle">由于订阅过期，VPN已断开连接</string>
+    <string name="netpDialogVpnAccessRevokedBody">订阅 DuckDuckGo 以重新连接 VPN。</string>
+    <string name="netpDialogVpnAccessRevokedPositiveAction">订阅</string>
+    <string name="netpDialogVpnAccessRevokedNegativeAction">解雇</string>
+
+    <!-- Susbcription -->
+    <string name="netpVerifySubscriptionLabel">验证订阅</string>
+    <string name="netpVerifySubscriptionInProgress">请稍候，我们正在验证您的订阅信息……</string>
+    <string name="netpVerifySubscriptionNoSubscription">糟糕！您没有任何有效的订阅。</string>
+    <string name="netpVerifySubscriptionNoEntitlement">糟糕！您的订阅不适用于 DuckDuckGo VPN。</string>
+
+    <!-- NetP Settings-->
+    <string name="netpSubscriptionSettingsTitle" translatable="false">VPN</string>
+
+    <!-- Custom DNS -->
+    <string name="netpSetttingDnsHeader" translatable="false">DNS</string>
+    <string name="netpCustomDnsSettingText">DNS服务器</string>
+    <string name="netpPrivateDns">私有 DNS</string>
+    <string name="netpCustomDnsDefault" translatable="false">DuckDuckGo</string>
+    <string name="netpCustomDnsDefaultBlockMalware">DuckDuckGo（诈骗拦截器）</string>
+    <string name="netpCustomDnsDefaultOption">DuckDuckGo（推荐）</string>
+    <string name="netpCustomDnsCustom">风俗</string>
+    <string name="netpCustomDnsInputAddressHint">IPv4 地址</string>
+    <string name="netpCustomDnsApply">申请</string>
+    <string name="netpCustomDnsCustomHeader">DNS服务器</string>
+    <string name="netpCustomDnsPrivateDnsWarning">系统 DNS 设置中已指定私有 DNS。关闭私有 DNS 可为 DuckDuckGo VPN 设置自定义 DNS。 <annotation type="open_settings_link">打开系统设置</annotation></string>
+    <string name="netpCustomDnsWarning">使用自定义 DNS 服务器可能会影响浏览速度，如果服务器不安全或不可靠，还会将您的活动暴露给第三方。</string>
+    <string name="netpDdgDnsByLine">DuckDuckGo 通过我们的 DNS 服务器路由 DNS 查询，因此您的互联网服务提供商无法看到您访问的网站。</string>
+
+    <!-- Block malware DNS -->
+    <string name="netpDnsBlockMalwareHeader">恶意内容拦截</string>
+    <string name="netpDnsBlockMalwarePrimary">诈骗拦截器</string>
+    <string name="netpDnsBlockMalwareByline">使用 DNS 级黑名单屏蔽 15 万多个被标记为托管恶意软件、网络钓鱼攻击和网络诈骗的域名。 <annotation type="learn_more_link">了解更多</annotation></string>
+    <string name="netpDnsBlockMalwareFaqsTitle">DNS黑名单</string>
+
+    <!-- Auto-exclude -->
+    <string name="netpAutoExcludePromptTitle">您是否要排除与 VPN 不兼容的应用？</string>
+    <string name="netpAutoExcludePromptMessage" instruction="Placeholder is a phrase that contains a number">我们在 VPN 连接期间发现了 %1$s 。</string>
+    <plurals name="netpAutoExcludeAppLabel">
+        <item quantity="one" instruction="Placeholder is a number">%1$d 一款与 VPN 不兼容的新应用。请将该应用排除在外以使用它。</item>
+        <item quantity="other" instruction="Placeholder is a number">%1$d 个与VPN不兼容的新应用。请将这些应用排除在外以使用它们。</item>
+    </plurals>
+
+    <string name="netpAutoExcludePromptExcludeAllTitle">您是否要排除所有与 VPN 不兼容的应用？</string>
+    <plurals name="netpAutoExcludeAllAppLabel">
+        <item quantity="one" instruction="Placeholder is a number">%1$d 其他与VPN不兼容的应用。请将该应用排除在外以使用它。</item>
+        <item quantity="other" instruction="Placeholder is a number">%1$d 其他与VPN不兼容的应用。请将这些应用排除在外以使用它们。</item>
+    </plurals>
+    <string name="netpAutoExcludePromptOptionEnable">自动排除不兼容的应用</string>
+    <string name="netpAutoExcludePromptActionAdd">排除应用</string>
+    <string name="netpAutoExcludePromptActionCancel">跳过</string>
+    <string name="netpAutoExcludeToggleName">自动排除与 VPN 不兼容的应用。</string>
+    <string name="netpExclusionListLabelAutoExclude">与VPN不兼容</string>
+    <string name="netpExclusionListAutoExcludeDescription">某些应用，例如银行应用或流媒体应用，与 VPN 兼容性不佳。启用此设置后，我们会自动排除这些应用。</string>
+
+    <!-- Content Descriptions -->
+    <string name="netpCloseButtonContentDescription">关闭</string>
+    <string name="netpVpnIndicatorContentDescription">VPN状态指示器</string>
+
+</resources>

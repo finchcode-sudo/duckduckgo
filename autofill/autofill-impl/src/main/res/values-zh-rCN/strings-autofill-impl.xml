@@ -1,0 +1,331 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+  ~ Copyright (c) 2022 DuckDuckGo
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~     http://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  -->
+
+<!-- smartling.entity_escaping = false -->
+<!-- smartling.instruction_attributes = instruction -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="managementDisabledModeCta"><b>在“设置”中进行设置</b></string>
+
+    <string name="saveLoginDialogButtonSave">保存密码</string>
+    <string name="saveLoginMissingUsernameDialogButtonSave">保存密码</string>
+    <string name="saveLoginDialogNotNow">不要保存</string>
+    <string name="saveLoginDialogTitle">保存密码？</string>
+    <string name="saveLoginDialogMoreOptionsButtonLabel">更多选项</string>
+
+    <string name="useSavedLoginDialogTitle">使用已保存的密码？</string>
+    <string name="useSavedLoginDialogMissingUsernameButtonText" instruction="Placeholder is the name of a website">%1$s 的密码</string>
+    <string name="useSavedLoginDialogMissingUsernameMissingDomainButtonText">网站密码</string>
+    <string name="useSavedLoginDialogGroupThisWebsite">来自本网站</string>
+    <string name="useSavedLoginDialogFromDomainLabel" instruction="Placeholder is the URL of a website">来自 %1$s</string>
+
+    <string name="updateLoginDialogButtonUpdatePassword">更新密码</string>
+    <string name="updateLoginDialogButtonNotNow">不要保存</string>
+
+    <string name="updateLoginDialogTitleUpdateUsername">需要更新用户名吗？</string>
+    <string name="updateLoginDialogButtonUpdateUsername">更新用户名</string>
+
+    <string name="updateLoginDialogTitleLine" instruction="Placeholder is the user's username for this site">更新 \n%1$s 的密码？</string>
+    <string name="updateLoginUpdatePasswordExplanation" >DuckDuckGo会将您设备上保存的密码更新到此版本。</string>
+
+    <string name="autofillDialogCloseButtonContentDescription">关闭自动填充对话框</string>
+
+    <string name="credentialManagementEditUsernameHint">用户名</string>
+    <string name="credentialManagementEditPasswordHint">密码</string>
+    <string name="credentialManagementEditWebsiteHint">网站网址</string>
+    <string name="credentialManagementEditNotesHint">笔记</string>
+    <string name="credentialManagementEditButtonDelete">删除</string>
+    <string name="credentialManagementEditButtonSaveChanges">保存更改</string>
+    <string name="credentialManagementEditButtonCopyUsername">复制用户名</string>
+    <string name="credentialManagementEditButtonCopyPassword">复制密码</string>
+
+    <string name="credentialManagementViewMenuEdit">编辑</string>
+    <string name="credentialManagementViewMenuDelete">删除</string>
+
+    <string name="credentialManagementSuggestionsLabel">建议</string>
+
+    <string name="credentialManagementWebViewIncompatibleErrorMessage">由于您的 Android WebView 版本过旧或不兼容，因此无法使用密码自动填充功能。</string>
+
+    <string name="autofillManagementSearchClearDescription">清除搜索输入</string>
+    <string name="autofillManagementNoSearchResults" instruction="Placeholder is the query the user has searched for. e.g., No results for 'kittens'">没有找到与“%1$s”相关的结果</string>
+
+    <string name="autofillDeleteLoginDialogCancel">取消</string>
+    <string name="autofillDeleteLoginDialogDelete">删除</string>
+
+    <!-- Autofill Management Survey Prompt, shown only to English locale so marked as not translatable -->
+    <string name="autofillManagementSurveyPromptTitle" translatable="false">请帮助我们改进！</string>
+    <string name="autofillManagementSurveyPromptMessage" translatable="false">我们希望改进DuckDuckGo的密码使用体验。</string>
+    <string name="autofillManagementSurveyPromptAcceptButtonText" translatable="false">参与调查</string>
+
+    <string name="autofillManagementUsernameCopied">用户名已复制</string>
+    <string name="autofillManagementPasswordCopied">密码已复制</string>
+
+    <string name="autofill_password_generation_offer_title">使用DuckDuckGo提供的强密码？</string>
+    <string name="autofill_password_generation_offer_accept">使用强密码</string>
+    <string name="autofill_password_generation_offer_decline">创建我自己</string>
+
+    <string name="deviceNotSupportedTitle">设备不支持</string>
+
+    <string name="autofillManagementUndoDeletion">撤销</string>
+
+    <string name="credentialManagementLinkButtonContentDescription" instruction="Accessibility text for a button that will show next to a text field containing a website address; it will launch the website when tapped">打开网站</string>
+
+    <string name="credentialManagementDuckAddressLabel" translatable="false">鸭子地址</string>
+
+    <string name="credentialManagementDeactivateDuckAddressDialogTitle" instruction="'Duck Address' is the feature name, and should not be translated. We are confirming with the user that they are about to deactivate their private 'Duck Address'">停用私人鸭子地址？</string>
+    <string name="credentialManagementDeactivateDuckAddressDialogMessage" instruction="Placeholder is an email address">发送到 %1$s  的电子邮件将不再转发到您的收件箱。</string>
+    <string name="credentialManagementDeactivateDuckAddressPositiveButton" instruction="This is the text shown on a button. When pressed, it will deactivate their email address, meaning emails sent there will no longer be forwarded to their inbox">停用</string>
+    <string name="credentialManagementActivateDuckAddressDialogTitle" instruction="'Duck Address' is the feature name, and should not be translated. We are confirming with the user that they are about to reactivate their private 'Duck Address'">重新激活私人鸭子地址？</string>
+    <string name="credentialManagementActivateDuckAddressDialogMessage" instruction="Placeholder is an email address">发送到 %1$s  的电子邮件将再次转发到您的收件箱。</string>
+    <string name="credentialManagementActivateDuckAddressPositiveButton" instruction="This is the text shown on a button. When pressed, it will reactivate their email address, meaning emails sent there will again be forwarded to their inbox">重新激活</string>
+
+    <string name="credentialManagementDuckAddressActivatedLabel" instruction="This indicates that the 'status' of their private 'Duck Address' is active">积极的</string>
+    <string name="credentialManagementDuckAddressActivatingLabel" instruction="This is text shown briefly while changing the status of their 'Duck Address', going from deactivated to active">激活…</string>
+
+    <string name="credentialManagementDuckAddressDeactivatedLabel" instruction="This indicates that the 'status' of their private 'Duck Address' is deactivated">已停用</string>
+    <string name="credentialManagementDuckAddressDeactivatingLabel" instruction="This is text shown briefly while changing the status of their 'Duck Address', going from active to deactivated">正在停用…</string>
+
+    <string name="credentialManagementDuckAddressManagementTemporarilyUnavailable" instruction="Error message shown when unable to manage this 'Duck Address' right now">该地址的管理暂时无法使用。</string>
+
+    <string name="credentialManagementEnableEmailProtectionPrompt" instruction="'Duck Addresses' is the feature name, and should not be translated."><annotation type="enable_duck_address">启用电子邮件保护</annotation>管理此设备上的 Duck Addresses。</string>
+
+    <string name="autofill_email_protection_choose_email_dialog_title">选择电子邮件地址</string>
+    <string name="autofillTooltipUseYourAliasDescription">阻止电子邮件追踪器</string>
+    <string name="autofillTooltipGenerateAddress" instruction="'Duck Address' is the feature name, and should not be translated.">生成私有鸭子地址</string>
+    <string name="autofillTooltipGenerateAddressDescription" instruction="'hide address' refers to using an alias so your real email address is not used">阻止电子邮件追踪器 &amp; 隐藏地址</string>
+
+    <string name="autofillDisableAutofillPromptMessage">您可随时在“设置”中禁用此功能。</string>
+    <string name="autofillDisableAutofillPromptPositiveButton">继续储蓄</string>
+    <string name="autofillDisableAutofillPromptNegativeButton">禁用</string>
+
+    <string name="autofillEmailProtectionInContextSignUpDialogTitle">隐藏您的电子邮件并阻止追踪器</string>
+    <string name="autofillEmailProtectionInContextSignUpDialogFeatureName">电子邮件保护</string>
+    <string name="autofillEmailProtectionInContextSignUpDialogExplanation">创建一个独一无二的随机地址，该地址还能移除隐藏的跟踪器并将电子邮件转发到您的收件箱。</string>
+    <string name="autofillEmailProtectionInContextSignUpDialogProtectEmailButtonText">保护我的电子邮件</string>
+    <string name="autofillEmailProtectionInContextSignUpDialogDoNotShowAgainButtonText">不要再次显示</string>
+    <string name="autofillEmailProtectionInContextSignUpConfirmExitDialogTitle">如果您现在退出，您的鸭子地址将不会被保存。</string>
+    <string name="autofillEmailProtectionInContextSignUpConfirmExitDialogPositiveButton">继续设置</string>
+    <string name="autofillEmailProtectionInContextSignUpConfirmExitDialogNegativeButton">退出设置</string>
+
+    <string name="autofillManagementScreenTitle">密码</string>
+    <string name="autofillManagementScreenTitleNew">密码 &amp; 自动填充</string>
+    <string name="credentialManagementNoLoginsSavedTitle">尚未保存任何密码</string>
+    <string name="credentialManagementAutofillToggleLabel">保存并自动填充密码</string>
+    <string name="credentialManagementAutofillSubtitle">密码已加密。除了您之外，任何人都看不到，包括我们也看不到。 <annotation type="learn_more_link">了解更多</annotation></string>
+    <string name="credentialManagementAutofillHelpPageTitle">密码管理器安全</string>
+    <string name="saveLoginDialogSubtitle">使用 DuckDuckGo Passwords 安全地将您的密码存储在设备上。 &amp; 自动填充。</string>
+    <string name="autofillManagementAddLogin">添加密码</string>
+    <string name="credentialManagementEditLoginTitleHint">标题</string>
+    <string name="autofillManagementDeletedConfirmation">密码已删除</string>
+    <string name="credentialManagementEditLastUpdated" instruction="Placeholder is a date">最后更新时间 %1$s</string>
+    <string name="autofillDisableAutofillPromptTitle">您想继续保存密码吗？</string>
+    <string name="deviceNotSupportedSubtitle">为了安全地存储密码，我们需要对密码进行加密并将其存储在您的设备上。由于您的设备不支持加密存储，因此无法保存和自动填充密码。</string>
+    <string name="autofill_password_generation_offer_message">密码安全地存储在您的设备上。</string>
+    <string name="autofillManagementSearchLogins">搜索密码</string>
+    <string name="biometric_prompt_title">密码已锁定</string>
+    <string name="autofill_auth_text_for_access">解锁设备以访问密码</string>
+    <string name="managementDisabledModeTitle">保护您的设备以保存密码。</string>
+    <string name="managementDisabledModeSubtitle">设备锁定图案、PIN 码或生物识别技术是保护密码安全所必需的。</string>
+    <string name="credentialManagementEditTitle">编辑密码</string>
+
+    <string name="credentials_limit_warning"><b>同步已暂停</b>您已达到密码数量上限。请删除一些密码以恢复同步。\n\n<annotation type="manage_logins">管理密码</annotation></string>
+    <string name="credentials_limit_warning_notif"><b>密码同步已暂停</b>您已达到密码数量上限。请删除一些密码以恢复同步。</string>
+    <string name="credentials_invalid_request_warning"><b>同步已暂停</b>部分密码格式不正确或过长，因此未能同步。\n\n<annotation type="manage_logins">管理密码</annotation></string>
+    <string name="credentials_invalid_request_warning_notif"><b>密码同步已暂停</b>部分密码格式不正确或过长，因此未同步。</string>
+
+    <string name="saveLoginDialogNeverForThisSite">切勿索取此网站</string>
+    <string name="saveOnboardingLoginDialogSecondaryButton">不，谢谢</string>
+    <string name="credentialManagementInstructionNeverForThisSite">如果您重置了已排除的网站，下次登录这些网站时，系统会提示您保存密码。</string>
+    <string name="credentialManagementClearNeverForThisSiteList">重置已排除的网站</string>
+    <string name="credentialManagementClearNeverForThisSiteDialogTitle">重置已排除的网站？</string>
+    <string name="credentialManagementClearNeverForThisSiteDialogPositiveButton">重置</string>
+    <string name="credentialManagementClearNeverForThisSiteDialogNegativeButton">取消</string>
+
+    <string name="credentialManagementDeleteAllPasswordsMenu">删除所有密码</string>
+
+    <plurals name="credentialManagementDeleteAllPasswordsSnackbarConfirmation" instruction="Placeholder is a number representing how many passwords were deleted">
+        <item quantity="one">%1$d 密码已删除</item>
+        <item quantity="other">%1$d 密码已删除</item>
+    </plurals>
+
+    <string name="autofill_auth_text_for_delete_all">请进行身份验证以确认您是否要删除所有密码。</string>
+    <string name="autofill_title_text_for_delete_all">删除所有密码</string>
+
+    <!-- Sync settings screen -->
+    <plurals name="syncCredentialInvalidItemsWarning" instruction="%1$ represents a site name or url, %2$d is the number of other invalid sites">
+        <item quantity="one">您的 %1$s  密码无法同步，因为其中一个字段超过了字符限制。\n\n</item>
+        <item quantity="other">您在 %1$s  和 %2$d  个其他站点上的密码无法同步，因为其中一些字段超过了字符限制。\n\n</item>
+    </plurals>
+    <string name="syncCredentialInvalidItemsWarningLink"><annotation type="manage_passwords">管理密码</annotation></string>
+
+    <string name="credentialManagementDeleteAllPasswordsDialogFirstInstructionNotSyncedSingular">您的密码将从此设备中删除。</string>
+    <plurals name="credentialManagementDeleteAllPasswordsDialogFirstInstructionNotSyncedPlural" tools:ignore="ImpliedQuantity">
+        <item quantity="other">您的密码将从此设备中删除。</item>
+    </plurals>
+
+    <string name="credentialManagementDeleteAllPasswordsFirstInstructionSyncedSingular">您的密码将从所有已同步的设备中删除。</string>
+    <plurals name="credentialManagementDeleteAllPasswordsFirstInstructionSyncedPlural" tools:ignore="ImpliedQuantity">
+        <item quantity="other">您的密码将从所有已同步的设备中删除。</item>
+    </plurals>
+
+    <string name="credentialManagementDeleteAllPasswordsDialogConfirmationTitleSingular">您确定要删除此密码吗？</string>
+    <plurals name="credentialManagementDeleteAllPasswordsDialogConfirmationTitlePlural" tools:ignore="ImpliedQuantity" instruction="Placeholder is a number representing how many passwords will be deleted">
+        <item quantity="other">您确定要删除 %1$d  个密码吗？</item>
+    </plurals>
+
+    <string name="credentialManagementDeleteAllSecondInstructionSingular">请确保您仍然可以访问您的帐户。</string>
+    <plurals name="credentialManagementDeleteAllSecondInstructionPlural" tools:ignore="ImpliedQuantity">
+        <item quantity="other">请确保您仍然可以访问您的账户。</item>
+    </plurals>
+
+    <string name="credentialManagementNoLoginsSavedSubtitle">您可以将其他浏览器中保存的密码导入到 DuckDuckGo 中。</string>
+
+    <string name="autofillManagementImportPasswords">导入密码</string>
+    <string name="autofillManagementHowToSyncDesktopPasswords">同步桌面密码</string>
+    <string name="autofillManagementImportPasswordsHowToTitle">如何导入密码</string>
+    <string name="autofillManagementHowToSyncDesktopPasswordsTitle">如何同步桌面密码</string>
+    <string name="autofillManagementImportPasswordsHowToInstruction">在 DuckDuckGo 浏览器的桌面版中导入密码，然后在设备间同步。</string>
+    <string name="autofillManagementImportPasswordsGetDesktopBrowserButtonText">获取桌面浏览器</string>
+    <string name="autofillManagementImportPasswordsGetDesktopBrowserIntentTitle">获取适用于 Mac 或 Windows 的 DuckDuckGo 浏览器</string>
+    <string name="autofillManagementImportPasswordsGetDesktopBrowserIntentMessage" instruction="Placeholder is a URL">使用 DuckDuckGo 桌面浏览器进行私密搜索并屏蔽追踪器。立即在您的计算机上访问此链接进行下载。\n\n%1$s</string>
+    <string name="autofillManagementImportPasswordsSyncWithDesktopButtonText">与桌面同步</string>
+    <string name="autofillManagementImportPasswordsImportFromDesktopTitle">从桌面浏览器导入：</string>
+    <string name="autofillManagementImportPasswordsImportFromDesktopInstructionOne">在 Mac 或 Windows 上打开 DuckDuckGo</string>
+    <string name="autofillManagementImportPasswordsImportFromDesktopInstructionTwo">"<![CDATA[Go to <b>设置</b> > <b>密码</b>]]>"</string>
+    <string name="autofillManagementImportPasswordsImportFromDesktopInstructionThree">选择 <![CDATA[<b>导入密码</b>]]>…并按照步骤导入</string>
+    <string name="autofillManagementImportPasswordsImportFromDesktopInstructionFour">将文件导入电脑后，即可在此设备上设置同步。</string>
+
+    <string name="autofillManagementImportPasswordsGetDesktopAppTitle">获取桌面应用程序</string>
+    <string name="autofillManagementImportPasswordsGetDesktopAppSubtitle">获取适用于 Mac 或 Windows 的 DuckDuckGo</string>
+    <string name="autofillManagementImportPasswordsGetDesktopAppInstruction">在您的电脑上，转到：</string>
+
+    <string name="autofillManagementReportBreakagePromptTitle">报告自动填充问题</string>
+    <string name="autofillManagementReportBreakagePromptSubtitle">匿名举报此网站的自动填充功能失效。密码绝不会被泄露。</string>
+    <string name="autofillManagementReportBreakageDialogTitle" instruction="Placeholder is a website URL">%1$s 上的报表自动填充功能无法正常工作？</string>
+    <string name="autofillManagementReportBreakageDialogMessage">发送给 DuckDuckGo 的报告是匿名的，不包含您的用户名、密码或任何其他个人身份信息。\n\n该报告仅包含网站 URL 和一些自动填充设置的状态。</string>
+    <string name="autofillManagementReportBreakageDialogPositiveButton">发送报告</string>
+    <string name="autofillManagementReportBreakageDialogNegativeButton">取消</string>
+    <string name="autofillManagementReportBreakageSuccessMessage">谢谢！您的报告将帮助我们改进 DuckDuckGo，让每个人都能更好地使用它。</string>
+
+    <!-- Save Dialog -->
+    <string name="onboardingSaveDialogKeyFeatureTitle">主要特点</string>
+    <string name="onboardingSaveDialogFeature1Title">无缝登录</string>
+    <string name="onboardingSaveDialogFeature1Subtitle">无需记住登录信息。</string>
+    <string name="onboardingSaveDialogFeature2Title">安全存储</string>
+    <string name="onboardingSaveDialogFeature2Subtitle">密码经过加密后存储在设备上，并使用您的安卓图案或PIN码进行锁定。</string>
+    <string name="onboardingSaveDialogFeature3Title">设备间同步</string>
+    <string name="onboardingSaveDialogFeature3Subtitle">端到端加密，准备就绪后即可轻松设置。</string>
+
+    <string name="autofillDisableInSettingsSnackbarText">您可以随时关闭密码保存功能。</string>
+    <string name="autofillDisableInSettingsSnackbarAction">打开设置</string>
+
+    <string name="newTabPageShortcutPasswords">密码</string>
+
+    <string name="autofillImportGooglePasswordsWebFlowTitle">导入密码</string>
+    <string name="autofillImportGooglePasswordsSuccessMessage" instruction="Placeholder is the number of passwords imported">从 Google 导入的 %1$d  个密码</string>
+    <string name="autofillImportCsvPasswordsSuccessMessage" instruction="Placeholder is the number of passwords imported">从 CSV 导入的 %1$d  个密码</string>
+
+    <string name="autofillImportGooglePasswordEmptyStateButtonTitle">从 Google 导入密码</string>
+    <string name="autofillImportGooglePasswordsPasswordsMenuTitle">从 Google 导入密码</string>
+
+    <string name="autofillSyncDesktopPasswordEmptyStateButtonTitle">同步桌面密码</string>
+    <string name="autofillSyncDesktopPasswordsMenuTitle">同步桌面密码</string>
+
+    <string name="importPasswordsChooseMethodDialogTitle">从 Google 导入密码</string>
+    <string name="importPasswordsChooseMethodDialogSubtitle">Google可能会要求您登录或输入密码进行确认。</string>
+    <string name="importPasswordsChooseMethodDialogSubtitleDeviceAuth">您的设备可能会要求您输入 PIN 码、密码或图案进行确认。</string>
+    <string name="importPasswordsChooseMethodDialogGpmButton">从 Google 导入</string>
+    <string name="importPasswordsChooseMethodDialogCsvButton">选择 CSV 文件</string>
+    <string name="importPasswordsChooseMethodDialogDesktopSyncButton">从桌面浏览器导入</string>
+
+    <string name="importPasswordsProcessingResultDialogTitleBeforeSuccess">导入到 DuckDuckGo</string>
+    <string name="importPasswordsProcessingResultDialogTitleUponSuccess">导入完成</string>
+    <string name="importPasswordsProcessingResultDialogDoneButtonText">知道了</string>
+    <string name="importPasswordsProcessingResultDialogResultImportFailed">密码导入失败</string>
+    <string name="importPasswordsProcessingResultDialogResultDuplicatesSkipped">已跳过（重复或无效）： <![CDATA[<b>%d</b>]]></string>
+    <string name="importPasswordsProcessingResultDialogResultPasswordsImported">已导入的密码： <![CDATA[<b>%d</b>]]></string>
+
+    <string name="serviceName" translatable="false">DuckDuckGo</string>
+    <string name="autofill_service_suggestion_open_passwords">打开密码</string>
+    <string name="autofill_service_select_password_activity">选择已保存的密码</string>
+
+    <!-- New autofill Settings screen -->
+    <string name="autofillSettingsActivityTitle">密码 &amp; 自动填充</string>
+    <string name="autofillSettingsClearNeverForThisSiteDialogTitle">重置已排除的网站？</string>
+    <string name="autofillSettingsInstructionNeverForThisSite">如果您重置了已排除的网站，下次登录这些网站时，系统会提示您保存密码。</string>
+    <string name="autofillSettingsClearNeverForThisSiteDialogPositiveButton">重置</string>
+    <string name="autofillSettingsClearNeverForThisSiteDialogNegativeButton">取消</string>
+    <string name="autofillSettingsPasswordsEntry">密码</string>
+    <string name="autofillSettingsAutofillToggleLabel">请求保存并自动填充</string>
+    <string name="autofillSettingsAutofillSubtitle">密码已加密。除了您之外，任何人都看不到，包括我们也看不到。 <annotation type="learn_more_link">了解更多</annotation></string>
+    <string name="autofillSettingsImportSectionLabel">导入密码</string>
+    <string name="autofillSettingsImportFromGoogleLabel">从 Google 导入密码</string>
+    <string name="autofillSettingsImportFromDesktopSync">同步桌面密码</string>
+    <string name="autofillSettingsResetExcludedSitesTitle">重置已排除的网站</string>
+
+    <string name="passwords_import_promo_title" instruction="The 'br' is a forced line break for English. It does not need to be included in translations.">请带上您的密码&lt;br /&gt;Google 到 DuckDuckGo</string>
+    <string name="passwords_import_promo_subtitle">快速安全地将您的密码导入 DuckDuckGo。Google 可能会要求您输入密码。</string>
+    <string name="passwords_import_promo_subtitle_device_auth">快速安全地将您的密码导入 DuckDuckGo。您的设备可能会要求您输入 PIN 码、密码或图案进行确认。</string>
+    <string name="passwords_import_promo_action">从 Google 导入</string>
+    <string name="passwords_import_promo_in_browser_title">将您的 Google 密码迁移到 DuckDuckGo</string>
+    <string name="passwords_import_promo_in_browser_title_device_auth">将您的 Google 密码导入 DuckDuckGo</string>
+    <string name="passwords_import_promo_in_browser_secondary_action_button">不要再问了</string>
+    <string name="passwords_import_promo_in_settings_title">从 Google 导入密码</string>
+    <string name="passwords_import_promo_in_settings_dismiss_text">隐藏</string>
+
+    <!-- Import Bookmarks Strings -->
+    <string name="importToDuckDuckGo">导入到 DuckDuckGo</string>
+    <string name="importBookmarksFromGoogleChromeFolderName">从 Chrome 导入</string>
+    <string name="importBookmarksFromGooglePreImportDialogTitle">从 Google 导入书签</string>
+    <string name="importBookmarksFromGooglePreImportDialogInstruction">Google可能会要求您登录或输入密码进行确认。</string>
+    <string name="importBookmarksFromGooglePreImportDialogImportButton">从 Google 导入</string>
+    <string name="importBookmarksFromGooglePreImportDialogSelectFileButton">选择书签文件…</string>
+    <string name="importBookmarksFromGoogleWebFlowTitle">导入书签</string>
+    <string name="importBookmarksProgressTitle">从谷歌导入…</string>
+    <string name="importBookmarksProgressSubtitle">保持此屏幕打开并耐心等待——应该不会超过一两分钟。</string>
+    <string name="importBookmarksProgressInfoMessage1">Google可能会要求您登录或输入密码进行确认。</string>
+    <string name="importBookmarksProgressInfoMessage2">Google可能会向您发送电子邮件，确认您的书签正在导出。</string>
+    <string name="importBookmarksFromGoogleCancelConfirmationDialogTitle">取消导入？</string>
+    <string name="importBookmarksFromGoogleCancelConfirmationDialogMessage">如果您现在取消，您的书签将不会被导入。</string>
+    <string name="importBookmarksFromGoogleCancelConfirmationDialogCancelImport">取消导入</string>
+    <string name="importBookmarksFromGoogleCancelConfirmationDialogContinue">继续</string>
+    <string name="importBookmarksFromGoogleSuccessBookmarksCount" instruction="Placeholder is the number of bookmarks that were imported">书签：%1$d</string>
+    <string name="importBookmarksSuccessTitle">@string/importToDuckDuckGo</string>
+    <string name="importBookmarksFinalDoneButton">关闭</string>
+    <string name="importBookmarksErrorTitle">@string/importToDuckDuckGo</string>
+    <string name="importBookmarksErrorGenericMessage">出问题了</string>
+    <string name="importBookmarksErrorGenericMessageSecondary">请确保您已连接到互联网，然后重试。</string>
+
+    <!-- Passwords import redesign: success and error -->
+    <string name="importPasswordsRedesignResultTitle">导入完成！</string>
+
+    <!-- Bookmarks import redesign: importing -->
+    <string name="importBookmarksRedesignImportingSubtitle">请稍等——保持窗口打开。应该只需要一两分钟。</string>
+    <string name="importBookmarksRedesignImportingFirstInfoRow">谷歌可能会要求您输入密码。</string>
+    <string name="importBookmarksRedesignImportingSecondInfoRow">谷歌会通过电子邮件确认您的数据已导出。您无需进行任何操作。</string>
+
+    <!-- Bookmarks import redesign: success and error -->
+    <string name="importBookmarksRedesignResultTitle">导入完成！</string>
+    <string name="importBookmarksRedesignSuccessImportedRow" instruction="Placeholder is the number of bookmarks that were imported">已导入书签： <![CDATA[<b>%1$d</b>]]></string>
+
+    <!-- Passwords import promo on the bookmarks import result screen -->
+    <string name="passwords_import_promo_in_bookmarks_import_title">将你的 Google 密码导入&#160;DuckDuckGo。</string>
+    <string name="passwords_import_promo_in_bookmarks_import_button">从 Google 导入密码</string>
+
+    <!-- Bookmarks import promo on the passwords import result screen -->
+    <string name="bookmarks_import_promo_in_passwords_import_title">将您在 Google 上的书签导入到&#160;DuckDuckGo。</string>
+    <string name="bookmarks_import_promo_in_passwords_import_button">从 Google 导入书签</string>
+
+</resources>

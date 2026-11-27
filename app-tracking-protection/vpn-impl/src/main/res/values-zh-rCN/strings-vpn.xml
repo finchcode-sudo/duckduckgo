@@ -1,0 +1,442 @@
+<!--
+  ~ Copyright (c) 2020 DuckDuckGo
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~     http://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  -->
+<!-- smartling.entity_escaping = false -->
+<!-- smartling.instruction_attributes = instruction -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="atp_name">应用程序跟踪保护</string>
+    <string name="refresh">刷新</string>
+
+    <!-- Debug Screens -->
+    <string name="atp_DiagnosticsMenuLabel">诊断</string>
+    <string name="atp_DataMenuLabel">数据统计</string>
+    <string name="atp_MeteredConnection" instruction="Placeholder is true or false">“计量：%1$s”</string>
+    <string name="atp_ConnectionStatus" instruction="Placeholder is true or false">VPN 已连接：%1$s"</string>
+    <string name="atp_NetworkAvailable" instruction="Placeholder is true or false">“已连接到互联网：%1$s”</string>
+    <string name="atp_DnsServers" instruction="Placeholder is a list of dns addresses">“活动网络 DNS：%1$s”</string>
+    <string name="atp_AppExitsReasonsTitle">应用退出原因</string>
+    <string name="atp_AppRestartsTitle">应用重启</string>
+
+    <!-- Diagnostics -->
+    <string name="vpnTimeRunning" instruction="Placeholder is the time expressed as a String that the vpn has been running">运行时间：%1$s</string>
+    <string name="vpnTrackerCompaniesBlockedToday" instruction="Placeholder is a number">今天被屏蔽的追踪器公司：%1$d</string>
+    <string name="vpnTrackerCompaniesBlockedThisWeek" instruction="Placeholder is a number">本周被屏蔽的追踪器公司：%1$d</string>
+    <string name="vpnTrackerCompaniesNone">目前还没有追踪公司被屏蔽。</string>
+    <string name="vpnTrackersBlockedToday" instruction="Placeholder is a number">今天被屏蔽的追踪器：%1$d</string>
+    <string name="vpnTrackersBlockedThisWeek" instruction="Placeholder is a number">本周被屏蔽的追踪器：%1$d</string>
+    <string name="vpnTrackersNone">“目前尚未拦截任何追踪器”</string>
+    <string name="vpnNotRunYet">VPN尚未运行</string>
+    <string name="vpnDataTransferred" instruction="%1$s is the size of data transferred, i.e. 340MB. %2$s is the amount of packets, i.e. 123 packets ">"%1$s\n%2$s 数据包"</string>
+
+    <!-- App Tracking Protection Ongoing Notification -->
+    <string name="atp_ReportIssue">应用程序出现问题？</string>
+    <string name="atp_OnInitialNotification">“应用跟踪保护已启用，并会阻止所有应用的跟踪尝试。”</string>
+    <string name="atp_OnNoTrackersNotificationHeader">“正在扫描跟踪活动……哔……啵”</string>
+    <plurals name="atp_OnNotification">
+        <item quantity="one" instruction="Placeholder is a number"><![CDATA[ Tracking attempts blocked <b>在 %1$d 应用程序中</b>（过去一小时）]]></item>
+        <item quantity="other" instruction="Placeholder is a number"><![CDATA[ Tracking attempts blocked <b>跨 %1$d 应用程序</b>（过去一小时）]]></item>
+    </plurals>
+    <string name="atp_DisabledNotification">应用追踪保护已禁用。点击继续阻止追踪尝试。</string>
+    <string name="atp_RevokedNotification">您设备上的 VPN 应用禁用了应用跟踪保护功能。点击即可重新启用。</string>
+
+    <!-- App Tracking Protection Daily Notification -->
+    <string name="atp_DailyTrackersNotificationOneTrackingZeroApps" instruction="Placeholder is a number"><![CDATA[ App Tracking Protection blocked <b>%1$d 跟踪尝试</b>（过去一天）]]></string>
+    <string name="atp_DailyTrackersNotificationOneTrackingOneApps" instruction="%1$d is the number of tracking attempts and %2$s is the name of the app where it happened"><![CDATA[ App Tracking Protection blocked <b>%1$d 次跟踪尝试在1个应用程序中进行，%2$s次跟踪尝试</b>（过去一天）]]></string>
+    <string name="atp_DailyTrackersNotificationOtherTrackingZeroApps" instruction="Placeholder is a number"><![CDATA[ App Tracking Protection blocked <b>%1$d 跟踪尝试</b>（过去一天）]]></string>
+    <string name="atp_DailyTrackersNotificationOtherTrackingOtherApps" instruction="%1$d is the number of tracking attempts, %2$d is the number of apps where the tracking took place, %3$s is the name of one of the apps where it happened"><![CDATA[ App Tracking Protection blocked <b>%1$d 个应用程序的跟踪尝试，包括%2$d 个应用程序，以及%3$s个应用程序。</b>（过去一天）]]></string>
+
+    <plurals name="atp_DailyTopCompanyNotification">
+        <item quantity="one" instruction="%1$s is the name of a company, %2$d is the number of apps the company tried to track the user"><![CDATA[%1$s tried to track you <b>在 %2$d 应用程序中</b>（过去一天）。 <b>查看更多</b>]]></item>
+        <item quantity="other" instruction="%1$s is the name of a company, %2$d is the number of apps the company tried to track the user"><![CDATA[%1$s tried to track you <b>跨 %2$d 应用程序</b>（过去一天）。 <b>查看更多</b>]]></item>
+    </plurals>
+
+    <plurals name="atp_DailyCompanyBlockedNotification">
+        <item quantity="one" instruction="Placeholder is the name of an app"><![CDATA[App Tracking Protection blocked the most tracking attempts in <b>%1$s</b>（过去一天）]]></item>
+        <item quantity="other" instruction="Both placeholders are the name of an app"><![CDATA[App Tracking Protection blocked the most tracking attempts in <b>%1$s</b>和 <b>%2$s</b>（过去一天）]]></item>
+    </plurals>
+
+    <string name="atp_DailyLastCompanyBlockedNotificationOneTimeZeroOtherApps" instruction="%1$s is name of the tracking company, i.e. Facebook. %2$d is the number of times we blocked their tracking attempts. %3$s is the name of the app where it happened"><![CDATA[App Tracking Protection blocked <b>%1$s %2$d 时间%3$s</b>（过去一天）]]></string>
+    <string name="atp_DailyLastCompanyBlockedNotificationOneTimeOneOtherApp" instruction="%1$s is name of the tracking company, i.e. Facebook. %2$d is the number of times we blocked their tracking attempts. %3$s is the name of the app where it happened"><![CDATA[App Tracking Protection blocked <b>%1$s %2$d 次在%3$s 和其他1个应用程序中</b>（过去一天）]]></string>
+    <string name="atp_DailyLastCompanyBlockedNotificationOneTimeMoreOtherApps" instruction="%1$s is name of the tracking company, i.e. Facebook. %2$d is the number of times we blocked their tracking attempts. %3$s is the name of the app where it happened, %4$d is the number of apps this the tracking also happened"><![CDATA[App Tracking Protection blocked <b>%1$s %2$d 时间在%3$s 和%4$d 其他应用程序中</b>（过去一天）]]></string>
+
+    <string name="atp_DailyLastCompanyBlockedNotificationOtherTimesZeroOtherApps" instruction="%1$s is name of the tracking company, i.e. Facebook. %2$d is the number of times we blocked their tracking attempts. %3$s is the name of the app where it happened"><![CDATA[App Tracking Protection blocked <b>%3$s 内的 %1$s %2$d  次</b>（过去一天）]]></string>
+    <string name="atp_DailyLastCompanyBlockedNotificationOtherTimesOneOtherApp" instruction="%1$s is name of the tracking company, i.e. Facebook. %2$d is the number of times we blocked their tracking attempts. %3$s is the name of the app where it happened"><![CDATA[App Tracking Protection blocked <b>%1$s %2$d 次在%3$s 和其他1个应用程序中</b>（过去一天）]]></string>
+    <string name="atp_DailyLastCompanyBlockedNotificationOtherTimesMoreOtherApps" instruction="%1$s is name of the tracking company, i.e. Facebook. %2$d is the number of times we blocked their tracking attempts. %3$s is the name of the app where it happened, %4$d is the number of apps this the tracking also happened"><![CDATA[App Tracking Protection blocked <b>%1$s %2$d 次在%3$s 和%4$d 其他应用程序中使用</b>（过去一天）]]></string>
+
+    <!-- App Tracking Protection Weekly Notification -->
+    <string name="atp_WeeklyCompanyTrackersBlockedNotificationOneTimeZeroOtherApps" instruction="%1$d is the number of the tracking attempts, %2$s is the name of the app where it happened"><![CDATA[App Tracking Protection blocked <b>%1$d 在 %2$s中的跟踪尝试</b>（过去一周）。]]></string>
+    <string name="atp_WeeklyCompanyTrackersBlockedNotificationOneTimeOneOtherApp" instruction="%1$d is the number of the tracking attempts, %2$s is the name of the app where it happened"><![CDATA[App Tracking Protection blocked <b>%1$d tracking attempt in %2$s</b> and 1 other app (past week).]]></string>
+    <string name="atp_WeeklyCompanyTrackersBlockedNotificationOneTimeMoreOtherApps" instruction="%1$d is the number of the tracking attempts, %2$s is the name of the app where it happened, %3$d is the number of other apps where this also happened"><![CDATA[App Tracking Protection blocked <b>%1$d 在 %2$s中的跟踪尝试</b>以及其他%3$d 个应用程序（过去一周）。]]></string>
+    <string name="atp_WeeklyCompanyTrackersBlockedNotificationOtherTimesZeroOtherApps" instruction="%1$d is the number of the tracking attempts, %2$s is the name of the app where it happened"><![CDATA[App Tracking Protection blocked <b>%1$d 在 %2$s中的跟踪尝试</b>（过去一周）。]]></string>
+    <string name="atp_WeeklyCompanyTrackersBlockedNotificationOtherTimesOneOtherApp" instruction="%1$d is the number of the tracking attempts, %2$s is the name of the app where it happened"><![CDATA[App Tracking Protection blocked <b>%1$d 在 %2$s中的跟踪尝试</b>以及上周使用的另外 1 个应用程序。]]></string>
+    <string name="atp_WeeklyCompanyTrackersBlockedNotificationOtherTimesMoreOtherApps" instruction="%1$d is the number of the tracking attempts, %2$s is the name of the app where it happened, %3$d is the number of other apps where this also happened"><![CDATA[App Tracking Protection blocked <b>%1$d 在 %2$s中的跟踪尝试</b>以及其他%3$d 个应用程序（过去一周）。]]></string>
+
+    <plurals name="atp_WeeklyCompanyTeaserNotification">
+        <item quantity="one" instruction="%1$s is name of the tracking company, i.e. Facebook. %2$d is the number of apps where blocked their tracking attempts. %3$s is the name of the app where it happened"><![CDATA[App Tracking Protection blocked <b>%1$s 在%2$d 应用中，%3$s</b>（过去一周）。]]></item>
+        <item quantity="other" instruction="%1$s is name of the tracking company, i.e. Facebook. %2$d is the number of apps where blocked their tracking attempts. %3$s is the name of one of the apps where it happened"><![CDATA[App Tracking Protection blocked <b>%1$s 跨%2$d 个应用程序，包括%3$s</b>（过去一周）。]]></item>
+    </plurals>
+
+    <string name="atp_EnableCTA">启用应用跟踪保护</string>
+
+    <string name="atp_DailyLastCompanyBlockedHomeTabOneTimeZeroOtherApps" instruction="%1$d is the number of tracking attempts, %2$s is the name of the app where it happened"><![CDATA[App Tracking Protection blocked <b>%1$d 在 %2$s中的跟踪尝试</b>（过去一小时）]]></string>
+    <string name="atp_DailyLastCompanyBlockedHomeTabOneTimeOneOtherApp" instruction="%1$d is the number of tracking attempts, %2$s is the name of an app where it happened"><![CDATA[App Tracking Protection blocked <b>%1$d 在%2$s 和其他1个应用程序中的跟踪尝试</b>（过去一小时）]]></string>
+    <string name="atp_DailyLastCompanyBlockedHomeTabOneTimeMoreOtherApps" instruction="%1$d is the number of tracking attempts, %2$s is the name of an app where it happened, %3$d is the number of other apps where it happened"><![CDATA[App Tracking Protection blocked <b>%1$d 在%2$s 和%3$d 其他应用程序中的跟踪尝试</b>（过去一小时）]]></string>
+    <string name="atp_DailyLastCompanyBlockedHomeTabOtherTimesZeroOtherApps" instruction="%1$d is the number of tracking attempts, %2$s is the name of the app where it happened"><![CDATA[App Tracking Protection blocked <b>%1$d 在 %2$s中的跟踪尝试</b>（过去一小时）]]></string>
+    <string name="atp_DailyLastCompanyBlockedHomeTabOtherTimesOneOtherApp" instruction="%1$d is the number of tracking attempts, %2$s is the name of an app where it happened"><![CDATA[App Tracking Protection blocked <b>%1$d 次在%2$s 和其他1个应用程序中的跟踪尝试</b>（过去一小时）]]></string>
+    <string name="atp_DailyLastCompanyBlockedHomeTabOtherTimesMoreOtherApps" instruction="%1$d is the number of tracking attempts, %2$s is the name of an app where it happened, %3$d is the number of other apps where it happened"><![CDATA[App Tracking Protection blocked <b>%1$d 在%2$s 和%3$d 其他应用程序中的跟踪尝试</b>（过去一小时）]]></string>
+
+    <!-- App Tracking Protection Privacy Report -->
+    <string name="atp_PrivacyReportEnabledTooltip">应用追踪保护已启用，并会阻止您设备上的所有追踪器。</string>
+
+    <!-- App Tracking Protection Onboarding -->
+    <string name="atp_OnboardingLogoDescription">启用应用跟踪保护</string>
+    <string name="atp_OnboardingLastPageOneTitle">轻松一步，提升应用隐私保护！</string>
+    <string name="atp_OnboardingLatsPageOneSubtitle" formatted="false">我们发现 <b>超过 96% 的热门免费应用</b>允许其他公司跟踪您的个人信息，即使在您睡觉时也是如此。\n\n查看哪些应用 <b>我们发现有其他公司跟踪您。</b>夺回控制权！</string>
+    <string name="atp_OnboardingLastPageTwoTitle">它是如何运作的？</string>
+    <string name="atp_OnboardingLastPageTwoSubTitle">应用程序跟踪保护 <b>检测并阻止其他公司的应用程序跟踪器</b>例如，当 Facebook 试图在健康应用程序中追踪你时。\n\n<b>它是免费的</b>这样您就可以像往常一样使用您的应用程序了。它在后台运行，有助于…… <b>日夜守护你。</b></string>
+    <string name="atp_OnboardingLastPageThreeTitle">谁可以看到你的数据？</string>
+    <string name="atp_OnboardingLastPageThreeSubTitle"><b>应用追踪保护并非 VPN。</b>但是，您的设备会将其识别为 VPN。这是因为它使用本地 VPN 连接来工作。\n\n应用跟踪保护则有所不同。<b>它绝不会将应用程序数据路由到外部服务器。</b>\n\n<annotation type="learn_more_link"><b>了解更多</b></annotation></string>
+    <string name="atp_FAQCta">应用追踪保护常见问题解答</string>
+    <string name="atp_OnboardingContinue">继续</string>
+    <string name="atp_OnboardingMaybeLater">也许以后</string>
+
+    <!-- App Tracking Protection Dax Onboarding -->
+    <string name="atp_daxOnboardingIntroTitle">应用程序跟踪保护</string>
+    <string name="atp_daxOnboardingIntroMessage" formatted="false">超过 96% 的热门免费应用允许其他公司追踪您的行踪，即使您未使用手机。应用追踪保护功能可以检测并阻止这些追踪行为。</string>
+    <string name="atp_daxOnboardingPermissionTitle">它是如何运作的？</string>
+    <string name="atp_daxOnboardingPermissionMessage">应用追踪保护并非 VPN，但您的设备会将其识别为 VPN。这是因为它使用本地 VPN 连接来工作，绝不会将应用数据路由到外部服务器。 <annotation type="learn_more_link">了解更多</annotation></string>
+
+    <!--  App Tracking Protection Enabled Activity -->
+    <string name="atp_EnabledTitle">太棒了！一切准备就绪。</string>
+    <string name="atp_EnabledMessage">应用跟踪保护显示 <b>设备上应用程序的实时列表</b>我们发现你试图跟踪你。</string>
+    <string name="atp_EnabledActivityCTA">查看应用跟踪摘要</string>
+    <string name="atp_EnabledSettings">您可以访问应用跟踪保护功能 <annotation type="settings_link">设置。</annotation></string>
+
+    <!-- New Tab Integration -->
+    <string name="atp_NewTabDisabled"><b>应用跟踪保护已禁用。</b>点击以继续阻止所有应用程序的跟踪尝试。</string>
+    <string name="atp_NewTabRevoked"><b>您设备上的 VPN 应用禁用了应用跟踪保护功能。</b>点击重新启用。</string>
+    <string name="atp_NewTabEnabled"><b>应用跟踪保护已启用</b>并阻止所有应用程序中的跟踪尝试。</string>
+
+    <!-- Exclusion List -->
+    <string name="atp_ExclusionListActivityTitle">所有应用</string>
+    <string name="atp_ExcludedAppsFeature">应用追踪保护功能可以检测并阻止其他公司的应用追踪器，例如当 Facebook 试图在健康应用中追踪您时。但公司仍可能在他们自己的应用中追踪您。\n\n如果某个应用运行异常，请尝试禁用该应用的保护功能。</string>
+    <string name="atp_ExcludedAppsEnabledLabel">为了解决已知的加载内容问题，DuckDuckGo可能会禁用某些应用的保护功能。除非您恢复默认设置，否则您的自定义设置不会更改。</string>
+    <string name="atp_ExcludedAppsDisabledLabel"><b>应用跟踪保护已禁用</b>应用跟踪保护是否导致您的应用出现问题 <annotation type="report_issues_link">报告问题</annotation></string>
+    <string name="atp_ExcludedAppsReport">报告其他应用的问题</string>
+    <string name="atp_ExcludedReasonManuallyDisabled">手动禁用</string>
+    <string name="atp_ExcludedReasonManuallyEnabled">手动启用</string>
+    <string name="atp_ExcludeAppsManuallyCTACancel">取消</string>
+    <string name="atp_ExcludeAppsManuallyCTARestore">恢复</string>
+    <string name="atp_ExcludeAppsManuallyEnableFooter">启用保护功能会将应用程序的名称发送给 DuckDuckGo。</string>
+    <string name="atp_ExcludeAppsManuallyDisableAnswerOne">它停止正常工作了，正如预期的那样。</string>
+    <string name="atp_ExcludeAppsManuallyDisableAnswerTwo">我并不介意在这个应用中被追踪。</string>
+    <string name="atp_ExcludeAppsManuallyDisableAnswerThree">出于其他原因</string>
+    <string name="atp_ExcludeAppsManuallyMenuRestore">恢复默认的受保护应用</string>
+    <string name="atp_ExcludeAppsManuallyMenuReport">报告应用问题</string>
+    <string name="atp_ExcludeAppsRestoreDefaultsTitle">恢复默认保护？</string>
+    <string name="atp_ExcludeAppsRestoreDefaultsMessage">您的自定义保护设置将更新为我们最新的默认保护措施。您以后可以随时更改您的保护设置。</string>
+    <string name="atp_ExcludeAppsRestoreDefaultSnackbar">保护功能已恢复为默认设置</string>
+    <string name="atp_ExcludeAppsRestoreDefaultsDisclaimer">启用保护功能会将应用程序的名称发送给 DuckDuckGo。</string>
+
+    <!--  Breakage report app list  -->
+    <string name="atp_ReportBreakageAppListActivityTitle">报告问题</string>
+    <string name="atp_ReportBreakageAppFeature"><b>选择出现问题的应用</b>您的反馈对我们改进非常有帮助！\n\n对应用追踪保护有任何一般性反馈？请使用 <annotation type="use_this_form_link">此表格</annotation>反而。</string>
+    <string name="atp_ReportBreakageAppEntry" instruction="Placeholder is the name of an app">%1$s 应用程序</string>
+    <string name="atp_ReportBreakageAppSubmitCta">提交</string>
+    <string name="atp_ReportBreakageAppNextCta">下一个</string>
+    <string name="atp_ReportBreakageFormWhatHappenedText">请描述一下发生了什么，你预期会发生什么，以及导致该问题的步骤。</string>
+    <string name="atp_ReportBreakageFormInputHint">请详细描述您遇到的问题。</string>
+    <string name="atp_ReportBreakageFormCheckboxText">点击“提交”即表示我同意 DuckDuckGo 可以使用本报告中的信息来改进应用程序的功能。
+    </string>
+    <string name="atp_ReportBreakageFormDisclaimerText">
+        <![CDATA[In addition to the details entered into this form, your app issue report will contain:<br/>&#8226; 应用程序包名<br/>&#8226; 应用中已屏蔽的追踪器列表<br/>&#8226; 是否启用特定 DuckDuckGo 功能<br/>&#8226; DuckDuckGo 应用诊断汇总<br/>]]>
+    </string>
+    <string name="atp_ReportBreakageSent">报告已发送，谢谢！您的反馈有助于我们改进应用追踪保护功能，让所有用户受益。</string>
+    <string name="atp_ThanksForTheFeedback">感谢您的反馈！</string>
+    <string name="atp_ReportBreakageCategoriesTitle">发生了什么事？</string>
+    <string name="atp_ReportBreakageCategoriesHint">发生了什么事？</string>
+    <string name="atp_ReportBreakageCategoryCrashes">应用程序卡顿或崩溃</string>
+    <string name="atp_ReportBreakageCategoryMessages">消息传递失败</string>
+    <string name="atp_ReportBreakageCategoryCalls">语音通话无法进行</string>
+    <string name="atp_ReportBreakageCategoryUploads">无法上传或共享文件</string>
+    <string name="atp_ReportBreakageCategoryDownloads">无法下载文件</string>
+    <string name="atp_ReportBreakageCategoryContent">内容加载缓慢</string>
+    <string name="atp_ReportBreakageCategoryConnection">应用无连接</string>
+    <string name="atp_ReportBreakageCategoryIot">无法连接本地设备</string>
+    <string name="atp_ReportBreakageCategoryOther">其他</string>
+
+    <!--  Tracker Profiling Info -->
+    <string name="atp_ProfilingActivityTitle">关于应用追踪器</string>
+    <string name="atp_ProfilingInfoTitle">什么是应用追踪器？</string>
+    <string name="atp_ProfilingInfoFirstParagraph" formatted="false">你可能听说过像谷歌和脸书这样的公司会在第三方网站上暗中追踪你的活动。但你知道它们也会通过你设备上的应用程序追踪你的个人信息吗？<b>超过 96% 的热门免费 Android 应用（100 款）</b>我们测试的设备中包含隐藏的第三方追踪器。其中，87% 的设备会将数据发送给 Google，68% 的设备会将数据发送给 Facebook。即使您未使用设备，这种情况也会发生。\n\n<b>应用程序中的追踪器可能可以访问更多信息。</b>比它们的网站追踪器同类产品更甚，例如，它们可以追踪你的位置，精确到你在建筑物的哪一层，你在工作时玩游戏的频率，以及你每天的睡眠时间和时长。 <b>即使你没有谷歌或脸书账号，他们仍然可以从你的应用程序中收集关于你的数据。</b>像Facebook和谷歌这样的追踪网络会利用这些零碎的信息 <b>建立你的数字档案。</b>有了它，追踪网络就能操纵你在网上看到的内容，并允许广告商根据你的数据竞价获得你的曝光机会。\n\n应用程序中的追踪器对隐私来说是一个大问题。 <b>但 DuckDuckGo 提供了一个可以提供帮助的解决方案。</b>在 DuckDuckGo 隐私浏览器应用中启用应用跟踪保护后，应用跟踪保护功能会阻止设备上其他应用中的许多跟踪器，同时 DuckDuckGo 应用还会阻止我们在您浏览网站时发现的跟踪器。 <b>这双重保护措施总体上减少了追踪公司对您了解的信息。</b>这样，您就可以更安心地使用应用程序，因为您知道自己受到了更多保护。</string>
+
+    <!--  App Tracking Protection Activity -->
+    <string name="atp_ActivityPastWeek">过去7天</string>
+    <string name="atp_ActivityTitle">应用程序跟踪保护</string>
+    <string name="atp_MostRecentActivityTitle">所有近期活动</string>
+    <string name="atp_ActivityRecentActivity">活动</string>
+    <string name="atp_ActivityCtaShowAll">查看所有近期活动</string>
+    <string name="atp_ActivityAppTrackersFAQ">什么是应用追踪器？</string>
+    <string name="atp_ActivityReportProblem">报告应用问题</string>
+    <string name="atp_ActivityBetaInstructions">Beta版使用说明</string>
+    <string name="atp_ActivityManageProtection">遇到问题了吗？</string>
+    <string name="atp_RecentAppActivity">最近的应用活动</string>
+
+    <string name="atp_ActivityTrackersCompanyBlockedOnetimeOneCompany"
+        instruction="Placeholder %1$s is the name of the app doing the tracking. Example: 1 tracking attempt blocked from 1 company in Venmo app.">
+        <![CDATA[1 tracking attempt blocked from 1 company in <b>%1$s</b>应用程序]]>
+    </string>
+    <string name="atp_ActivityTrackersCompanyBlockedOnetimeOtherCompanies"
+        instruction="Placeholder %1$d is the number of companies doing the tracking. Placeholder %2$s is the name of the app doing the tracking. Example: 1 tracking attempt blocked from 5 companies in Venmo app.">
+        <![CDATA[1 tracking attempt blocked from %1$d companies in <b>%2$s</b>应用程序]]>
+    </string>
+    <string name="atp_ActivityTrackersCompanyBlockedOtherTimesOneCompany"
+        instruction="Placeholder %1$d is the number of tracking attempts blocked. Placeholder %2$s is the name of the app doing the tracking. Example: 5 tracking attempts blocked from 1 company in Venmo app.">
+        <![CDATA[%1$d tracking attempts blocked from 1 company in <b>%2$s</b>应用程序]]>
+    </string>
+    <string name="atp_ActivityTrackersCompanyBlockedOtherTimesOtherCompanies"
+        instruction="Placeholder %1$d is the number of tracking attempts blocked. Placeholder %2$d is the number of companies doing the tracking. Placeholder %3$s is the name of the app doing the tracking. Example: 10 tracking attempts blocked from 5 companies in Venmo app.">
+        <![CDATA[%1$d tracking attempts blocked from %2$d companies in <b>%3$s</b>应用程序]]>
+    </string>
+
+    <string name="atp_ActivityPastWeekBlocked">已屏蔽</string>
+    <string name="atp_ActivityPastWeekAcross">穿过</string>
+
+    <plurals name="atp_ActivityPastWeekTrackerCount" tools:ignore="ImpliedQuantity">
+        <item quantity="one">跟踪尝试</item>
+        <item quantity="other">跟踪尝试</item>
+    </plurals>
+    <plurals name="atp_ActivityPastWeekAppCount" tools:ignore="ImpliedQuantity">
+        <item quantity="one">应用程序</item>
+        <item quantity="other">应用</item>
+    </plurals>
+    <string name="atp_ActivityDisabledLabel"><b>应用跟踪保护已禁用</b>应用跟踪保护是否导致您的应用出现问题？ <annotation type="report_issues_link">报告问题</annotation></string>
+    <string name="atp_ActivityDisabledBySystemLabel"><b>Android 已禁用应用跟踪保护</b>想防止这种情况再次发生吗？ <annotation type="re_enable_link">重新启用</annotation></string>
+    <string name="atp_ActivityRevokedLabel"><b>应用跟踪保护功能已禁用。</b>您设备上的某个 VPN 应用可能已将其禁用。请使用上面的开关重新启用。</string>
+    <string name="atp_ActivityAbout">关于</string>
+    <string name="atp_ActivityManage">管理</string>
+    <string name="atp_ActivityRemoveFeature">禁用和删除数据</string>
+    <string name="atp_ActivityBlockingTrackersEnabledDescription">DuckDuckGo 会屏蔽您应用程序中隐藏的跟踪器。</string>
+    <string name="atp_ActivityBlockingTrackersDisabledDescription">重新启用应用跟踪保护，继续阻止应用中的跟踪器。</string>
+    <string name="atp_ActivityBlockedByHeaderText" instruction="Placeholder %1$s is a text containing either Today or Yesterday. Example: Blocked by DuckDuckGo Today">已被 DuckDuckGo 屏蔽 %1$s</string>
+    <string name="atp_ActivityBlockedByOnDateHeaderText" instruction="Placeholder %1$s is a text containing a formatted date like Feb 05. Example: Blocked by DuckDuckGo on Feb 05">DuckDuckGo 在 %1$s 上屏蔽了</string>
+
+    <!--  App Tracking Protection FAQ -->
+    <string name="atp_FAQActivityTitle">常问问题</string>
+    <string name="atp_FAQFirstHeader">应用追踪保护功能是如何运作的？</string>
+    <string name="atp_FAQFirstText"><b>应用追踪保护功能可以阻止其他公司已知的应用追踪器，例如当 Facebook 试图在健康应用中追踪您时。</b>公司仍有可能在他们自己的应用程序中追踪您的活动。</string>
+    <string name="atp_FAQSecondHeader">应用追踪保护功能能否阻止我所有应用中的追踪器？</string>
+    <string name="atp_FAQSecondText"><b>某些应用程序（例如加载网站的应用程序）的保护功能可能会自动禁用，以便内容正常显示。</b>对于已知存在问题的应用，这通常是暂时的，因为我们正在努力改进应用追踪保护功能。您可以在设置中管理设备上每个应用的保护。\n\n此外，某些追踪器可能未被屏蔽，因为我们尚未检测到它们并将其添加到屏蔽列表中。我们正在持续努力识别和防御新的追踪器，因此您可以放心，您将获得最新的保护。\n\n我们的追踪器列表每隔几个月就会更新一次。这些更新将自动应用到您的设备上。</string>
+    <string name="atp_FAQThirdHeader">为什么应用跟踪保护功能会使用 VPN 连接？</string>
+    <string name="atp_FAQThirdText">您将被要求设置虚拟专用网络（VPN）连接， <b>但您无需安装 VPN 应用即可使用应用跟踪保护功能。</b>此权限允许在您的设备本地运行的应用跟踪保护功能监控网络流量。 <b>这样它就可以屏蔽已知的追踪器。</b></string>
+    <string name="atp_FAQFourthHeader">如果我同时使用 VPN 应用，应用追踪保护功能还能正常工作吗？</string>
+    <string name="atp_FAQFourthText"><b>Android 系统一次只允许一个 VPN 连接处于活动状态。</b>这意味着，当您设备上的 VPN 应用正在运行或设置为“始终开启”时，您将无法使用应用跟踪保护功能。<b>我们建议您在不使用 VPN 应用时启用应用跟踪保护。</b><![CDATA[ Just make sure your VPN app isn’t set to "always-on". Go to Android Network settings >VPN。然后，检查列表中所有 VPN 应用的齿轮图标，并禁用“始终开启”选项。某些 VPN 应用可能还具有自动连接设置，也必须将其禁用。]]></string>
+    <string name="atp_FAQFifthHeader">应用追踪保护与 VPN 有何不同？</string>
+    <string name="atp_FAQFifthText">VPN 会将您的数据从设备发送到其服务器，在那里它会保护您的数据并对其进行匿名化处理，防止他人窥探。但是，这也使得 VPN 公司能够看到您的网络流量。\n\n<b>应用程序跟踪保护有所不同。</b>而不是将数据发送到 VPN 服务器， <b>应用跟踪保护功能在您的设备本地运行。</b>位于您的应用程序和它们所通信的服务器之间。\n\n每当应用程序跟踪保护识别到已知的跟踪器时， <b>它可以阻止追踪器将个人信息（例如您的 IP 地址、活动和设备详细信息）发送到您的设备之外。</b>其他所有流量都能到达目的地，因此您的应用程序可以正常运行。</string>
+    <string name="atp_FAQSixthHeader">我的数据隐私安全吗？</string>
+    <string name="atp_FAQSixthText">应用跟踪保护功能在您的设备上运行，不会将您的个人数据从您的设备发送到 DuckDuckGo。</string>
+
+    <!--  App Tracking Protection Waitlist -->
+    <string name="atp_WaitlistNotificationTitle">您的应用追踪保护邀请已送达！</string>
+    <string name="atp_WaitlistNotificationDescription">您已加入候补名单，并要求我们在轮到您试用我们的应用追踪保护功能时通知您。点击查看您的邀请。</string>
+    <string name="atp_WaitlistStatusNotJoined">轻松一步，提升应用隐私保护！</string>
+    <string name="atp_WaitlistStatusJoined">你上榜了！</string>
+    <string name="atp_WaitlistStatusInBeta">您受邀参加！</string>
+    <string name="atp_WaitlistDescription">屏蔽我们找到的隐藏在您其他应用中的追踪器，看看是谁试图追踪您。\n<annotation type="beta_link">了解更多</annotation></string>
+    <string name="atp_WaitlistInBetaDescription">屏蔽我们检测到的隐藏在您其他应用中的追踪器，看看是谁试图追踪您。\n\n<annotation type="beta_link">了解更多关于测试版的信息</annotation></string>
+    <string name="atp_WaitlistJoin">加入私人候补名单</string>
+    <string name="atp_WaitlistCodeCta">我有一个邀请码</string>
+    <string name="atp_WaitlistGetStartedCta">开始使用</string>
+    <string name="atp_WaitlistRedeemCodeCta">继续</string>
+    <string name="atp_WaitlistRedeemCodeLabel">邀请码</string>
+    <string name="atp_WaitlistRedeemCodeTitle">快到了……</string>
+    <string name="atp_WaitlistRedeemCodeError">我们不认识这个邀请码。</string>
+    <string name="atp_WaitlistFooterDescription">您无需提供任何个人信息即可加入等候名单。我们会在您的设备上生成一个专属时间戳，用于记录您的排队位置，以便我们在轮到您时通知您。</string>
+    <string name="atp_WaitlistErrorJoining">加入候补名单时出错，请稍后重试。</string>
+    <string name="atp_WaitlistJoinedWithNotification">应用追踪保护功能准备就绪后，我们会向您发送通知。\n\n<annotation type="beta_link">了解更多关于测试版的信息</annotation></string>
+    <string name="atp_WaitlistJoinedWithoutNotification">您试用应用追踪保护功能的邀请将发送至此处。请稍后查看，或者我们可以在轮到您时向您发送通知。<annotation type="notify_me_link">通知我</annotation>\n\n<annotation type="beta_link">了解更多关于测试版的信息</annotation></string>
+    <string name="atp_WaitlistRedeemedCodeStatus">成功！你入选了。</string>
+    <string name="atp_WaitlistBetaBlogPost">https://spreadprivacy.com/introducing-app-tracking-protection</string>
+
+    <!--  App Tracking Company Details -->
+    <plurals name="atp_CompanyDetailsTrackingAttempts">
+        <item quantity="one" instruction="Placeholder is a number">"%1$d 尝试。已知会收集："</item>
+        <item quantity="other" instruction="Placeholder is a number">%1$d 尝试。已知会收集："</item>
+    </plurals>
+    <plurals name="atp_CompanyDetailsTrackingAttemptsTitle">
+        <item quantity="one" instruction="Placeholder is a number">“DuckDuckGo 阻止了 %1$d  的追踪尝试”</item>
+        <item quantity="other" instruction="Placeholder is a number">“DuckDuckGo 已阻止 %1$d  次追踪尝试”</item>
+    </plurals>
+    <string name="atp_CompanyDetailsTrackingMenuReport">报告此应用的问题</string>
+    <string name="atp_CompanyDetailsTrackingShowMore" instruction="Placeholder is a number">显示更多 %1$d </string>
+    <string name="atp_CompanyDetailsTrackingLearnMore">应用程序可能包含其他公司用于分析和营销等用途的追踪器。如果我们不屏蔽这些追踪器，它们可能会创建更详细的关于您的数字档案。 <annotation type="learn_more_link">了解更多。</annotation></string>
+    <string name="atp_CompanyDetailsTrackingShowLess">显示更少</string>
+    <string name="atp_CompanyDetailsAppInfoPanel">此应用的保护功能目前已禁用。如果应用跟踪保护功能导致问题，请问如何解决？ <annotation type="report_issues_link">报告问题</annotation></string>
+    <string name="atp_CompanyDetailsNotAvailableForUninstalledApps" instruction="Toast shown when users tap on item that corresponds to an already uninstalled application">已卸载的应用无法提供追踪器详细信息。</string>
+
+    <!--  App Tracking Company Signals -->
+    <string name="atp_TrackingSignalAAID">Android 广告 ID</string>
+    <string name="atp_TrackingSignalUniqueIdentifier">唯一标识符</string>
+    <string name="atp_TrackingSignalCookies">曲奇饼</string>
+    <string name="atp_TrackingSignalOsVersion">操作系统版本</string>
+    <string name="atp_TrackingSignalOsBuildNumber">操作系统内部版本号</string>
+    <string name="atp_TrackingSignalPlatform">设备平台</string>
+    <string name="atp_TrackingSignalDeviceBrand">设备品牌</string>
+    <string name="atp_TrackingSignalDeviceLanguage">设备语言</string>
+    <string name="atp_TrackingSignalDeviceModel">设备型号</string>
+    <string name="atp_TrackingSignalCPUData">CPU 数据</string>
+    <string name="atp_TrackingSignalScreenResolution">屏幕分辨率</string>
+    <string name="atp_TrackingSignalInternalStorage">内部存储</string>
+    <string name="atp_TrackingSignalExternalStorage">外部存储</string>
+    <string name="atp_TrackingSignalDeviceMemory">设备内存</string>
+    <string name="atp_TrackingSignalDeviceName">设备名称</string>
+    <string name="atp_TrackingSignalWifiNetworkName">无线网络名称</string>
+    <string name="atp_TrackingSignalAppName">应用名称</string>
+    <string name="atp_TrackingSignalAppVersion">应用版本</string>
+    <string name="atp_TrackingSignalLocalIPAddress">本地 IP 地址</string>
+    <string name="atp_TrackingSignalISP">互联网服务提供商</string>
+    <string name="atp_TrackingSignalDeviceBootTime">设备启动时间</string>
+    <string name="atp_TrackingSignalNetworkConnectionType">网络连接类型</string>
+    <string name="atp_TrackingSignalSystemVolume">系统容量</string>
+    <string name="atp_TrackingSignalBatteryLevel">电池电量</string>
+    <string name="atp_TrackingSignalChargingStatus">充电状态</string>
+    <string name="atp_TrackingSignalBrightness">亮度</string>
+    <string name="atp_TrackingSignalHeadphoneStatus">耳机状态</string>
+    <string name="atp_TrackingSignalAccelerometerData">加速度计数据</string>
+    <string name="atp_TrackingSignalRotationData">旋转数据</string>
+    <string name="atp_TrackingSignalDeviceOrientation">设备方向</string>
+    <string name="atp_TrackingSignalMagnetometerData">磁力计数据</string>
+    <string name="atp_TrackingSignalAvailableInternalStorage">可用内部存储空间</string>
+    <string name="atp_TrackingSignalAvailableExternalStorage">可用外部存储</string>
+    <string name="atp_TrackingSignalDeviceTotalMemory">设备总内存</string>
+    <string name="atp_TrackingSignalAvailableDeviceMemory">可用设备内存</string>
+    <string name="atp_TrackingSignalScreenMargins">屏幕边距</string>
+    <string name="atp_TrackingSignalScreenDensity">屏幕密度</string>
+    <string name="atp_TrackingSignalFontSize">字体大小</string>
+    <string name="atp_TrackingSignalNetworkCarrier">网络运营商</string>
+    <string name="atp_TrackingSignalAppInstallDate">应用安装日期</string>
+    <string name="atp_TrackingSignalFirstAppLaunchDate">首次应用发布日期</string>
+    <string name="atp_TrackingSignalGPSCoordinates">GPS坐标</string>
+    <string name="atp_TrackingSignalPostalCode">邮政编码</string>
+    <string name="atp_TrackingSignalNeighbourhood">邻里</string>
+    <string name="atp_TrackingSignalCity">城市</string>
+    <string name="atp_TrackingSignalState">状态</string>
+    <string name="atp_TrackingSignalCountry">国家</string>
+    <string name="atp_TrackingSignalTimezone">时区</string>
+    <string name="atp_TrackingSignalEmailAddress">电子邮件</string>
+    <string name="atp_TrackingSignalBirthday">生日</string>
+    <string name="atp_TrackingSignalGender">性别</string>
+    <string name="atp_TrackingSignalFirstName">名</string>
+    <string name="atp_TrackingSignalLastName">姓</string>
+
+    <!--  App Tracking Protection Disable VPN Dialog -->
+    <string name="atp_DisableConfirmationDialogTitle">禁用应用跟踪保护？</string>
+    <string name="atp_DisableConfirmationDialogMessage">如果您发现某个特定应用存在问题，您可以改为管理该应用的保护措施。</string>
+    <string name="atp_DisableConfirmationDisableApp">禁用单个应用</string>
+    <string name="atp_DisableConfirmationDisableAllApps">禁用所有应用</string>
+    <string name="atp_DisableConfirmationCancel">取消</string>
+
+    <!--  App Tracking Protection VPN Conflict Dialog -->
+    <string name="atp_VpnConflictDialogTitle">您的 VPN 应用可能已断开连接。</string>
+    <string name="atp_VpnConflictAlwaysOnDialogTitle">您的 VPN 应用正在阻止应用跟踪保护。</string>
+    <string name="atp_VpnConflictDialogMessage">Android 系统一次只允许一个 VPN 连接处于活动状态。启用应用跟踪保护功能可能会断开设备上任何正在使用的 VPN 连接。</string>
+    <string name="atp_VpnConflictDialogAlwaysOnMessage">Android 系统一次只允许一个 VPN 连接处于活动状态。打开“网络设置”>“VPN”。找到“始终开启”的 VPN 应用并将其关闭，然后继续。</string>
+    <string name="atp_VpnConflictDialogCancel">取消</string>
+    <string name="atp_VpnConflictDialogOpenSettings">打开设置</string>
+    <string name="atp_VpnConflictDialogGotIt">知道了</string>
+
+    <!-- Manage Recent Apps Protection -->
+    <string name="atp_ManageRecentAppsProtectionReportIssues">如果某个应用仍然存在问题，请禁用该应用的保护功能。 <annotation type="report_issues_link">提交一份报告。</annotation></string>
+    <string name="atp_ManageRecentAppsProtectionActivityTitle">遇到问题了吗？</string>
+    <string name="atp_ManageRecentAppsProtectionShowAll">显示所有应用</string>
+    <string name="atp_ManageRecentAppsProtectionEmpty">此处将显示最近被阻止跟踪尝试的应用。</string>
+    <string name="atp_ManageRecentAppsProtectionSectionTitle">推荐的系统设置</string>
+    <string name="atp_ManageRecentAppsProtectionAlwaysOnTitle">请确保 VPN 始终开启</string>
+    <string name="atp_ManageRecentAppsProtectionAlwaysOnByline">在安卓设置中，启用“始终开启”选项，以便在 VPN 连接中断后自动重新启用应用跟踪保护。</string>
+    <string name="atp_ManageRecentAppsProtectionAllowUnrestrictedBattTitle">允许应用不受限制地使用电池</string>
+    <string name="atp_ManageRecentAppsProtectionAllowUnrestrictedBattByline">在应用电池设置中，允许无限制使用，以防止 Android 在后台禁用应用跟踪保护。</string>
+    <string name="atp_ManageRecentAppsProtectionUnrestrictedBattTitle">应用电池使用不受限制</string>
+    <string name="atp_ManageRecentAppsProtectionUnrestrictedBattByline">在应用电池设置中，此设置可防止 Android 在后台禁用应用跟踪保护。</string>
+
+    <!--  App Tracking Protection Remove Feature Dialog -->
+    <string name="atp_RemoveFeatureDialogTitle">禁用并删除数据？</string>
+    <string name="atp_RemoveFeatureDialogMessage">应用追踪保护功能将被禁用，所有设置和追踪历史记录都将被删除。您可以随时在“设置”中重新启用此功能。</string>
+    <string name="atp_RemoveFeatureDialogCancel">取消</string>
+    <string name="atp_RemoveFeatureDialogRemove">禁用</string>
+
+    <!--  App Tracking Protection Promote Always On -->
+    <string name="atp_PromoteAlwaysOnDialogSettings">前往设置</string>
+    <string name="atp_PromoteAlwaysOnDialogNotNow">现在不要</string>
+    <string name="atp_AlwaysOnModalBody"><![CDATA[Go to your device’s VPN Settings for DuckDuckGo and enable <b>始终在线</b>使用 VPN 防止 Android 关闭保护功能。\n\n请确保关闭其他设置。]]></string>
+    <string name="atp_AlwaysOnLockdownModalBody"><![CDATA[To avoid app issues, go to your device\'s <b>DuckDuckGo 的 VPN 设置</b>并禁用 <b>阻止未使用 VPN 的连接</b>]]></string>
+    <string name="atp_AlwaysOnModalHeading">设置为始终开启</string>
+    <string name="atp_AlwaysOnLockdownModalHeading">更改您的 VPN 设置</string>
+    <string name="atp_AlwaysOnLockDownEnabled"><b>必须采取行动！</b>为避免应用出现问题，您需要更改安卓系统设置。 <annotation type="open_settings_link">更改设置</annotation></string>
+    <string name="atp_AlwaysOnLockDownNotificationTitle">必须采取行动！需要更改安卓系统的应用跟踪保护设置。</string>
+
+    <!--  App Tracking Protection Exclusion list -->
+    <string name="atp_TrackingProtectionExclusionListActivityTitle">我的应用</string>
+    <string name="atp_ExcludedReasonIssuesMayOccur">启用后可能会出现应用程序问题</string>
+    <string name="atp_ExcludeAppsManuallyCTAEnableAnyway">仍然启用</string>
+    <string name="atp_ExcludeAppsManuallyEnableAnywayLabel" instruction="Placeholder is the name of an app">如果启用了应用跟踪保护，%1$s 可能会出现问题。</string>
+    <string name="atp_ExcludeAppsManuallyDisableAppDialogTitle">报告问题？</string>
+    <string name="atp_ExcludeAppsManuallyDisableAppDialogLabel" instruction="Placeholder is the name of an app">如果您因为遇到应用问题而禁用了 %1$s  的应用跟踪保护，请告知我们。</string>
+    <string name="atp_ExcludeAppsManuallyCTAReportIssue">报告问题</string>
+    <string name="atp_ExcludeAppsManuallyCTANotNow">现在不要</string>
+    <string name="atp_ActivityRecentActivityHeader">活动</string>
+    <string name="atp_ActivityManageProtectionLabel">遇到问题了吗？</string>
+    <string name="atp_ActivityEnabledBannerLabel">部分应用的保护功能会自动禁用。 <annotation type="app_settings_link">查看应用</annotation></string>
+    <string name="atp_ActivityDescription">被阻止的跟踪尝试将显示在此处。</string>
+    <plurals name="atp_ActivityProtectedApps" instruction="Placeholder is the number of apps that are protected">
+        <item quantity="one">您的应用程序受 %1$s  保护，免受我们发现的试图访问您个人信息的隐藏跟踪器的侵害</item>
+        <item quantity="other">%1$s 您的应用程序受到保护，免受我们发现的试图访问您个人信息的隐藏跟踪器的侵害</item>
+    </plurals>
+    <plurals name="atp_ActivityUnprotectedApps" instruction="Placeholder is the number of apps that are not protected">
+        <item quantity="one">您的应用的 %1$s  的保护已禁用</item>
+        <item quantity="other">您的应用的 %1$s  个保护已禁用</item>
+    </plurals>
+    <string name="atp_ActivityAppTpEnabledCtaText"><![CDATA[Good news! App Tracking Protection is now enabled.<br/><br/>👍我会实时向你展示你设备上所有试图追踪你的应用程序列表。]]></string>
+    <string name="atp_ActivityAppTpEnabledCtaButtonLabel">知道了！</string>
+    <string name="atp_ExcludedAppsFilterProtectedLabel" instruction="Placeholder is the number of apps where protection is enabled">已启用保护（%1$s）</string>
+    <string name="atp_ExcludedAppsFilterUnprotectedLabel" instruction="Placeholder is the number of apps where protection is disabled">保护已禁用（%1$s）</string>
+    <string name="atp_ExcludedAppsFilterAllLabel">全部</string>
+    <string name="atp_ExcludedAppsFilterMenuProtectedLabel">保护已启用</string>
+    <string name="atp_ExcludedAppsFilterMenuUnprotectedLabel">保护已禁用</string>
+    <string name="atp_ExcludedAppsFilterMenuAllLabel">全部</string>
+    <string name="atp_ActivityViewAppsLabel">查看应用</string>
+    <string name="atp_ActivityEnabledMoreThanADayLabel">应用出现问题？ <annotation type="app_settings_link">请帮助我们改进</annotation></string>
+    <string name="atp_ExcludedAppsEnabledLearnWhyLabel">启用应用跟踪保护后，某些应用可能会出现问题。 <annotation type="learn_why_link">了解原因</annotation></string>
+    <string name="atp_ExcludedAppsDisabledLearnWhyLabel">已知存在问题的应用已禁用保护功能。您可以启用这些应用，但它们可能无法正常运行。 <annotation type="learn_why_link">了解原因</annotation></string>
+
+    <!-- Notify Me View on AppTP -->
+    <string name="appTrackingProtectionNotifyMeTitle">密切关注被屏蔽的追踪器</string>
+    <string name="appTrackingProtectionNotifyMeSubtitle">在通知栏中获取有关已阻止跟踪尝试的更新信息。</string>
+
+    <!-- Privacy pro upsell -->
+    <string name="apptp_PproUpsellInfoDisabled">因为你的 VPN 而无法使用应用跟踪保护功能？请切换到 DuckDuckGo VPN——唯一兼容的 VPN。 <annotation type="ppro_upsell_link">了解更多</annotation>.</string>
+    <string name="apptp_PproUpsellInfoDisabled_freeTrial">因为你的 VPN 而无法使用应用跟踪保护功能？请切换到 DuckDuckGo VPN——唯一兼容的 VPN。 <annotation type="ppro_upsell_link">免费试用！</annotation>.</string>
+    <string name="apptp_PproUpsellInfoRevoked"><b>应用跟踪保护已禁用</b>您的 VPN 是否禁用了应用跟踪保护？请使用上面的开关重新启用它。\n\n获取 DuckDuckGo VPN — 唯一一款与应用跟踪保护兼容的 VPN。 <annotation type="ppro_upsell_link">了解更多</annotation>.</string>
+    <string name="apptp_PproUpsellInfoRevoked_freeTrial"><b>应用跟踪保护已禁用</b>您的 VPN 是否禁用了应用跟踪保护？请使用上面的开关重新启用它。\n\n切换到 DuckDuckGo VPN——唯一一款与应用跟踪保护兼容的 VPN。 <annotation type="ppro_upsell_link">免费试用！</annotation>.</string>
+    <string name="apptp_PproUpsellBannerTitle">将您的隐私提升到新水平</string>
+    <string name="apptp_PproUpsellBannerMessage">DuckDuckGo 是唯一一款兼容应用追踪保护功能的 VPN。需付费订阅 Privacy Pro 才能激活此功能。</string>
+    <string name="apptp_PproUpsellBannerAction">了解更多</string>
+    <string name="apptp_PproUpsellBannerMessage_freeTrial">订阅 DuckDuckGo，即可获得唯一与应用跟踪保护功能兼容的 VPN。</string>
+    <string name="apptp_PproUpsellBannerAction_freeTrial">免费试用！</string>
+
+    <!-- Content Descriptions -->
+    <string name="atp_onboarding_close_button_content_description">关闭</string>
+    <string name="atp_close_button_content_description">关闭</string>
+
+</resources>

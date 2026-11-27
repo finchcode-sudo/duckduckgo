@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+  ~ Copyright (c) 2022 DuckDuckGo
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~     http://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  -->
+
+<!-- smartling.entity_escaping = false -->
+<!-- smartling.instruction_attributes = instruction -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="autoconsentTitle">Cookie 弹出窗口保护</string>
+    <string name="autoconsentDescription"><![CDATA[DuckDuckGo will try to select the most private settings available and hide these pop-ups for you.\n<a href="">了解更多</a>]]></string>
+    <string name="autoconsentToggle">让 DuckDuckGo 处理 cookie 弹窗</string>
+    <string name="autoconsentAutoManageToggle">拒绝可选 Cookie</string>
+    <string name="autoconsentAutoManageDescription">我们将尽量为您拒绝尽可能多的 cookie，然后关闭弹出窗口。</string>
+    <string name="autoconsentCookiePopUpPreferenceHeaderDescription"><![CDATA[DuckDuckGo can auto-manage cookie pop-ups to maximize privacy and minimize cookies before you even see them.\n<a href="">了解更多</a>]]></string>
+    <string name="autoconsentPopUpsWithoutOptOutsToggle">接受无法拒绝的 Cookie</string>
+    <string name="autoconsentPopUpsWithoutOptOutsDescription">如果没有拒绝选项，我们将为您省去一次点击，自动接受这些 cookie，并关闭弹出窗口。</string>
+    <string name="autoconsentPromptTitle">厌倦了弹出式 Cookie 广告？</string>
+    <string name="autoconsentPromptFootnote">您之后可以在设置中进行调整。</string>
+    <string name="autoconsentPromptCpmOnMessage">有些cookie无法拒绝。我们可以替您接受这些cookie。</string>
+    <string name="autoconsentPromptCpmOnPrimaryButtonV2">如果可以，请拒绝；否则，请替我接受。</string>
+    <string name="autoconsentPromptCpmOnSecondaryButton">我会亲自接受它们。</string>
+    <string name="autoconsentPromptCpmOffMessage">让我们来帮您处理这些问题。我们会尽可能拒绝cookies，并接受那些无法拒绝的cookies。</string>
+    <string name="autoconsentPromptCpmOffPrimaryButton">如果可以，请拒绝；否则，请替我接受。</string>
+    <string name="autoconsentPromptCpmOffSecondaryButton">我会亲自处理他们。</string>
+</resources>

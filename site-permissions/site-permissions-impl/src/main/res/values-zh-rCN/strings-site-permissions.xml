@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+  ~ Copyright (c) 2022 DuckDuckGo
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~     http://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  -->
+
+<!-- smartling.entity_escaping = false -->
+<!-- smartling.instruction_attributes = instruction -->
+<resources>
+    <!-- DRM Permission -->
+    <string name="drmSitePermissionDialogTitle" instruction="Placeholder is the name of a website">“%1$s” 想要打开您的数字版权管理 (DRM) 软件</string>
+    <string name="drmSitePermissionDialogSubtitle" instruction="Placeholder is the name of a website">如果您选择“拒绝”，网站上的视频可能无法播放，但%1$s 将无法访问DRM软件提供的设备标识符。您可以随时在“设置”中管理权限。 <annotation type="drm_learn_more_link">了解更多</annotation></string>
+    <string name="drmSiteDialogAllowAlways">总是</string>
+    <string name="drmSiteDialogAllowOnce">仅限本次会议</string>
+    <string name="drmSiteDialogDenyAlways">永远否认</string>
+    <string name="drmSiteDialogDenyOnce">拒绝本次会话</string>
+
+    <!-- Location Permission -->
+    <string name="sitePermissionsLocationDialogTitle" instruction="Placeholder is a website">MTK_1 想要访问您的位置信息</string>
+    <string name="sitePermissionsDialogRememberMeCheckBox">记住我的选择</string>
+    <string name="preciseLocationDDGDialogSubtitle">我们仅使用您的匿名位置信息，以便为您提供更精准、更贴近您需求的搜索结果。您可以在“设置”中管理您授予各个网站的位置访问权限。</string>
+    <string name="preciseLocationSiteDialogSubtitle">您可以在“设置”中管理您授予各个网站的位置访问权限。</string>
+    <string name="systemPermissionDialogLocationDeniedTitle">允许 DuckDuckGo 请求访问此设备的位置信息</string>
+    <string name="systemPermissionDialogLocationDeniedContent">只有当您允许 DuckDuckGo 请求访问您的位置信息时，网站才能使用您的位置信息。</string>
+    <string name="sitePermissionsLocationDeniedSnackBarMessage">允许 DuckDuckGo 请求位置访问权限</string>
+
+    <!-- Site Permission -->
+    <string name="settingsSitePermissions">网站权限</string>
+    <string name="sitePermissionsMicAndCameraDialogSubtitle">您可以在“设置”中管理已授予各个网站的麦克风和摄像头访问权限。</string>
+    <string name="sitePermissionsMicDialogSubtitle">您可以在“设置”中管理您授予各个网站的麦克风访问权限。</string>
+    <string name="sitePermissionsCameraDialogSubtitle">您可以在“设置”中管理已授予各个站点的相机访问权限。</string>
+    <string name="sitePermissionsMicAndCameraDialogTitle" instruction="Placeholder is a website">“%1$s” 想要访问摄像头和麦克风</string>
+    <string name="sitePermissionsMicDialogTitle" instruction="Placeholder is a website">“%1$s”想要访问麦克风</string>
+    <string name="sitePermissionsCameraDialogTitle" instruction="Placeholder is a website">“%1$s”想要访问摄像头</string>
+    <string name="sitePermissionsDialogContent">在设置中管理已授予的权限</string>
+    <string name="sitePermissionsDialogDenyButton">否定</string>
+    <string name="sitePermissionsDialogAllowButton">允许</string>
+    <string name="sitePermissionsCameraAndMicDeniedSnackBarMessage">允许 DuckDuckGo 请求访问摄像头和麦克风</string>
+    <string name="sitePermissionsCameraDeniedSnackBarMessage">允许 DuckDuckGo 请求访问摄像头</string>
+    <string name="sitePermissionsMicDeniedSnackBarMessage">允许 DuckDuckGo 请求麦克风访问权限</string>
+    <string name="sitePermissionsDeniedSnackBarAction">允许</string>
+    <string name="systemPermissionDialogCameraDeniedTitle">允许 DuckDuckGo 请求访问此设备的摄像头。</string>
+    <string name="systemPermissionDialogCameraDeniedContent">只有允许 DuckDuckGo 请求访问权限，网站才能使用您的摄像头。</string>
+    <string name="systemPermissionDialogAudioDeniedTitle">允许 DuckDuckGo 请求访问此设备的麦克风权限</string>
+    <string name="systemPermissionDialogAudioDeniedContent">只有当你允许 DuckDuckGo 请求访问权限时，网站才能使用你的麦克风。</string>
+    <string name="systemPermissionDialogCameraAndAudioDeniedTitle">允许 DuckDuckGo 请求访问此设备的摄像头和麦克风。</string>
+    <string name="systemPermissionDialogCameraAndAudioDeniedContent">只有当您允许 DuckDuckGo 请求访问权限时，网站才能使用您的摄像头和麦克风。</string>
+    <string name="systemPermissionsDeniedDialogPositiveButton">打开设置</string>
+    <string name="systemPermissionsDeniedDialogNegativeButton">取消</string>
+    <string name="duckAiMicPermissionDeniedSnackBarMessage">语音功能需要麦克风权限</string>
+    <string name="duckAiMicPermissionDeniedDialogTitle">DuckDuckGo 需要访问您的麦克风</string>
+    <string name="duckAiMicPermissionDeniedDialogContent">如果您想在 Duck.ai 中使用语音聊天功能，则需要麦克风权限。</string>
+
+    <string name="sitePermissionsSettingsDescription">您访问的网站可能会请求访问您设备的定位、摄像头、麦克风或数字版权管理 (DRM) 软件。除非您明确授予权限，否则他们无法访问这些信息。</string>
+    <string name="sitePermissionsSettingsEnablePermissionTitle">允许所有网站请求：</string>
+    <string name="sitePermissionsSettingsLocation">地点</string>
+    <string name="sitePermissionsSettingsCamera">相机</string>
+    <string name="sitePermissionsSettingsMicrophone">麦克风</string>
+    <string name="sitePermissionsSettingsAllowedSitesTitle">管理站点</string>
+    <string name="sitePermissionsSettingsEmptyText">暂无网站</string>
+    <string name="sitePermissionsRemoveAllWebsitesSnackbarText">所有网站的权限均已移除</string>
+    <string name="permissionPerWebsiteText" instruction="Placeholder is the name of a website">\"%1$s\"的权限</string>
+    <string name="permissionsPerWebsiteAskSetting">每次都要问</string>
+    <string name="permissionsPerWebsiteDenySetting">否定</string>
+    <string name="permissionsPerWebsiteAllowSetting">允许</string>
+    <string name="permissionsPerWebsiteAskDisabledSetting">所有网站均已禁用</string>
+    <string name="permissionsPerWebsiteSelectorDialogTitle" instruction="%1$s is the name of a permissions and %2$s is the name of a website, i.e. Camera permission for example.com">%1$s %2$s 的权限</string>
+
+    <!-- Tiered permission dialog -->
+    <string name="sitePermissionsDialogAllowWhileUsingSiteButton" instruction="Button granting a website a permission for every visit, until the user changes it">使用网站时请允许</string>
+    <string name="sitePermissionsDialogAllowThisTimeButton" instruction="Button granting a website a permission for the current visit only">请允许这段时间</string>
+    <string name="sitePermissionsDialogNeverAllowButton" instruction="Button refusing a website a permission for every visit, until the user changes it">绝不允许</string>
+    <string name="sitePermissionsTieredLocationDialogTitle" instruction="Placeholder is a website">MTK1 网站想要访问您的位置信息</string>
+    <string name="sitePermissionsTieredDdgLocationDialogTitle" instruction="Placeholder is a website">MTK_1 想要访问您的位置信息</string>
+    <string name="sitePermissionsTieredDdgLocationDialogSubtitle">我们会对您的位置进行匿名化处理，并利用该信息为您提供更优质、更贴近您的服务。</string>
+    <string name="sitePermissionsTieredCameraDialogTitle" instruction="Placeholder is a website">MTK1 网站想要访问您的摄像头</string>
+    <string name="sitePermissionsTieredMicDialogTitle" instruction="Placeholder is a website">MTK1 网站想要访问您的麦克风</string>
+    <string name="sitePermissionsTieredMicAndCameraDialogTitle" instruction="Placeholder is a website">“%1$s”网站想要访问您的摄像头和麦克风</string>
+    <string name="sitePermissionsTieredThirdPartyLocationDialogTitle" instruction="Placeholder is a third-party website embedded in the website the user is visiting">MTK-1 想要访问您在本网站上的位置信息</string>
+    <string name="sitePermissionsTieredThirdPartyCameraDialogTitle" instruction="Placeholder is a third-party website embedded in the website the user is visiting">\"%1$s\" 想要访问您在此网站上的摄像头</string>
+    <string name="sitePermissionsTieredThirdPartyMicDialogTitle" instruction="Placeholder is a third-party website embedded in the website the user is visiting">\"%1$s\" 想要访问您在本网站上的麦克风</string>
+    <string name="sitePermissionsTieredThirdPartyMicAndCameraDialogTitle" instruction="Placeholder is a third-party website embedded in the website the user is visiting">\"%1$s\" 想要访问您在本网站上的摄像头和麦克风</string>
+    <string name="sitePermissionsTieredThirdPartyDrmDialogTitle" instruction="Placeholder is a third-party website embedded in the website the user is visiting">"%1$s" 想要访问您网站上的数字版权管理 (DRM) 软件</string>
+    <string name="sitePermissionsTieredDrmDialogSubtitle">如果您不允许，网站上的视频可能无法播放，但该网站将无法访问 DRM 软件提供的设备标识符。</string>
+
+    <!-- Reminder dialog -->
+    <string name="sitePermissionsDialogChangePermissionsButton" instruction="Button opening the DuckDuckGo permission settings in the Android system settings app">更改权限</string>
+    <string name="sitePermissionsTieredSystemDeniedLocationTitle">DuckDuckGo 需要访问您的位置信息</string>
+    <string name="sitePermissionsTieredSystemDeniedLocationContent">如果您想使用本网站的定位功能，则需要获得定位权限。</string>
+    <string name="sitePermissionsTieredSystemDeniedCameraTitle">DuckDuckGo 需要访问您的摄像头</string>
+    <string name="sitePermissionsTieredSystemDeniedCameraContent">如果您想使用本网站的相机功能，则需要获得相机权限。</string>
+    <string name="sitePermissionsTieredSystemDeniedMicTitle">DuckDuckGo 需要访问您的麦克风</string>
+    <string name="sitePermissionsTieredSystemDeniedMicContent">如果您想使用本网站的麦克风功能，则需要获得麦克风权限。</string>
+    <string name="sitePermissionsTieredSystemDeniedCameraAndMicTitle">DuckDuckGo 需要访问您的摄像头和麦克风</string>
+    <string name="sitePermissionsTieredSystemDeniedCameraAndMicContent">如果您想使用本网站的摄像头和麦克风功能，则需要获得摄像头和麦克风权限。</string>
+
+    <!-- Denial snackbar -->
+    <string name="sitePermissionsTieredLocationDeniedSnackBarMessage">DuckDuckGo无法与此网站共享位置信息</string>
+    <string name="sitePermissionsTieredCameraDeniedSnackBarMessage">DuckDuckGo 无法授予此网站访问摄像头的权限</string>
+    <string name="sitePermissionsTieredMicDeniedSnackBarMessage">DuckDuckGo 无法授予此网站麦克风访问权限</string>
+    <string name="sitePermissionsTieredCameraAndMicDeniedSnackBarMessage">DuckDuckGo 无法授予此网站访问摄像头和麦克风的权限。</string>
+
+    <!-- Permission settings redesign -->
+    <string name="permissionSettingsAlwaysAllow" instruction="Permission setting option: the site gets the permission without asking">始终允许</string>
+    <string name="permissionSettingsAskEachTime" instruction="Permission setting option: the site has to ask for the permission every time">每次都问</string>
+    <string name="permissionSettingsLocationDialogTitle">允许网站请求位置权限</string>
+    <string name="permissionSettingsLocationDialogMessage">如果您选择“从不允许”，您将无法使用网站上的某些功能，例如地图上的路线或附近的商店。</string>
+    <string name="permissionSettingsCameraDialogTitle">允许网站请求摄像头权限</string>
+    <string name="permissionSettingsCameraDialogMessage">如果您选择“永不允许”，您将无法使用网站上的视频聊天等功能。</string>
+    <string name="permissionSettingsMicrophoneDialogTitle">允许网站请求麦克风权限</string>
+    <string name="permissionSettingsMicrophoneDialogMessage">如果您选择“从不允许”，您将无法在网站上使用语音聊天等功能。</string>
+    <string name="permissionSettingsDrmDialogTitle">允许网站请求数字版权管理 (DRM) 许可</string>
+    <string name="permissionSettingsDrmTitle" instruction="Name of a permission setting for playing protected video content">数字版权管理（DRM）</string>
+    <string name="permissionsPerWebsiteRedesignHeader" instruction="Placeholder is the name of a website">%1$s 的权限</string>
+    <string name="permissionsPerWebsiteRemovePermissions" instruction="Button that removes all saved permissions for the website shown on the screen">移除权限</string>
+    <string name="permissionsRemovedForSiteSnackbar" instruction="Placeholder is the name of a website">已移除权限 &lt;b&gt;%1$s&lt;/b&gt;</string>
+    <string name="permissionsRemovedForAllSitesSnackbar">所有网站的权限均已移除</string>
+    <string name="permissionSettingsDrmDialogMessage">如果您选择“永不允许”，网站上的视频可能无法播放。</string>
+
+</resources>

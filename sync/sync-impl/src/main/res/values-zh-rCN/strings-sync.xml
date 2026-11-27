@@ -1,0 +1,358 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+  ~ Copyright (c) 2021 DuckDuckGo
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~     http://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  -->
+
+<!-- smartling.entity_escaping = false -->
+<!-- smartling.instruction_attributes = instruction -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Sync Disabled messages -->
+    <string name="sync_paused_notification"><b>同步 &amp; 备份已暂停</b>抱歉，同步功能已关闭 &amp; 备份功能目前不可用，请稍后再试。</string>
+    <string name="sync_error_notification"><b>同步错误</b>同步 &amp; 备份暂时不可用。</string>
+    <string name="sync_error_warning"><b>同步错误</b>同步 &amp; 备份暂时不可用。</string>
+    <string name="sync_signed_out_notification"><b>同步已暂停</b>同步已暂停。如果您想继续同步此设备，请使用其他设备或恢复代码重新连接。</string>
+
+    <!-- Settings screen -->
+    <string name="sync_screen_title">同步 &amp; 备份</string>
+
+    <!-- Recovery PDF screen -->
+    <string name="sync_code_box_description">任何能够访问此代码的人都可以访问您的同步数据，因此请将其保存在安全的地方。</string>
+
+    <!-- Device synced screen -->
+
+    <string name="sync_share_title">分享给……</string>
+    <string name="sync_pdf_title">同步恢复代码</string>
+    <string name="sync_pdf_description">恢复码允许您在多个设备之间同步密码、自动填充数据和 Duck.ai 聊天记录，并在您无法访问某个设备时恢复已同步的数据。</string>
+    <string name="sync_code_box_title">请妥善保管此信息。</string>
+    <string name="sync_instructions_title">这段代码是如何工作的？</string>
+    <string name="sync_instructions_step1">在要同步的设备上打开 DuckDuckGo，然后转到“同步”选项。 &amp; 设置中启用备份。</string>
+    <string name="sync_instructions_step2">选择“与其他设备同步”，然后扫描二维码或输入文本代码。</string>
+    <string name="sync_instructions_step3">同步功能将启用，您将再次可以访问所有数据。</string>
+    <string name="sync_pdf_retention_notice">如果您超过 18 个月未使用带有同步功能的 DuckDuckGo 浏览器，则 &amp; 已启用备份功能，您的数据将从服务器中删除且无法恢复。</string>
+    <string name="edit_device_dialog_hint">设备名称</string>
+    <string name="sync_code_copied_message">恢复码已复制</string>
+    <string name="sync_general_error">出问题了</string>
+    <string name="sync_notification_channel_name">同步</string>
+
+    <!-- setup errors -->
+    <string name="sync_turn_off_error">无法开启同步 &amp; 备份已关闭。</string>
+    <string name="sync_edit_device_error">无法更新设备名称。</string>
+    <string name="sync_remove_device_error">无法从同步中移除此设备 &amp; 备份。</string>
+    <string name="sync_login_authenticated_device_error">要配对这些设备，请关闭同步功能。 &amp; 在一台设备上备份，然后在另一台设备上点击“与另一台设备同步”。</string>
+    <string name="sync_connect_generic_error">无法连接到服务器。</string>
+    <string name="sync_connect_login_error">无法与其他设备同步。</string>
+    <string name="sync_create_account_generic_error">无法连接到服务器。</string>
+    <string name="sync_invalid_code_error">抱歉，此验证码无效。请确保输入或扫描的验证码正确。</string>
+    <string name="sync_recovery_pdf_error">无法创建恢复 PDF 文件。</string>
+    <string name="sync_dialog_error_ok">好的</string>
+    <string name="sync_dialog_error_title">同步 &amp; 备份</string>
+    <string name="sync_encryption_not_supported_error_title">设备不支持</string>
+    <string name="sync_encryption_not_supported_error">同步 &amp; 备份采用端到端加密，并且需要能够在您的设备上加密和存储数据。由于您的设备不支持加密存储，因此同步功能可能无法正常工作。 &amp; 备份不可用。</string>
+
+    <!-- Sync Device Authentication -->
+    <string name="sync_auth_text_for_access">解锁设备以访问同步功能 &amp; 备份。</string>
+    <string name="sync_biometric_prompt_title">同步 &amp; 备份已锁定</string>
+
+    <!-- Sync feature promo -->
+    <string name="syncPromoTitlePasswords">同步 &amp; 备份您的密码</string>
+    <string name="syncPromoSubtitlePasswords">无需注册账号。端到端加密意味着除了您自己，任何人都无法看到您的密码，包括我们。</string>
+
+    <string name="syncPromoTitleBookmarks">同步 &amp; 备份您的书签</string>
+    <string name="syncPromoSubtitleBookmarks">无需注册账号。端到端加密意味着除了您自己，任何人都无法查看您的书签，包括我们。</string>
+
+    <string name="syncPromoPrimaryButton">设置同步</string>
+    <string name="syncPromoSecondaryButton">不，谢谢</string>
+
+    <!-- Sync get apps on other platforms -->
+    <string name="syncGetAppsOnOtherPlatforms">在其他设备上安装 DuckDuckGo</string>
+    <string name="syncGetAppsOnOtherPlatformsTitle">在其他设备上安装 DuckDuckGo 以便与此设备同步。</string>
+    <string name="syncGetAppsOnOtherPlatformsActivityTitle">获取 DuckDuckGo</string>
+    <string name="syncGetAppsOnOtherPlatformInstruction" instruction="A URL will be shown after this string">要在电脑或其他移动设备上下载 DuckDuckGo，请访问：</string>
+    <string name="syncGetAppsOnOtherPlatformInstructionUrl" translatable="false">duckduckgo.com/app</string>
+    <string name="syncGetAppsOnOtherPlatformInstructionUrlDownloadButton">分享下载链接</string>
+    <string name="syncGetAppsOnOtherPlatformInstructionUrlLinkCopied" instruction="This is shown after the user taps on the link, to confirm it was copied to their device clipboard">链接已复制</string>
+
+    <!-- Sync Switching account prompt -->
+    <string name="sync_dialog_switch_account_header">切换到其他同步方式？</string>
+    <string name="sync_dialog_switch_account_primary_button">切换同步</string>
+    <string name="sync_dialog_switch_account_secondary_button">取消</string>
+    <string name="sync_dialog_switch_account_description">此设备已同步，您确定要将其与不同的备份或设备同步吗？切换不会删除已同步到此设备的任何数据。</string>
+
+    <!-- Sync promo in bookmark added confirmation dialog -->
+    <string name="addBookmarkDialogSyncPromoText">跨设备同步书签</string>
+    <string name="addBookmarkDialogHideSyncSuggestion">隐藏</string>
+
+    <!-- Get Desktop Browser -->
+    <string name="getDesktopBrowserSettingItemTitle">获取桌面浏览器</string>
+    <string name="getDesktopBrowserSettingItemSubtitleTitle">适用于 Mac 和 Windows 的 DuckDuckGo</string>
+
+    <!-- Chat sync promo -->
+    <string name="sync_chat_promo_banner_title">使用同步功能，即可在所有设备上访问您的聊天记录。 &amp; 备份。</string>
+    <string name="sync_chat_promo_banner_cta_title">与其他设备同步</string>
+    <string name="sync_chat_bottom_sheet_title">让我们在您的所有设备上同步聊天记录吧！</string>
+    <string name="sync_chat_bottom_sheet_description">在另一台设备上的 DuckDuckGo 应用中，依次进入“设置”>“同步”，即可找到二维码。 &amp; 备份 › 与其他设备同步。</string>
+    <string name="sync_chat_bottom_sheet_positive">扫描二维码</string>
+    <string name="sync_chat_bottom_sheet_negative">现在不要</string>
+
+    <!-- v2 consent-dialog data-access copy (kind-specific; shared by joiner & host) -->
+    <string name="sync_v2_confirmation_message_ddg" instruction="Placeholder is a peer device name, e.g. Samsung S23.">\"%1$s\" 将能够访问您同步的 DuckDuckGo 密码、自动填充数据和 Duck.ai 聊天记录。</string>
+    <string name="sync_v2_confirmation_message_3p" instruction="Placeholder is a peer device name, e.g. Samsung S23.">“%1$s”将能够访问您同步的Duck.ai聊天记录。</string>
+    <string name="sync_v2_confirmation_message_unknown_peer_ddg">另一台设备将能够访问您同步的 DuckDuckGo 密码、自动填充数据和 Duck.ai 聊天记录。</string>
+    <string name="sync_v2_confirmation_message_unknown_peer_3p">另一台设备将能够访问您同步的 Duck.ai 聊天记录。</string>
+
+    <!-- v2 pairing terminal-outcome copy (interim, English-only). Spec 2026-06-17 (title-primary). -->
+    <string name="sync_v2_error_pairing_failed">同步失败。</string>
+    <string name="sync_v2_error_pairing_rejected">已取消从其他设备进行的同步。</string>
+    <string name="sync_v2_error_pairing_canceled">同步已取消。</string>
+    <string name="sync_v2_error_upgrade_required">更新 DuckDuckGo 浏览器，然后重试。</string>
+    <string name="sync_v2_error_third_party_already_upgraded">请从另一台设备上已连接的 DuckDuckGo 浏览器同步此设备。</string>
+    <string name="sync_v2_error_try_again">请重试。</string>
+    <string name="sync_v2_error_got_it">知道了</string>
+    <string name="sync_v2_already_paired_title">已同步。</string>
+    <string name="sync_v2_already_paired_message">这些设备已连接到 Sync。 &amp; 备份。</string>
+
+    <!-- Simplified Sync -->
+
+    <!-- Sync settings screen: header -->
+    <string name="sync_simplified_settings_header_headline_disabled">保持 DuckDuckGo 同步！</string>
+    <string name="sync_simplified_settings_header_headline_enabled">DuckDuckGo 已同步。</string>
+    <string name="sync_simplified_settings_header_body_disabled">通过 DuckDuckGo 同步并备份您的自动填充数据和书签，实现端到端加密。&#160;应用程序。</string>
+    <string name="sync_simplified_settings_header_body_disabled_with_duck_ai">同步并备份您的自动填充数据、书签和 Duck.ai。&#160;聊天记录通过您的 DuckDuckGo 进行端到端加密。&#160;应用程序。</string>
+    <string name="sync_simplified_settings_header_body_enabled">您的书签和自动填充数据正在同步，并采用端到端加密进行备份。</string>
+    <string name="sync_simplified_settings_header_body_enabled_with_duck_ai">您的书签、自动填充数据和 Duck.ai&#160;聊天记录采用端到端加密进行同步和备份。</string>
+
+    <!-- Sync settings screen: sync disabled state -->
+    <string name="sync_simplified_settings_sync_this_device_item">同步此设备</string>
+    <string name="sync_simplified_settings_sync_with_another_device_button">与其他设备同步</string>
+    <string name="sync_simplified_settings_recover_section_header">恢复同步数据</string>
+    <string name="sync_simplified_settings_recover_data_item">我有一个恢复代码</string>
+
+    <!-- Sync settings screen: sync enabled state -->
+    <string name="sync_simplified_settings_devices_section_header">我的设备</string>
+    <string name="sync_simplified_settings_local_device_item_hint">这个设备</string>
+    <string name="sync_simplified_settings_sync_with_another_device_item">与其他设备同步</string>
+    <string name="sync_simplified_settings_download_section_header">下载</string>
+    <string name="sync_simplified_settings_bookmarks_section_header">书签</string>
+    <string name="sync_simplified_settings_recovery_section_header">恢复</string>
+    <string name="sync_simplified_settings_restore_on_reinstall_item">应用重新安装时恢复</string>
+    <string name="sync_simplified_settings_restore_on_reinstall_item_hint">如果你重新安装 DuckDuckGo&#160;应用程序会询问您是否要将数据恢复到此设备上。</string>
+    <string name="sync_simplified_settings_copy_recovery_code_item">复制您的恢复代码</string>
+    <string name="sync_simplified_settings_download_recovery_code_item">下载您的恢复代码</string>
+    <string name="sync_simplified_settings_download_recovery_code_item_hint">如果您无法访问此设备，请使用此代码恢复您的数据——请妥善保管。</string>
+    <string name="sync_simplified_settings_data_expiration_notice">同步&#160;&amp;&#160;备份数据在18个月未使用后将无法恢复。 <annotation type="learn_more_link">了解更多</annotation></string>
+    <string name="sync_simplified_settings_turn_off_item">关闭同步&#160;&amp;&#160;备份</string>
+    <string name="sync_simplified_settings_storage_permission_message">保存恢复 PDF 需要存储权限</string>
+    <string name="sync_simplified_settings_learn_more_screen_title">同步 &amp; 备份</string>
+
+    <!-- Sync settings screen: both states -->
+    <string name="sync_simplified_settings_notify_me_title">通知已禁用</string>
+    <string name="sync_simplified_settings_notify_me_body">在事件同步中接收通知&#160;&amp;&#160;备份过程中遇到错误。</string>
+    <string name="sync_simplified_settings_get_other_devices_item">在其他设备上安装 DuckDuckGo</string>
+    <string name="sync_simplified_settings_get_desktop_browser_item">获取桌面浏览器</string>
+
+    <!-- Sync settings screen: delete server data dialog -->
+    <string name="sync_simplified_settings_delete_server_data_dialog_title_v2">此操作无法撤销。</string>
+    <string name="sync_simplified_settings_delete_server_data_dialog_body_v2">所有使用同步功能的设备&#160;&amp;&#160;备份连接将断开，您同步的数据将从服务器中删除。</string>
+    <string name="sync_simplified_settings_delete_server_data_dialog_primary_button_v2">永久删除</string>
+    <string name="sync_simplified_settings_delete_server_data_dialog_secondary_button_v2">取消</string>
+
+    <!-- Sync settings screen: turn off sheet -->
+    <string name="sync_simplified_settings_turn_off_sheet_remove_title" instruction="Placeholder is a device name. e.g., Samsung S23">从同步中移除 %1$s &#160;&amp;&#160;备份？</string>
+    <string name="sync_simplified_settings_turn_off_sheet_remove_body" instruction="Placeholder is a device name. e.g., Samsung S23">“%1$s”将无法再访问您在其他设备上同步的数据。</string>
+    <string name="sync_simplified_settings_turn_off_sheet_remove_item">同时删除服务器数据？</string>
+    <string name="sync_simplified_settings_turn_off_sheet_remove_item_hint">关闭同步&#160;&amp;&#160;备份并删除服务器上所有同步数据，并停用您的恢复代码。</string>
+    <string name="sync_simplified_settings_turn_off_sheet_remove_primary_button">移除设备</string>
+    <string name="sync_simplified_settings_turn_off_sheet_title">关闭同步&#160;&amp;&#160;备份？</string>
+    <string name="sync_simplified_settings_turn_off_sheet_body">所有使用同步功能的设备&#160;&amp;&#160;备份连接将断开，您同步的数据将从服务器中删除。</string>
+    <string name="sync_simplified_settings_turn_off_sheet_primary_button_delete">关闭并删除服务器数据</string>
+
+    <!-- Sync settings screen: turn off this device dialog -->
+    <string name="sync_simplified_settings_turn_off_device_dialog_title" instruction="Placeholder is a device name. e.g., Samsung S23">从同步中移除 %1$s &#160;&amp;&#160;备份？</string>
+    <string name="sync_simplified_settings_turn_off_device_dialog_body" instruction="Placeholder is a device name. e.g., Samsung S23">“%1$s”将无法再访问您同步的数据。书签、自动填充数据和Duck.ai聊天记录将保留在您的设备上。</string>
+    <string name="sync_simplified_settings_turn_off_device_dialog_primary_button">消除</string>
+    <string name="sync_simplified_settings_turn_off_device_dialog_secondary_button">取消</string>
+
+    <!-- Sync settings screen: require device passcode dialog -->
+    <string name="sync_simplified_settings_require_passcode_dialog_title">请保护您的设备以使用同步功能。&#160;&amp;&#160;备份</string>
+    <string name="sync_simplified_settings_require_passcode_dialog_body">使用同步功能需要设备锁定图案、PIN 码或生物识别信息。&#160;&amp;&#160;备份。</string>
+    <string name="sync_simplified_settings_require_passcode_dialog_primary_button">前往设置</string>
+
+    <!-- Sync This Device screen -->
+    <string name="sync_simplified_setup_header_headline_v2">附近还有其他设备吗？同步您的设备。</string>
+    <string name="sync_simplified_setup_header_body_v2">目前没有其他设备？那就先同步这台设备，稍后再与其他设备同步。</string>
+    <string name="sync_simplified_setup_primary_button">与其他设备同步</string>
+    <string name="sync_simplified_setup_secondary_button">仅同步此设备</string>
+    <string name="sync_simplified_setup_secondary_button_syncing">正在连接…</string>
+
+    <!-- Recover Synced Data screen -->
+    <string name="sync_simplified_recover_data_headline">恢复已同步的数据</string>
+    <string name="sync_simplified_recover_data_body">你需要恢复功能。&#160;您设置同步时获得的代码&#160;&amp;&#160;备份。您可能已将其保存为 PDF 文件到您使用的设备上。</string>
+    <string name="sync_simplified_recover_data_primary_button">恢复同步数据</string>
+
+    <!-- Previous Session Ready screen -->
+    <string name="sync_simplified_previous_session_headline">您之前的同步&#160;&amp;&#160;备份会话已准备就绪。</string>
+    <string name="sync_simplified_previous_session_body">恢复同步&#160;&amp;&#160;备份会话以恢复您的书签、密码等，或继续进行新的设置。</string>
+    <string name="sync_simplified_previous_session_primary_button">恢复同步&#160;&amp;&#160;备份</string>
+    <string name="sync_simplified_previous_session_secondary_button">设置新的同步</string>
+
+    <!-- Scanner screen: toolbar and tabs -->
+    <string name="sync_simplified_scanner_show_qr_code_content_description">显示二维码</string>
+    <string name="sync_simplified_scanner_camera_tab_label">扫描二维码</string>
+    <string name="sync_simplified_scanner_manual_entry_tab_label">输入代码</string>
+
+    <!-- Scanner screen: camera tab -->
+    <string name="sync_simplified_scanner_camera_header_headline">扫描二维码&#160;同步代码</string>
+    <string name="sync_simplified_scanner_camera_header_body">打开 <annotation type="icon">&#65532;</annotation>&#160;<b><annotation type="highlight">DuckDuckGo&#160;为了&#160;桌面</annotation></b>\n<annotation type="gap">\n</annotation>然后前往 <annotation type="highlight">同步&#160;&amp;&#160;备份</annotation> › <annotation type="highlight">同步&#160;和&#160;其他&#160;设备</annotation></string>
+    <string name="sync_simplified_scanner_camera_primary_button_v2">知道了</string>
+    <string name="sync_simplified_scanner_no_permission_headline_v2">DuckDuckGo 需要访问您的帐户&#160;相机。</string>
+    <string name="sync_simplified_scanner_no_permission_body_v2">需要相机权限才能扫描二维码&#160;代码。</string>
+    <string name="sync_simplified_scanner_no_permission_primary_button_v2">更改权限</string>
+    <string name="sync_simplified_scanner_no_hardware_headline">相机不可用</string>
+
+    <!-- Scanner screen: manual entry tab -->
+    <string name="sync_simplified_scanner_manual_entry_header_headline">进入同步模式&#160;代码</string>
+    <string name="sync_simplified_scanner_manual_entry_header_body">打开你的另一个 <annotation type="icon">&#65532;</annotation>&#160;<b><annotation type="highlight">DuckDuckGo&#160;应用程序</annotation></b>\n<annotation type="gap">\n</annotation>前往 <annotation type="highlight">同步&#160;&amp;&#160;备份</annotation> › <annotation type="highlight">同步&#160;和&#160;其他&#160;设备</annotation> › <annotation type="highlight">复制&#160;文本&#160;代码</annotation></string>
+    <string name="sync_simplified_scanner_manual_entry_example_code_label">示例代码：</string>
+    <string name="sync_simplified_scanner_manual_entry_primary_button">粘贴同步代码</string>
+    <string name="sync_simplified_scanner_manual_entry_invalid_code_message">抱歉，粘贴的代码无效。</string>
+
+    <!-- QR Code screen -->
+    <string name="sync_simplified_qr_code_screen_title">二维码</string>
+    <string name="sync_simplified_qr_code_header_headline">从另一台设备扫描</string>
+    <string name="sync_simplified_qr_code_header_body">在另一台设备上，打开 <annotation type="icon">&#65532;</annotation>&#160;<b><annotation type="highlight">DuckDuckGo</annotation></b>\n<annotation type="gap">\n</annotation>然后前往 <annotation type="highlight">同步&#160;&amp;&#160;备份</annotation> › <annotation type="highlight">同步&#160;和&#160;其他&#160;设备</annotation>扫描此二维码：</string>
+    <string name="sync_simplified_qr_code_copy_button">复制文本代码</string>
+    <string name="sync_simplified_qr_code_share_button">分享</string>
+    <string name="sync_simplified_qr_code_copied_message">恢复码已复制</string>
+
+    <!-- Pairing screen -->
+    <string name="sync_simplified_pairing_headline">同步&#160;&amp;&#160;所有设备上的备份均采用端到端加密。</string>
+    <string name="sync_simplified_pairing_headline_check_other_device">请查看您的其他设备。</string>
+    <string name="sync_simplified_pairing_headline_recovery">恢复数据</string>
+    <string name="sync_simplified_pairing_body">正在连接…</string>
+
+    <!-- Pairing dialogs, shown on the QR Code and Pairing screens -->
+    <string name="sync_simplified_pairing_dialog_host_title">同步新设备？</string>
+    <string name="sync_simplified_pairing_dialog_host_primary_button">立即同步</string>
+    <string name="sync_simplified_pairing_dialog_host_secondary_button">取消</string>
+    <string name="sync_simplified_pairing_dialog_joiner_title">同步新设备？</string>
+    <string name="sync_simplified_pairing_dialog_joiner_primary_button">立即同步</string>
+    <string name="sync_simplified_pairing_dialog_joiner_secondary_button">取消</string>
+    <string name="sync_simplified_pairing_dialog_acknowledgment_title">请在其他设备上确认……</string>
+    <string name="sync_simplified_pairing_dialog_acknowledgment_primary_button">知道了</string>
+    <string name="sync_simplified_pairing_dialog_check_other_device_title">查看您的其他设备</string>
+    <string name="sync_simplified_pairing_dialog_connecting_title">同步进行中</string>
+    <string name="sync_simplified_pairing_dialog_connecting_body">正在连接…</string>
+
+    <!-- Recovery Code screen -->
+    <string name="sync_simplified_recovery_code_headline" instruction="Placeholder is a device name. e.g., Samsung S23">%1$s 已添加到同步中&#160;&amp;&#160;备份。</string>
+    <string name="sync_simplified_recovery_code_body">如果您无法访问此设备，请使用此代码恢复您的数据。请妥善保管。</string>
+    <string name="sync_simplified_recovery_code_label">恢复码</string>
+    <string name="sync_simplified_recovery_code_download_button">下载您的恢复代码</string>
+    <string name="sync_simplified_recovery_code_restore_on_reinstall_item">应用重新安装时恢复</string>
+    <string name="sync_simplified_recovery_code_restore_on_reinstall_item_hint">如果你重新安装 DuckDuckGo&#160;应用程序会询问您是否要将数据恢复到此设备上。</string>
+    <string name="sync_simplified_recovery_code_primary_button">完毕</string>
+    <string name="sync_simplified_recovery_code_copied_message">恢复码已复制</string>
+    <string name="sync_simplified_recovery_code_storage_permission_message">保存恢复 PDF 需要存储权限</string>
+
+    <!-- Edit Device screen -->
+    <string name="sync_simplified_edit_device_header_status">已同步</string>
+    <string name="sync_simplified_edit_device_edit_name_item">编辑名称</string>
+    <string name="sync_simplified_edit_device_remove_item">移除设备</string>
+    <string name="sync_simplified_edit_device_sync_this_device_item">同步此设备</string>
+    <string name="sync_simplified_edit_device_remove_notice_this_device_v2" instruction="Placeholder is a device name. e.g., Samsung S23">如果关闭此功能，“%1$s”将无法再访问您在其他设备上同步的数据。</string>
+    <string name="sync_simplified_edit_device_remove_notice_another_device_v2" instruction="Placeholder is a device name. e.g., Samsung S23">“%1$s”将无法再访问您在其他设备上同步的数据。</string>
+
+    <!-- Edit Device screen: edit name dialog -->
+    <string name="sync_simplified_edit_device_edit_name_dialog_title">编辑名称</string>
+    <string name="sync_simplified_edit_device_edit_name_dialog_primary_button">完毕</string>
+    <string name="sync_simplified_edit_device_edit_name_dialog_secondary_button">取消</string>
+
+    <!-- Edit Device screen: remove device dialog -->
+    <string name="sync_simplified_edit_device_remove_dialog_primary_button">消除</string>
+    <string name="sync_simplified_edit_device_remove_dialog_secondary_button">取消</string>
+    <string name="sync_simplified_edit_device_remove_dialog_title_v2" instruction="Placeholder is a device name. e.g., Samsung S23">从同步中移除 %1$s &#160;&amp;&#160;备份？</string>
+    <string name="sync_simplified_edit_device_remove_dialog_body_v2" instruction="Placeholder is a device name. e.g., Samsung S23">“%1$s”将无法再访问您同步的数据。书签、自动填充数据和Duck.ai聊天记录将保留在您的设备上。</string>
+
+    <!-- Error dialog, shared across Simplified Sync screens -->
+    <string name="sync_simplified_error_dialog_title">同步&#160;&amp;&#160;备份</string>
+    <string name="sync_simplified_error_dialog_primary_button">好的</string>
+    <string name="sync_simplified_error_dialog_generic_body">出问题了</string>
+    <string name="sync_simplified_error_dialog_create_account_body">无法连接到服务器。</string>
+    <string name="sync_simplified_error_dialog_edit_device_body">无法更新设备名称。</string>
+    <string name="sync_simplified_error_dialog_recovery_pdf_body">无法创建恢复 PDF 文件。</string>
+    <string name="sync_simplified_error_dialog_recovery_code_body">无法获取恢复代码。</string>
+    <string name="sync_simplified_pairing_failed_generic_message">出问题了。</string>
+
+    <!-- Deep link setup: confirmation dialog and device-auth prompt, shown on the settings screen when an inbound sync pairing link is opened -->
+    <string name="sync_simplified_deep_link_confirmation_dialog_title">同步新设备？</string>
+    <string name="sync_simplified_deep_link_confirmation_dialog_body" instruction="Placeholder is a device name. e.g., Samsung S23">“%1$s”将能够访问您同步的DuckDuckGo。&#160;数据。</string>
+    <string name="sync_simplified_deep_link_confirmation_dialog_primary_button">立即同步</string>
+    <string name="sync_simplified_deep_link_confirmation_dialog_secondary_button">取消</string>
+    <string name="sync_simplified_deep_link_auth_prompt_title">设置同步&#160;&amp;&#160;备份</string>
+    <string name="sync_simplified_deep_link_auth_prompt_message">解锁设备以设置同步&#160;&amp;&#160;备份</string>
+
+    <!-- Sync promo on passwords import success screen -->
+    <string name="sync_passwords_import_promo_title">随时随地通过移动设备访问您的密码&#160;和&#160;桌面。</string>
+    <string name="sync_passwords_import_promo_title_label">随时随地通过手机访问您的密码&#160;和&#160;桌面。</string>
+    <string name="sync_passwords_import_promo_primary_button_label">开始同步</string>
+    <string name="sync_passwords_import_promo_title_toggle">同步&#160;&amp;&#160;后退&#160;向上&#160;移动设备上的密码&#160;和&#160;桌面。</string>
+    <string name="sync_passwords_import_promo_toggle" instruction="Label next to a switch that turns on Sync &amp; Backup">同步&#160;&amp;&#160;备份</string>
+
+    <!-- Sync promo on bookmarks import success screen -->
+    <string name="sync_bookmarks_import_promo_title">在移动设备上访问您的书签&#160;和&#160;桌面。</string>
+    <string name="sync_bookmarks_import_promo_title_label">在移动设备上访问您的书签&#160;和&#160;桌面。</string>
+    <string name="sync_bookmarks_import_promo_primary_button_label">开始同步</string>
+    <string name="sync_bookmarks_import_promo_title_toggle">同步&#160;&amp;&#160;后退&#160;向上&#160;移动设备上的书签&#160;和&#160;桌面。</string>
+    <string name="sync_bookmarks_import_promo_toggle" instruction="Label next to a switch that turns on Sync &amp; Backup">同步&#160;&amp;&#160;备份</string>
+
+    <!-- Sync promo on bookmarks screen -->
+    <string name="sync_bookmarks_promo_title">同步&#160;&amp;&#160;后退&#160;向上&#160;书签</string>
+    <string name="sync_bookmarks_promo_message">端到端加密。任何人都无法看到您的信息。&#160;书签，而不是&#160;甚至&#160;我们。</string>
+    <string name="sync_bookmarks_promo_primary_button_label">开始同步</string>
+    <string name="sync_bookmarks_promo_toggle" instruction="Label next to a switch that turns on Sync &amp; Backup">同步&#160;&amp;&#160;备份</string>
+
+    <!-- Multi-device Sync promo on bookmarks screen -->
+    <string name="sync_bookmarks_multi_device_promo_title">将书签与桌面同步&#160;应用程序&#160;也？</string>
+    <string name="sync_bookmarks_multi_device_promo_message">同步&#160;&amp;&#160;此设备上已启用备份。&#160;设备。</string>
+    <string name="sync_bookmarks_multi_device_promo_primary_button" instruction="Button that starts connecting this device to the DuckDuckGo desktop app with Sync &amp; Backup">连接</string>
+    <string name="sync_bookmarks_multi_device_promo_secondary_button" instruction="Button that opens a page about getting the DuckDuckGo desktop app">获取应用</string>
+
+    <!-- Sync promo in bookmark added dialog -->
+    <string name="sync_bookmark_added_set_up_promo_title">同步&#160;&amp;&#160;后退&#160;向上书签</string>
+    <string name="sync_bookmark_added_set_up_promo_more_options" instruction="Accessibility label for a button that opens a menu with more options">更多选项</string>
+    <string name="sync_bookmark_added_set_up_promo_menu_hide" instruction="Menu item that hides this promotion">隐藏</string>
+    <string name="sync_bookmark_added_set_up_promo_menu_turn_on_sync_label">开始同步</string>
+
+    <!-- Multi-device Sync promo in bookmark added dialog -->
+    <string name="sync_bookmark_added_multi_device_promo_title">与桌面同步&#160;应用程序</string>
+    <string name="sync_bookmark_added_multi_device_promo_more_options" instruction="Accessibility label for a button that opens a menu with more options">更多选项</string>
+    <string name="sync_bookmark_added_multi_device_promo_menu_hide" instruction="Menu item that hides this promotion">隐藏</string>
+    <string name="sync_bookmark_added_multi_device_promo_menu_sync_with_desktop">与桌面同步</string>
+    <string name="sync_bookmark_added_multi_device_promo_menu_get_desktop_app">获取桌面&#160;应用程序</string>
+    <string name="sync_bookmark_added_multi_device_sheet_title">让我们同步您的桌面&#160;应用程序！</string>
+    <string name="sync_bookmark_added_multi_device_sheet_primary_button">与桌面同步</string>
+    <string name="sync_bookmark_added_multi_device_sheet_secondary_button">我没有台式机&#160;应用程序</string>
+
+    <!-- Sync promo on passwords screen -->
+    <string name="sync_passwords_promo_title">同步&#160;&amp;&#160;后退&#160;向上&#160;密码</string>
+    <string name="sync_passwords_promo_message">端到端加密意味着除了您自己，任何人都无法看到您的数据。&#160;密码，而不是&#160;甚至&#160;我们。</string>
+    <string name="sync_passwords_promo_primary_button_label">开始同步</string>
+    <string name="sync_passwords_promo_toggle" instruction="Label next to a switch that turns on Sync &amp; Backup">同步&#160;&amp;&#160;备份</string>
+
+    <!-- Multi-device Sync promo on passwords screen -->
+    <string name="sync_passwords_multi_device_promo_title">将密码同步到您的桌面&#160;应用程序&#160;也？</string>
+    <string name="sync_passwords_multi_device_promo_message">同步&#160;&amp;&#160;此设备上已启用备份。&#160;设备。</string>
+    <string name="sync_passwords_multi_device_promo_primary_button" instruction="Button that starts connecting this device to the DuckDuckGo desktop app with Sync &amp; Backup">连接</string>
+    <string name="sync_passwords_multi_device_promo_secondary_button" instruction="Button that opens a page about getting the DuckDuckGo desktop app">获取应用</string>
+</resources>
