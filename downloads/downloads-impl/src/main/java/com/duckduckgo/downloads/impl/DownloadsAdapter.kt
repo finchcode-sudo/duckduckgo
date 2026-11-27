@@ -44,6 +44,7 @@ class DownloadsAdapter @Inject constructor(
 ) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
 
     private val items = mutableListOf<DownloadViewItem>()
+    private var selectedKeys: Set<String> = emptySet()
     private lateinit var downloadsItemListener: DownloadsItemListener
 
     override fun onCreateViewHolder(
@@ -77,7 +78,7 @@ class DownloadsAdapter @Inject constructor(
         when (getItemViewType(position)) {
             VIEW_TYPE_EMPTY -> (holder as EmptyViewHolder)
             VIEW_TYPE_HEADER -> (holder as HeaderViewHolder).bind(items[position] as Header)
-            VIEW_TYPE_ITEM -> (holder as ItemViewHolder).bind(items[position] as Item)
+            VIEW_TYPE_ITEM -> (holder as ItemViewHolder).bind(items[position] as Item, selectedKeys)
             VIEW_TYPE_NOTIFY_ME -> (holder as NotifyMeViewHolder)
         }
     }
@@ -93,12 +94,16 @@ class DownloadsAdapter @Inject constructor(
 
     override fun getItemCount(): Int = items.size
 
-    fun updateData(list: List<DownloadViewItem>) {
+    fun updateData(list: List<DownloadViewItem>, selected: Set<String> = emptySet()) {
+        val selectionChanged = selected != selectedKeys
+        selectedKeys = selected
+
         val diffCallback = DiffCallback(old = this.items, new = list)
         val diffResult = DiffUtil.calculateDiff(diffCallback)
 
         this.items.clear().also { this.items.addAll(list) }
         diffResult.dispatchUpdatesTo(this)
+        if (selectionChanged) notifyItemRangeChanged(0, itemCount)
     }
 
     fun setListener(listener: DownloadsItemListener) {
@@ -126,7 +131,7 @@ class DownloadsAdapter @Inject constructor(
 
         private val context: Context = binding.root.context
 
-        fun bind(item: Item) {
+        fun bind(item: Item, selectedKeys: Set<String>) {
             val twoListItem = binding.root
             twoListItem.setLeadingIconContentDescription(
                 context.getString(
@@ -140,17 +145,35 @@ class DownloadsAdapter @Inject constructor(
                 else -> context.getString(R.string.downloadsStateInProgress)
             }
             twoListItem.setSecondaryText(subtitle)
-            twoListItem.setLeadingIconResource(R.drawable.ic_document_24)
+            val selectionMode = selectedKeys.isNotEmpty()
+            val selected = item.downloadItem.selectionKey in selectedKeys
+            val finished = item.downloadItem.downloadStatus == FINISHED
+
+            twoListItem.setLeadingIconResource(
+                if (selected) com.duckduckgo.mobile.android.R.drawable.ic_check_blue_round_24 else R.drawable.ic_document_24,
+            )
+            twoListItem.isSelected = selected
 
             twoListItem.setClickListener {
-                if (item.downloadItem.contentLength > 0) {
-                    listener.onItemClicked(item.downloadItem)
+                when {
+                    selectionMode -> listener.onItemSelectionToggled(item.downloadItem)
+                    item.downloadItem.contentLength > 0 -> listener.onItemClicked(item.downloadItem)
                 }
             }
+            if (finished) {
+                twoListItem.setLongClickListener { listener.onItemSelectionToggled(item.downloadItem) }
+            } else {
+                twoListItem.removeLongClickListener()
+            }
 
-            twoListItem.setTrailingIconResource(com.duckduckgo.mobile.android.R.drawable.ic_menu_vertical_24)
-            twoListItem.setTrailingIconClickListener { view ->
-                showPopupMenu(view, item)
+            if (selectionMode) {
+                twoListItem.hideTrailingItems()
+            } else {
+                twoListItem.showTrailingIcon()
+                twoListItem.setTrailingIconResource(com.duckduckgo.mobile.android.R.drawable.ic_menu_vertical_24)
+                twoListItem.setTrailingIconClickListener { view ->
+                    showPopupMenu(view, item)
+                }
             }
         }
 

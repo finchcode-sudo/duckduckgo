@@ -94,11 +94,6 @@ class DataUriDownloader @Inject constructor(
         pending: PendingFileDownload,
         generatedFilename: GeneratedFilename,
     ): File {
-        val downloadDirectory = pending.directory
-        val file = File(downloadDirectory, generatedFilename.toString())
-
-        if (!downloadDirectory.exists()) downloadDirectory.mkdirs()
-        if (!file.exists()) file.createNewFile()
-        return file
+        return createUniqueFile(pending.directory, generatedFilename.toString())
     }
 }

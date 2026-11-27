@@ -50,6 +50,13 @@ class UrlFileDownloader @Inject constructor(
     ) {
         val url = pendingFileDownload.url
         val directory = pendingFileDownload.directory
+        val reservedFile = runCatching { createUniqueFile(directory, fileName) }.getOrElse {
+            logcat { "Failed to create file $fileName: ${it.asLog()}" }
+            downloadCallback.onError(url = url, reason = Other)
+            return
+        }
+        @Suppress("NAME_SHADOWING")
+        val fileName = reservedFile.name
         val call = downloadFileService.downloadFile(
             urlString = url,
             cookie = cookieManagerWrapper.getCookie(url, pendingFileDownload.browserMode).handleNull(),
@@ -74,6 +81,7 @@ class UrlFileDownloader @Inject constructor(
             val response = call.execute()
 
             if (response.isSuccessful) {
+                if (response.body() == null) reservedFile.delete()
                 response.body()?.let {
                     if (writeStreamingResponseBodyToDisk(downloadId, fileName, directory, it, downloadCallback)) {
                         val file = directory.getOrCreate(fileName)
@@ -95,6 +103,7 @@ class UrlFileDownloader @Inject constructor(
             } else {
                 logcat { "Failed to download $fileName / ${response.errorBody()?.string()}" }
                 downloadCallback.onError(url = url, downloadId = downloadId, reason = ConnectionRefused)
+                reservedFile.delete()
             }
         }.onFailure {
             logcat { "Failed to download $fileName: ${it.asLog()}" }

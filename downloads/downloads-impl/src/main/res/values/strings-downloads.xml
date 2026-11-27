@@ -51,4 +51,7 @@
     <string name="downloadsStateInProgress">In progress…</string>
     <string name="downloadsUndoActionName">Undo</string>
     <string name="downloadsSearchHint">Search</string>
+    <string name="downloadsSelectAll">Select all</string>
+    <string name="downloadsSelectedCount" instruction="Placeholder is the number of selected files">%1$d selected</string>
+    <string name="downloadsSelectedFilesDeletedMessage">Selected files deleted</string>
 </resources>

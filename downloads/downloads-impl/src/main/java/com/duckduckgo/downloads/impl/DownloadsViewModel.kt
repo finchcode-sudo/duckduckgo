@@ -62,6 +62,7 @@ class DownloadsViewModel @Inject constructor(
         val hasDownloads: Boolean = false,
         val downloadItems: List<DownloadViewItem> = emptyList(),
         val filteredItems: List<DownloadViewItem> = emptyList(),
+        val selectedItems: List<DownloadItem> = emptyList(),
     )
 
     sealed class Command {
@@ -69,6 +70,7 @@ class DownloadsViewModel @Inject constructor(
         data class DisplayUndoMessage(@StringRes val messageId: Int, val arg: String = "", val items: List<DownloadItem> = emptyList()) : Command()
         data class OpenFile(val item: DownloadItem) : Command()
         data class ShareFile(val item: DownloadItem) : Command()
+        data class ShareFiles(val items: List<DownloadItem>) : Command()
         data class CancelDownload(val item: DownloadItem) : Command()
     }
 
@@ -82,17 +84,29 @@ class DownloadsViewModel @Inject constructor(
 
     private val filterText = MutableStateFlow("")
 
+    private val selectedKeys = MutableStateFlow<Set<String>>(emptySet())
+
     val viewState: StateFlow<ViewState> = combine(
         flow = downloadItems,
         flow2 = showNotifyMe,
         flow3 = filterText,
-    ) { items, showNotifyMe, filter ->
+        flow4 = selectedKeys,
+    ) { items, showNotifyMe, filter, selected ->
         val downloadItemsList = when {
             showNotifyMe -> if (items.isEmpty()) listOf(NotifyMe, Empty) else listOf(NotifyMe).plus(items)
             else -> items.ifEmpty { listOf(Empty) }
         }
         val filteredItemsList = if (filter.isEmpty()) downloadItemsList else filtered(items, filter)
-        ViewState(hasDownloads = items.any { it is Item }, downloadItems = downloadItemsList, filteredItems = filteredItemsList)
+        // only visible items count as selected, so share and delete never touch items hidden by the search filter
+        val selectedItems = filteredItemsList.filterIsInstance<Item>()
+            .map { it.downloadItem }
+            .filter { it.selectionKey in selected }
+        ViewState(
+            hasDownloads = items.any { it is Item },
+            downloadItems = downloadItemsList,
+            filteredItems = filteredItemsList,
+            selectedItems = selectedItems,
+        )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(), ViewState())
 
     fun commands(): Flow<Command> {
@@ -107,6 +121,48 @@ class DownloadsViewModel @Inject constructor(
                 command.send(DisplayUndoMessage(messageId = R.string.downloadsAllFilesDeletedMessage, items = itemsToDelete))
             }
         }
+    }
+
+    fun selectAll() {
+        selectedKeys.value = viewState.value.filteredItems.filterIsInstance<Item>()
+            .map { it.downloadItem }
+            .filter { it.downloadStatus == DownloadStatus.FINISHED }
+            .map { it.selectionKey }
+            .toSet()
+    }
+
+    fun clearSelection() {
+        selectedKeys.value = emptySet()
+    }
+
+    fun shareSelected() {
+        val items = viewState.value.selectedItems
+        if (items.isEmpty()) return
+        clearSelection()
+        viewModelScope.launch { command.send(ShareFiles(items)) }
+    }
+
+    fun deleteSelected() {
+        val items = viewState.value.selectedItems
+        if (items.isEmpty()) return
+        clearSelection()
+        viewModelScope.launch(dispatcher.io()) {
+            val ids = items.map { it.downloadId }.toSet()
+            val selected = items.map { it.selectionKey }.toSet()
+            // some downloads share the same id (0), keep the ones which were not selected
+            val toKeep = downloadsRepository.getDownloads().filter { it.downloadId in ids && it.selectionKey !in selected }
+            downloadsRepository.delete(ids.toList())
+            if (toKeep.isNotEmpty()) downloadsRepository.insertAll(toKeep)
+            command.send(DisplayUndoMessage(messageId = R.string.downloadsSelectedFilesDeletedMessage, items = items))
+        }
+    }
+
+    override fun onItemSelectionToggled(item: DownloadItem) {
+        if (item.downloadStatus != DownloadStatus.FINISHED) return
+        // start from the visible selection so hidden leftovers are dropped
+        val current = viewState.value.selectedItems.map { it.selectionKey }.toSet()
+        val key = item.selectionKey
+        selectedKeys.value = if (key in current) current - key else current + key
     }
 
     fun delete(item: DownloadItem) {

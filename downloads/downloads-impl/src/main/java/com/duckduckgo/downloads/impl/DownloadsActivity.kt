@@ -16,6 +16,8 @@
 
 package com.duckduckgo.downloads.impl
 
+import android.content.ActivityNotFoundException
+import android.content.ClipData
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
@@ -50,6 +52,7 @@ import com.duckduckgo.downloads.impl.DownloadsViewModel.Command.DisplayMessage
 import com.duckduckgo.downloads.impl.DownloadsViewModel.Command.DisplayUndoMessage
 import com.duckduckgo.downloads.impl.DownloadsViewModel.Command.OpenFile
 import com.duckduckgo.downloads.impl.DownloadsViewModel.Command.ShareFile
+import com.duckduckgo.downloads.impl.DownloadsViewModel.Command.ShareFiles
 import com.duckduckgo.downloads.impl.DownloadsViewModel.ViewState
 import com.duckduckgo.downloads.impl.databinding.ActivityDownloadsBinding
 import com.duckduckgo.navigation.api.GlobalActivityStarter
@@ -90,6 +93,10 @@ class DownloadsActivity : DuckDuckGoActivity() {
 
     private var searchMenuItem: MenuItem? = null
     private var deleteAllMenuItem: MenuItem? = null
+    private var selectAllMenuItem: MenuItem? = null
+    private var shareSelectedMenuItem: MenuItem? = null
+    private var deleteSelectedMenuItem: MenuItem? = null
+    private var isSearching = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -131,6 +138,13 @@ class DownloadsActivity : DuckDuckGoActivity() {
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         when (item.itemId) {
             R.id.downloads_delete_all -> viewModel.deleteAllDownloadedItems()
+            R.id.downloads_select_all -> viewModel.selectAll()
+            R.id.downloads_share_selected -> viewModel.shareSelected()
+            R.id.downloads_delete_selected -> viewModel.deleteSelected()
+            android.R.id.home -> if (isSelecting()) {
+                viewModel.clearSelection()
+                return true
+            }
         }
         return super.onOptionsItemSelected(item)
     }
@@ -138,14 +152,19 @@ class DownloadsActivity : DuckDuckGoActivity() {
     override fun onPrepareOptionsMenu(menu: Menu): Boolean {
         searchMenuItem = menu.findItem(R.id.action_search)
         deleteAllMenuItem = menu.findItem(R.id.downloads_delete_all)
-        setMenuItemsVisibility(viewModel.viewState.value.hasDownloads)
+        selectAllMenuItem = menu.findItem(R.id.downloads_select_all)
+        shareSelectedMenuItem = menu.findItem(R.id.downloads_share_selected)
+        deleteSelectedMenuItem = menu.findItem(R.id.downloads_delete_selected)
         initializeSearchBar()
+        renderToolbar(viewModel.viewState.value)
         return super.onPrepareOptionsMenu(menu)
     }
 
     @Deprecated("Deprecated in Java")
     override fun onBackPressed() {
-        if (searchBar.isVisible) {
+        if (isSelecting()) {
+            viewModel.clearSelection()
+        } else if (isSearching) {
             hideSearchBar()
         } else {
             super.onBackPressed()
@@ -156,6 +175,7 @@ class DownloadsActivity : DuckDuckGoActivity() {
         when (command) {
             is OpenFile -> showOpen(command)
             is ShareFile -> showShare(command)
+            is ShareFiles -> showShareMultiple(command)
             is DisplayMessage -> showSnackbar(command.messageId, command.arg)
             is DisplayUndoMessage -> showUndo(command)
             is CancelDownload -> cancelDownload(command)
@@ -186,6 +206,34 @@ class DownloadsActivity : DuckDuckGoActivity() {
 
     private fun showShare(command: ShareFile) {
         downloadsFileActions.shareFile(this@DownloadsActivity, File(command.item.filePath))
+    }
+
+    private fun showShareMultiple(command: ShareFiles) {
+        val files = command.items.map { File(it.filePath) }.filter { it.exists() }.distinct()
+        when (files.size) {
+            0 -> showSnackbar(R.string.downloadsFileNotFoundErrorMessage)
+            1 -> downloadsFileActions.shareFile(this, files.first())
+            else -> shareMultipleFiles(files)
+        }
+    }
+
+    private fun shareMultipleFiles(files: List<File>) {
+        val uris = ArrayList(files.map { downloadsFileActions.getShareableUri(this, it) })
+        val mimeTypes = uris.map { contentResolver.getType(it) ?: "*/*" }.distinct()
+        val intent = Intent(Intent.ACTION_SEND_MULTIPLE).apply {
+            type = mimeTypes.singleOrNull() ?: "*/*"
+            putParcelableArrayListExtra(Intent.EXTRA_STREAM, uris)
+            // clip data grants the receiving app read access to every uri
+            clipData = ClipData.newRawUri(null, uris.first()).apply {
+                uris.drop(1).forEach { addItem(ClipData.Item(it)) }
+            }
+            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        }
+        try {
+            startActivity(Intent.createChooser(intent, getString(R.string.downloadsShareTitle)))
+        } catch (e: ActivityNotFoundException) {
+            showSnackbar(R.string.downloadsCannotOpenFileErrorMessage)
+        }
     }
 
     private fun showUndo(command: DisplayUndoMessage) {
@@ -228,13 +276,39 @@ class DownloadsActivity : DuckDuckGoActivity() {
     }
 
     private fun render(viewState: ViewState) {
-        downloadsAdapter.updateData(viewState.filteredItems)
-        setMenuItemsVisibility(viewState.hasDownloads)
+        downloadsAdapter.updateData(viewState.filteredItems, viewState.selectedItems.map { it.selectionKey }.toSet())
+        renderToolbar(viewState)
     }
 
-    private fun setMenuItemsVisibility(hasDownloads: Boolean) {
-        searchMenuItem?.isVisible = hasDownloads
-        deleteAllMenuItem?.isVisible = hasDownloads
+    private fun isSelecting() = viewModel.viewState.value.selectedItems.isNotEmpty()
+
+    private fun renderToolbar(viewState: DownloadsViewModel.ViewState) {
+        val selectedCount = viewState.selectedItems.size
+        val selecting = selectedCount > 0
+
+        searchMenuItem?.isVisible = !selecting && viewState.hasDownloads
+        deleteAllMenuItem?.isVisible = !selecting && viewState.hasDownloads
+        selectAllMenuItem?.isVisible = selecting
+        shareSelectedMenuItem?.isVisible = selecting
+        deleteSelectedMenuItem?.isVisible = selecting
+
+        supportActionBar?.title = if (selecting) {
+            getString(R.string.downloadsSelectedCount, selectedCount)
+        } else {
+            getString(R.string.downloadsActivityTitle)
+        }
+        toolbar.setNavigationIcon(
+            if (selecting) {
+                com.duckduckgo.mobile.android.R.drawable.ic_close_24
+            } else {
+                com.duckduckgo.mobile.android.R.drawable.ic_arrow_left_24
+            },
+        )
+
+        // the selection toolbar temporarily replaces the search bar
+        if (selecting) searchBar.hideKeyboard()
+        searchBar.isVisible = isSearching && !selecting
+        toolbar.isVisible = !isSearching || selecting
     }
 
     private fun setupRecyclerView() {
@@ -258,12 +332,14 @@ class DownloadsActivity : DuckDuckGoActivity() {
     }
 
     private fun showSearchBar() {
+        isSearching = true
         toolbar.gone()
         searchBar.handle(SearchBar.Event.ShowSearchBar)
         searchBar.showKeyboard()
     }
 
     private fun hideSearchBar() {
+        isSearching = false
         toolbar.show()
         searchBar.handle(SearchBar.Event.DismissSearchBar)
         searchBar.hideKeyboard()

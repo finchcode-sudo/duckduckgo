@@ -18,6 +18,9 @@ package com.duckduckgo.downloads.impl
 
 import com.duckduckgo.downloads.api.model.DownloadItem
 
+internal val DownloadItem.selectionKey: String
+    get() = "$downloadId|$createdAt|$filePath"
+
 sealed class DownloadViewItem {
     data object Empty : DownloadViewItem()
     data object NotifyMe : DownloadViewItem()

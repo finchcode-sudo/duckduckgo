@@ -26,6 +26,8 @@ interface DownloadsItemListener {
 
     fun onDeleteItemClicked(item: DownloadItem)
 
+    fun onItemSelectionToggled(item: DownloadItem)
+
     fun onCancelItemClicked(item: DownloadItem)
 
     fun onItemVisibilityChanged(visible: Boolean)
