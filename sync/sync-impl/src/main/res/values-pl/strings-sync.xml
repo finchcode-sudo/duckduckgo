@@ -1,0 +1,358 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ~ Copyright (c) 2021 DuckDuckGo
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~     http://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  -->
+<!-- smartling.entity_escaping = false -->
+<!-- smartling.instruction_attributes = instruction -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Sync Disabled messages -->
+    <string name="sync_paused_notification"><b>Synchronizacja i kopia zapasowa wstrzymana</b>\nNiestety synchronizacja i kopia zapasowa jest obecnie niedostępna. Spróbuj ponownie później.</string>
+    <string name="sync_error_notification"><b>Błąd synchronizacji</b>\nFunkcja Sync &amp; Backup jest tymczasowo niedostępna.</string>
+    <string name="sync_error_warning"><b>Błąd synchronizacji</b>\nFunkcja Sync &amp; Backup jest tymczasowo niedostępna.</string>
+    <string name="sync_signed_out_notification"><b>Synchronizacja jest wstrzymana</b>\nSynchronizacja została wstrzymana. Jeśli chcesz kontynuować synchronizowanie tego urządzenia, ponownie nawiąż połączenie za pomocą innego urządzenia lub użyj kodu odzyskiwania.</string>
+
+    <!-- Settings screen -->
+    <string name="sync_screen_title">Synchronizacja i kopia zapasowa</string>
+
+    <!-- Recovery PDF screen -->
+    <string name="sync_code_box_description">Każdy, kto ma dostęp do tego kodu, może uzyskać dostęp do zsynchronizowanych danych, więc przechowuj go w bezpiecznym miejscu.</string>
+
+    <!-- Device synced screen -->
+
+    <string name="sync_share_title">Udostępnij…</string>
+    <string name="sync_pdf_title">Kod odzyskiwania synchronizacji</string>
+    <string name="sync_pdf_description">Kod odzyskiwania pozwala na synchronizację haseł, danych automatycznego uzupełniania oraz czatów Duck.ai na wielu urządzeniach oraz na odzyskanie zsynchronizowanych danych, jeśli stracisz dostęp do urządzenia.</string>
+    <string name="sync_code_box_title">Przechowuj te informacje w bezpiecznym miejscu.</string>
+    <string name="sync_instructions_title">Jak działa ten kod?</string>
+    <string name="sync_instructions_step1">Otwórz DuckDuckGo na urządzeniu, które chcesz zsynchronizować, i przejdź do Sync &amp; Backup w Ustawieniach.</string>
+    <string name="sync_instructions_step2">Wybierz „Sync With Another Device” i zeskanuj kod QR lub wprowadź kod tekstowy.</string>
+    <string name="sync_instructions_step3">Synchronizacja zostanie aktywowana i ponownie będziesz mieć dostęp do wszystkich swoich danych.</string>
+    <string name="sync_pdf_retention_notice">Jeśli nie korzystasz z przeglądarki DuckDuckGo dłużej niż 18 miesięcy z włączoną funkcją Sync &amp; Backup, Twoje dane zostaną usunięte z serwera i nie będzie można ich przywrócić.</string>
+    <string name="edit_device_dialog_hint">Nazwa urządzenia</string>
+    <string name="sync_code_copied_message">Skopiowano kod odzyskiwania</string>
+    <string name="sync_general_error">Wystąpił błąd</string>
+    <string name="sync_notification_channel_name">Synchronizacja</string>
+
+    <!-- setup errors -->
+    <string name="sync_turn_off_error">Nie można wyłączyć synchronizacji i kopii zapasowych.</string>
+    <string name="sync_edit_device_error">Nie można zaktualizować nazwy urządzenia.</string>
+    <string name="sync_remove_device_error">Nie można usunąć tego urządzenia z synchronizacji i kopii zapasowej.</string>
+    <string name="sync_login_authenticated_device_error">"Aby sparować te urządzenia, wyłącz synchronizację i kopię zapasową na jednym urządzeniu, a następnie dotknij opcji „Synchronizuj z innym urządzeniem” na drugim urządzeniu."</string>
+    <string name="sync_connect_generic_error">Nie można połączyć się z serwerem.</string>
+    <string name="sync_connect_login_error">Nie można zsynchronizować z innym urządzeniem.</string>
+    <string name="sync_create_account_generic_error">Nie można połączyć się z serwerem.</string>
+    <string name="sync_invalid_code_error">Niestety, ten kod jest nieprawidłowy. Upewnij się, że wprowadzono lub zeskanowano prawidłowy kod.</string>
+    <string name="sync_recovery_pdf_error">Nie można utworzyć pliku PDF odzyskiwania.</string>
+    <string name="sync_dialog_error_ok">OK</string>
+    <string name="sync_dialog_error_title">Synchronizacja i kopia zapasowa</string>
+    <string name="sync_encryption_not_supported_error_title">Urządzenie nie jest obsługiwane</string>
+    <string name="sync_encryption_not_supported_error">Funkcja Sync &amp; Backup jest kompleksowo szyfrowana i musi być w stanie szyfrować i przechowywać dane na urządzeniu. Ponieważ urządzenie nie obsługuje szyfrowanej pamięci masowej, aplikacja Sync &amp; Backup jest niedostępna.</string>
+
+    <!-- Sync Device Authentication -->
+    <string name="sync_auth_text_for_access">Odblokuj urządzenie, aby uzyskać dostęp do synchronizacji i kopii zapasowej.</string>
+    <string name="sync_biometric_prompt_title">Synchronizacja i kopia zapasowa zablokowane</string>
+
+    <!-- Sync feature promo -->
+    <string name="syncPromoTitlePasswords">Synchronizuj i twórz kopie zapasowe haseł</string>
+    <string name="syncPromoSubtitlePasswords">Konto nie jest wymagane. Kompleksowe szyfrowanie oznacza, że nikt poza Tobą nie może zobaczyć Twoich haseł, nawet my.</string>
+
+    <string name="syncPromoTitleBookmarks">Synchronizuj i twórz kopie zapasowe zakładek</string>
+    <string name="syncPromoSubtitleBookmarks">Konto nie jest wymagane. Kompleksowe szyfrowanie oznacza, że nikt poza Tobą nie może zobaczyć Twoich zakładek, nawet my.</string>
+
+    <string name="syncPromoPrimaryButton">Skonfiguruj synchronizację</string>
+    <string name="syncPromoSecondaryButton">Nie, dziękuję</string>
+
+    <!-- Sync get apps on other platforms -->
+    <string name="syncGetAppsOnOtherPlatforms">Pobierz DuckDuckGo na inne urządzenia</string>
+    <string name="syncGetAppsOnOtherPlatformsTitle">Zainstaluj aplikację DuckDuckGo na innych urządzeniach, aby zsynchronizować ją z tym urządzeniem</string>
+    <string name="syncGetAppsOnOtherPlatformsActivityTitle">Pobierz DuckDuckGo</string>
+    <string name="syncGetAppsOnOtherPlatformInstruction" instruction="A URL will be shown after this string">Aby pobrać aplikację DuckDuckGo na komputer lub inne urządzenie mobilne, odwiedź stronę:</string>
+    <string name="syncGetAppsOnOtherPlatformInstructionUrl" translatable="false">duckduckgo.com/app</string>
+    <string name="syncGetAppsOnOtherPlatformInstructionUrlDownloadButton">Udostępnij link pobierania</string>
+    <string name="syncGetAppsOnOtherPlatformInstructionUrlLinkCopied" instruction="This is shown after the user taps on the link, to confirm it was copied to their device clipboard">Skopiowano łącze</string>
+
+    <!-- Sync Switching account prompt -->
+    <string name="sync_dialog_switch_account_header">Przełączyć na inną synchronizację?</string>
+    <string name="sync_dialog_switch_account_primary_button">Przełącz synchronizację</string>
+    <string name="sync_dialog_switch_account_secondary_button">Anuluj</string>
+    <string name="sync_dialog_switch_account_description">To urządzenie jest już synchronizowane, czy na pewno chcesz je synchronizować z inną kopią zapasową lub urządzeniem? Przełączenie nie usunie żadnych danych już zsynchronizowanych z tym urządzeniem.</string>
+
+    <!-- Sync promo in bookmark added confirmation dialog -->
+    <string name="addBookmarkDialogSyncPromoText">Synchronizuj zakładki pomiędzy urządzeniami</string>
+    <string name="addBookmarkDialogHideSyncSuggestion">Ukryj</string>
+
+    <!-- Get Desktop Browser -->
+    <string name="getDesktopBrowserSettingItemTitle">Pobierz przeglądarkę komputerową</string>
+    <string name="getDesktopBrowserSettingItemSubtitleTitle">DuckDuckGo dla komputerów Mac i Windows</string>
+
+    <!-- Chat sync promo -->
+    <string name="sync_chat_promo_banner_title">Uzyskaj dostęp do czatów na wielu urządzeniach za pomocą funkcji Sync &amp; Backup.</string>
+    <string name="sync_chat_promo_banner_cta_title">Synchronizuj z innym urządzeniem</string>
+    <string name="sync_chat_bottom_sheet_title">Zsynchronizujmy Twoje czaty na wszystkich urządzeniach!</string>
+    <string name="sync_chat_bottom_sheet_description">Znajdź kod QR w aplikacji DuckDuckGo na innym urządzeniu, przechodząc do Ustawienia › Sync &amp; Backup › Synchronizuj z innym urządzeniem.</string>
+    <string name="sync_chat_bottom_sheet_positive">Zeskanuj kod QR</string>
+    <string name="sync_chat_bottom_sheet_negative">Nie teraz</string>
+
+    <!-- v2 consent-dialog data-access copy (kind-specific; shared by joiner & host) -->
+    <string name="sync_v2_confirmation_message_ddg" instruction="Placeholder is a peer device name, e.g. Samsung S23.">„%1$s” będzie mieć dostęp do zsynchronizowanych haseł DuckDuckGo, danych automatycznego uzupełniania i czatów Duck.ai.</string>
+    <string name="sync_v2_confirmation_message_3p" instruction="Placeholder is a peer device name, e.g. Samsung S23.">„%1$s” będzie mieć dostęp do zsynchronizowanych danych Duck.ai.</string>
+    <string name="sync_v2_confirmation_message_unknown_peer_ddg">Drugie urządzenie będzie mieć dostęp do zsynchronizowanych haseł DuckDuckGo, danych automatycznego uzupełniania i czatów Duck.ai.</string>
+    <string name="sync_v2_confirmation_message_unknown_peer_3p">Drugie urządzenie będzie mieć dostęp do zsynchronizowanych czatów Duck.ai.</string>
+
+    <!-- v2 pairing terminal-outcome copy (interim, English-only). Spec 2026-06-17 (title-primary). -->
+    <string name="sync_v2_error_pairing_failed">Synchronizacja nie powiodła się.</string>
+    <string name="sync_v2_error_pairing_rejected">Synchronizacja została anulowana na drugim urządzeniu.</string>
+    <string name="sync_v2_error_pairing_canceled">Synchronizacja anulowana.</string>
+    <string name="sync_v2_error_upgrade_required">Zaktualizuj przeglądarkę DuckDuckGo i spróbuj ponownie.</string>
+    <string name="sync_v2_error_third_party_already_upgraded">Zsynchronizuj to urządzenie za pomocą przeglądarki DuckDuckGo, która jest już połączona na innym urządzeniu</string>
+    <string name="sync_v2_error_try_again">Spróbuj ponownie.</string>
+    <string name="sync_v2_error_got_it">Rozumiem</string>
+    <string name="sync_v2_already_paired_title">Już zsynchronizowane.</string>
+    <string name="sync_v2_already_paired_message">Te urządzenia są już połączone z usługą Sync &amp; Backup.</string>
+
+    <!-- Simplified Sync -->
+
+    <!-- Sync settings screen: header -->
+    <string name="sync_simplified_settings_header_headline_disabled">Synchronizuj DuckDuckGo!</string>
+    <string name="sync_simplified_settings_header_headline_enabled">DuckDuckGo jest zsynchronizowany.</string>
+    <string name="sync_simplified_settings_header_body_disabled">Synchronizuj i twórz kopie zapasowe danych autouzupełniania oraz zakładek między aplikacjami DuckDuckGo z użyciem szyfrowania typu end-to-end.</string>
+    <string name="sync_simplified_settings_header_body_disabled_with_duck_ai">Synchronizuj dane autouzupełniania, zakładki i czaty Duck.ai oraz zapisuj je w kopii zapasowej we wszystkich aplikacjach DuckDuckGo dzięki szyfrowaniu typu end-to-end.</string>
+    <string name="sync_simplified_settings_header_body_enabled">Twoje zakładki i dane autouzupełniania są synchronizowane i zapisywane w kopii zapasowej z użyciem szyfrowania end-to-end.</string>
+    <string name="sync_simplified_settings_header_body_enabled_with_duck_ai">Twoje zakładki, dane autouzupełniania i czaty Duck.ai są synchronizowane i zapisywane w kopii zapasowej z użyciem szyfrowania end-to-end.</string>
+
+    <!-- Sync settings screen: sync disabled state -->
+    <string name="sync_simplified_settings_sync_this_device_item">Synchronizuj to urządzenie</string>
+    <string name="sync_simplified_settings_sync_with_another_device_button">Synchronizuj z innym urządzeniem</string>
+    <string name="sync_simplified_settings_recover_section_header">Odzyskaj zsynchronizowane dane</string>
+    <string name="sync_simplified_settings_recover_data_item">Mam kod odzyskiwania</string>
+
+    <!-- Sync settings screen: sync enabled state -->
+    <string name="sync_simplified_settings_devices_section_header">Moje urządzenia</string>
+    <string name="sync_simplified_settings_local_device_item_hint">To urządzenie</string>
+    <string name="sync_simplified_settings_sync_with_another_device_item">Synchronizuj z innym urządzeniem</string>
+    <string name="sync_simplified_settings_download_section_header">Pobierz</string>
+    <string name="sync_simplified_settings_bookmarks_section_header">Zakładki</string>
+    <string name="sync_simplified_settings_recovery_section_header">Odzyskiwanie</string>
+    <string name="sync_simplified_settings_restore_on_reinstall_item">Przywróć po ponownej instalacji aplikacji</string>
+    <string name="sync_simplified_settings_restore_on_reinstall_item_hint">Jeśli ponownie zainstalujesz aplikację DuckDuckGo, zapytamy, czy chcesz przywrócić dane na tym urządzeniu.</string>
+    <string name="sync_simplified_settings_copy_recovery_code_item">Skopiuj swój kod odzyskiwania</string>
+    <string name="sync_simplified_settings_download_recovery_code_item">Pobierz kod odzyskiwania</string>
+    <string name="sync_simplified_settings_download_recovery_code_item_hint">Zapisz ten kod w bezpiecznym miejscu, aby móc za jego pomocą odzyskać dane, jeśli stracisz dostęp do tego urządzenia.</string>
+    <string name="sync_simplified_settings_data_expiration_notice">Danych Sync &amp; Backup nie można odzyskać po 18 miesiącach braku aktywności. <annotation type="learn_more_link">Dowiedz się więcej</annotation></string>
+    <string name="sync_simplified_settings_turn_off_item">Wyłącz Sync &amp; Backup</string>
+    <string name="sync_simplified_settings_storage_permission_message">Zapisywanie pliku PDF do odzyskiwania wymaga uprawnienia do pamięci</string>
+    <string name="sync_simplified_settings_learn_more_screen_title">Sync &amp; Backup</string>
+
+    <!-- Sync settings screen: both states -->
+    <string name="sync_simplified_settings_notify_me_title">Powiadomienia są wyłączone</string>
+    <string name="sync_simplified_settings_notify_me_body">Otrzymuj powiadomienia po wystąpieniu błędu podczas Sync &amp; Backup.</string>
+    <string name="sync_simplified_settings_get_other_devices_item">Pobierz DuckDuckGo na inne urządzenia</string>
+    <string name="sync_simplified_settings_get_desktop_browser_item">Pobierz przeglądarkę komputerową</string>
+
+    <!-- Sync settings screen: delete server data dialog -->
+    <string name="sync_simplified_settings_delete_server_data_dialog_title_v2">Tej czynności nie można cofnąć.</string>
+    <string name="sync_simplified_settings_delete_server_data_dialog_body_v2">Wszystkie urządzenia korzystające z Sync &amp; Backup zostaną odłączone, a zsynchronizowane dane – usunięte z serwera.</string>
+    <string name="sync_simplified_settings_delete_server_data_dialog_primary_button_v2">Usuń trwale</string>
+    <string name="sync_simplified_settings_delete_server_data_dialog_secondary_button_v2">Anuluj</string>
+
+    <!-- Sync settings screen: turn off sheet -->
+    <string name="sync_simplified_settings_turn_off_sheet_remove_title" instruction="Placeholder is a device name. e.g., Samsung S23">Usunąć urządzenie %1$s z Sync &amp; Backup?</string>
+    <string name="sync_simplified_settings_turn_off_sheet_remove_body" instruction="Placeholder is a device name. e.g., Samsung S23">Urządzenie %1$s nie będzie już mieć dostępu do zsynchronizowanych danych na innych urządzeniach.</string>
+    <string name="sync_simplified_settings_turn_off_sheet_remove_item">Usunąć również dane z serwera?</string>
+    <string name="sync_simplified_settings_turn_off_sheet_remove_item_hint">Wyłącz Sync &amp; Backup, usuń wszystkie zsynchronizowane dane z serwera i dezaktywuj swój kod odzyskiwania.</string>
+    <string name="sync_simplified_settings_turn_off_sheet_remove_primary_button">Usuń urządzenie</string>
+    <string name="sync_simplified_settings_turn_off_sheet_title">Wyłączyć Sync &amp; Backup?</string>
+    <string name="sync_simplified_settings_turn_off_sheet_body">Wszystkie urządzenia korzystające z Sync &amp; Backup zostaną odłączone, a zsynchronizowane dane – usunięte z serwera.</string>
+    <string name="sync_simplified_settings_turn_off_sheet_primary_button_delete">Wyłącz i usuń dane z serwera</string>
+
+    <!-- Sync settings screen: turn off this device dialog -->
+    <string name="sync_simplified_settings_turn_off_device_dialog_title" instruction="Placeholder is a device name. e.g., Samsung S23">Usunąć urządzenie %1$s z Sync &amp; Backup?</string>
+    <string name="sync_simplified_settings_turn_off_device_dialog_body" instruction="Placeholder is a device name. e.g., Samsung S23">Urządzenie %1$s nie będzie już mieć dostępu do zsynchronizowanych danych. Zakładki, dane autouzupełniania i czaty Duck.ai pozostaną na Twoich urządzeniach.</string>
+    <string name="sync_simplified_settings_turn_off_device_dialog_primary_button">Usuń</string>
+    <string name="sync_simplified_settings_turn_off_device_dialog_secondary_button">Anuluj</string>
+
+    <!-- Sync settings screen: require device passcode dialog -->
+    <string name="sync_simplified_settings_require_passcode_dialog_title">Zabezpiecz urządzenie, aby korzystać z Sync &amp; Backup</string>
+    <string name="sync_simplified_settings_require_passcode_dialog_body">Aby używać funkcji Sync &amp; Backup, należy korzystać z blokady urządzenia z wzorem, kodem PIN lub danymi biometrycznymi.</string>
+    <string name="sync_simplified_settings_require_passcode_dialog_primary_button">Przejdź do ustawień</string>
+
+    <!-- Sync This Device screen -->
+    <string name="sync_simplified_setup_header_headline_v2">Czy masz w pobliżu inne urządzenie? Synchronizuj swoje urządzenia.</string>
+    <string name="sync_simplified_setup_header_body_v2">Nie masz teraz pod ręką innego urządzenia? Zsynchronizuj tylko to urządzenie, a z innym zsynchronizujesz je później.</string>
+    <string name="sync_simplified_setup_primary_button">Synchronizuj z innym urządzeniem</string>
+    <string name="sync_simplified_setup_secondary_button">Synchronizuj tylko to urządzenie</string>
+    <string name="sync_simplified_setup_secondary_button_syncing">Łączenie...</string>
+
+    <!-- Recover Synced Data screen -->
+    <string name="sync_simplified_recover_data_headline">Odzyskaj zsynchronizowane dane</string>
+    <string name="sync_simplified_recover_data_body">Będziesz potrzebować kodu odzyskiwania otrzymanego po skonfigurowaniu funkcji Sync &amp; Backup. Możliwe, że został on zapisany jako plik PDF na urządzeniu, które było używane.</string>
+    <string name="sync_simplified_recover_data_primary_button">Odzyskaj zsynchronizowane dane</string>
+
+    <!-- Previous Session Ready screen -->
+    <string name="sync_simplified_previous_session_headline">Twoja poprzednia sesja Sync &amp; Backup jest gotowa.</string>
+    <string name="sync_simplified_previous_session_body">Wznów sesję Sync &amp; Backup, aby przywrócić zakładki, hasła i inne elementy, lub kontynuuj nową konfigurację.</string>
+    <string name="sync_simplified_previous_session_primary_button">Wznów Sync &amp; Backup</string>
+    <string name="sync_simplified_previous_session_secondary_button">Skonfiguruj nową synchronizację</string>
+
+    <!-- Scanner screen: toolbar and tabs -->
+    <string name="sync_simplified_scanner_show_qr_code_content_description">Pokaż kod QR</string>
+    <string name="sync_simplified_scanner_camera_tab_label">Zeskanuj kod QR</string>
+    <string name="sync_simplified_scanner_manual_entry_tab_label">Wprowadź kod</string>
+
+    <!-- Scanner screen: camera tab -->
+    <string name="sync_simplified_scanner_camera_header_headline">Zeskanuj kod QR, aby zsynchronizować</string>
+    <string name="sync_simplified_scanner_camera_header_body">Otwórz <annotation type="icon">￼</annotation> <b><annotation type="highlight">DuckDuckGo na komputer</annotation></b>\n<annotation type="gap">\n</annotation>i przejdź do <annotation type="highlight">Sync &amp; Backup</annotation> › <annotation type="highlight">Synchronizuj z innym urządzeniem</annotation></string>
+    <string name="sync_simplified_scanner_camera_primary_button_v2">Rozumiem</string>
+    <string name="sync_simplified_scanner_no_permission_headline_v2">DuckDuckGo potrzebuje dostępu do Twojego aparatu.</string>
+    <string name="sync_simplified_scanner_no_permission_body_v2">Do zeskanowania kodu QR wymagany jest dostęp do aparatu.</string>
+    <string name="sync_simplified_scanner_no_permission_primary_button_v2">Zmień uprawnienia</string>
+    <string name="sync_simplified_scanner_no_hardware_headline">Aparat niedostępny</string>
+
+    <!-- Scanner screen: manual entry tab -->
+    <string name="sync_simplified_scanner_manual_entry_header_headline">Wprowadź kod Sync</string>
+    <string name="sync_simplified_scanner_manual_entry_header_body">Otwórz swoją drugą <annotation type="icon">￼</annotation> <b><annotation type="highlight">aplikację DuckDuckGo</annotation></b>\n<annotation type="gap">\n</annotation>Przejdź do <annotation type="highlight">Sync &amp; Backup</annotation> › <annotation type="highlight">Synchronizuj z innym urządzeniem</annotation> › <annotation type="highlight">Kopiuj kod tekstowy</annotation></string>
+    <string name="sync_simplified_scanner_manual_entry_example_code_label">Przykładowy kod:</string>
+    <string name="sync_simplified_scanner_manual_entry_primary_button">Wklej kod Sync</string>
+    <string name="sync_simplified_scanner_manual_entry_invalid_code_message">Niestety, wklejony kod jest nieprawidłowy.</string>
+
+    <!-- QR Code screen -->
+    <string name="sync_simplified_qr_code_screen_title">Kod QR</string>
+    <string name="sync_simplified_qr_code_header_headline">Zeskanuj z innego urządzenia</string>
+    <string name="sync_simplified_qr_code_header_body">Na innym urządzeniu otwórz <annotation type="icon">￼</annotation> <b><annotation type="highlight">DuckDuckGo</annotation></b>\n<annotation type="gap">\n</annotation>i przejdź do <annotation type="highlight">Sync &amp; Backup</annotation> › <annotation type="highlight">Synchronizuj z innym urządzeniem</annotation> i zeskanuj ten kod:</string>
+    <string name="sync_simplified_qr_code_copy_button">Skopiuj kod tekstowy</string>
+    <string name="sync_simplified_qr_code_share_button">Udostępnij</string>
+    <string name="sync_simplified_qr_code_copied_message">Skopiowano kod odzyskiwania</string>
+
+    <!-- Pairing screen -->
+    <string name="sync_simplified_pairing_headline">Funkcja Sync &amp; Backup jest kompleksowo szyfrowana na wszystkich Twoich urządzeniach.</string>
+    <string name="sync_simplified_pairing_headline_check_other_device">Sprawdź drugie urządzenie.</string>
+    <string name="sync_simplified_pairing_headline_recovery">Odzyskiwanie danych</string>
+    <string name="sync_simplified_pairing_body">Łączenie...</string>
+
+    <!-- Pairing dialogs, shown on the QR Code and Pairing screens -->
+    <string name="sync_simplified_pairing_dialog_host_title">Synchronizować nowe urządzenie?</string>
+    <string name="sync_simplified_pairing_dialog_host_primary_button">Synchronizuj teraz</string>
+    <string name="sync_simplified_pairing_dialog_host_secondary_button">Anuluj</string>
+    <string name="sync_simplified_pairing_dialog_joiner_title">Synchronizować nowe urządzenie?</string>
+    <string name="sync_simplified_pairing_dialog_joiner_primary_button">Synchronizuj teraz</string>
+    <string name="sync_simplified_pairing_dialog_joiner_secondary_button">Anuluj</string>
+    <string name="sync_simplified_pairing_dialog_acknowledgment_title">Potwierdź na drugim urządzeniu…</string>
+    <string name="sync_simplified_pairing_dialog_acknowledgment_primary_button">Rozumiem</string>
+    <string name="sync_simplified_pairing_dialog_check_other_device_title">Sprawdź drugie urządzenie</string>
+    <string name="sync_simplified_pairing_dialog_connecting_title">Trwa synchronizacja</string>
+    <string name="sync_simplified_pairing_dialog_connecting_body">Łączenie...</string>
+
+    <!-- Recovery Code screen -->
+    <string name="sync_simplified_recovery_code_headline" instruction="Placeholder is a device name. e.g., Samsung S23">Dodano %1$s do Sync &amp; Backup.</string>
+    <string name="sync_simplified_recovery_code_body">Użyj tego kodu, aby przywrócić dane w przypadku utraty dostępu do tego urządzenia. Zachowaj go w bezpiecznym miejscu.</string>
+    <string name="sync_simplified_recovery_code_label">Kod odzyskiwania</string>
+    <string name="sync_simplified_recovery_code_download_button">Pobierz kod odzyskiwania</string>
+    <string name="sync_simplified_recovery_code_restore_on_reinstall_item">Przywróć po ponownej instalacji aplikacji</string>
+    <string name="sync_simplified_recovery_code_restore_on_reinstall_item_hint">Jeśli ponownie zainstalujesz aplikację DuckDuckGo, zapytamy, czy chcesz przywrócić dane na tym urządzeniu.</string>
+    <string name="sync_simplified_recovery_code_primary_button">Gotowe</string>
+    <string name="sync_simplified_recovery_code_copied_message">Skopiowano kod odzyskiwania</string>
+    <string name="sync_simplified_recovery_code_storage_permission_message">Zapisywanie pliku PDF do odzyskiwania wymaga uprawnienia do pamięci</string>
+
+    <!-- Edit Device screen -->
+    <string name="sync_simplified_edit_device_header_status">Zsynchronizowano</string>
+    <string name="sync_simplified_edit_device_edit_name_item">Edytuj nazwę</string>
+    <string name="sync_simplified_edit_device_remove_item">Usuń urządzenie</string>
+    <string name="sync_simplified_edit_device_sync_this_device_item">Synchronizuj to urządzenie</string>
+    <string name="sync_simplified_edit_device_remove_notice_this_device_v2" instruction="Placeholder is a device name. e.g., Samsung S23">Urządzenie %1$s nie będzie już mieć dostępu do zsynchronizowanych danych na innych urządzeniach, jeśli ta opcja zostanie wyłączona.</string>
+    <string name="sync_simplified_edit_device_remove_notice_another_device_v2" instruction="Placeholder is a device name. e.g., Samsung S23">Urządzenie %1$s nie będzie już mieć dostępu do zsynchronizowanych danych na innych urządzeniach.</string>
+
+    <!-- Edit Device screen: edit name dialog -->
+    <string name="sync_simplified_edit_device_edit_name_dialog_title">Edytuj nazwę</string>
+    <string name="sync_simplified_edit_device_edit_name_dialog_primary_button">Gotowe</string>
+    <string name="sync_simplified_edit_device_edit_name_dialog_secondary_button">Anuluj</string>
+
+    <!-- Edit Device screen: remove device dialog -->
+    <string name="sync_simplified_edit_device_remove_dialog_primary_button">Usuń</string>
+    <string name="sync_simplified_edit_device_remove_dialog_secondary_button">Anuluj</string>
+    <string name="sync_simplified_edit_device_remove_dialog_title_v2" instruction="Placeholder is a device name. e.g., Samsung S23">Usunąć urządzenie %1$s z Sync &amp; Backup?</string>
+    <string name="sync_simplified_edit_device_remove_dialog_body_v2" instruction="Placeholder is a device name. e.g., Samsung S23">Urządzenie %1$s nie będzie już mieć dostępu do zsynchronizowanych danych. Zakładki, dane autouzupełniania i czaty Duck.ai pozostaną na Twoich urządzeniach.</string>
+
+    <!-- Error dialog, shared across Simplified Sync screens -->
+    <string name="sync_simplified_error_dialog_title">Sync &amp; Backup</string>
+    <string name="sync_simplified_error_dialog_primary_button">OK</string>
+    <string name="sync_simplified_error_dialog_generic_body">Wystąpił błąd</string>
+    <string name="sync_simplified_error_dialog_create_account_body">Nie można połączyć się z serwerem.</string>
+    <string name="sync_simplified_error_dialog_edit_device_body">Nie można zaktualizować nazwy urządzenia.</string>
+    <string name="sync_simplified_error_dialog_recovery_pdf_body">Nie można utworzyć pliku PDF odzyskiwania.</string>
+    <string name="sync_simplified_error_dialog_recovery_code_body">Nie można pobrać kodu odzyskiwania.</string>
+    <string name="sync_simplified_pairing_failed_generic_message">Wystąpił błąd.</string>
+
+    <!-- Deep link setup: confirmation dialog and device-auth prompt, shown on the settings screen when an inbound sync pairing link is opened -->
+    <string name="sync_simplified_deep_link_confirmation_dialog_title">Synchronizować nowe urządzenie?</string>
+    <string name="sync_simplified_deep_link_confirmation_dialog_body" instruction="Placeholder is a device name. e.g., Samsung S23">„%1$s” będzie mieć dostęp do zsynchronizowanych danych DuckDuckGo.</string>
+    <string name="sync_simplified_deep_link_confirmation_dialog_primary_button">Synchronizuj teraz</string>
+    <string name="sync_simplified_deep_link_confirmation_dialog_secondary_button">Anuluj</string>
+    <string name="sync_simplified_deep_link_auth_prompt_title">Konfigurowanie funkcji Sync &amp; Backup</string>
+    <string name="sync_simplified_deep_link_auth_prompt_message">Odblokuj urządzenie, aby skonfigurować funkcję Sync &amp; Backup</string>
+
+    <!-- Sync promo on passwords import success screen -->
+    <string name="sync_passwords_import_promo_title">Uzyskaj dostęp do swoich haseł na urządzeniach mobilnych i komputerach stacjonarnych.</string>
+    <string name="sync_passwords_import_promo_title_label">Uzyskaj dostęp do swoich haseł na urządzeniach mobilnych i komputerach stacjonarnych.</string>
+    <string name="sync_passwords_import_promo_primary_button_label">Rozpocznij synchronizację</string>
+    <string name="sync_passwords_import_promo_title_toggle">Synchronizuj i twórz kopie zapasowe swoich haseł na urządzeniach mobilnych i komputerach stacjonarnych.</string>
+    <string name="sync_passwords_import_promo_toggle" instruction="Label next to a switch that turns on Sync &amp; Backup">Sync &amp; Backup</string>
+
+    <!-- Sync promo on bookmarks import success screen -->
+    <string name="sync_bookmarks_import_promo_title">Korzystaj z zakładek na urządzeniach mobilnych i komputerach stacjonarnych.</string>
+    <string name="sync_bookmarks_import_promo_title_label">Uzyskaj dostęp do swoich zakładek na urządzeniach mobilnych i komputerach stacjonarnych.</string>
+    <string name="sync_bookmarks_import_promo_primary_button_label">Rozpocznij synchronizację</string>
+    <string name="sync_bookmarks_import_promo_title_toggle">Synchronizuj i twórz kopie zapasowe swoich zakładek na urządzeniach mobilnych i komputerach stacjonarnych.</string>
+    <string name="sync_bookmarks_import_promo_toggle" instruction="Label next to a switch that turns on Sync &amp; Backup">Sync &amp; Backup</string>
+
+    <!-- Sync promo on bookmarks screen -->
+    <string name="sync_bookmarks_promo_title">Synchronizuj i twórz kopie zapasowe zakładek</string>
+    <string name="sync_bookmarks_promo_message">Szyfrowane kompleksowo. Nikt nie może zobaczyć Twoich zakładek, nawet my.</string>
+    <string name="sync_bookmarks_promo_primary_button_label">Rozpocznij synchronizację</string>
+    <string name="sync_bookmarks_promo_toggle" instruction="Label next to a switch that turns on Sync &amp; Backup">Sync &amp; Backup</string>
+
+    <!-- Multi-device Sync promo on bookmarks screen -->
+    <string name="sync_bookmarks_multi_device_promo_title">Czy chcesz też synchronizować zakładki z aplikacją komputerową?</string>
+    <string name="sync_bookmarks_multi_device_promo_message">Sync &amp; Backup jest włączone na tym urządzeniu.</string>
+    <string name="sync_bookmarks_multi_device_promo_primary_button" instruction="Button that starts connecting this device to the DuckDuckGo desktop app with Sync &amp; Backup">Połącz</string>
+    <string name="sync_bookmarks_multi_device_promo_secondary_button" instruction="Button that opens a page about getting the DuckDuckGo desktop app">Pobierz aplikację</string>
+
+    <!-- Sync promo in bookmark added dialog -->
+    <string name="sync_bookmark_added_set_up_promo_title">Synchronizuj i twórz kopie zapasowe zakładek</string>
+    <string name="sync_bookmark_added_set_up_promo_more_options" instruction="Accessibility label for a button that opens a menu with more options">Więcej opcji</string>
+    <string name="sync_bookmark_added_set_up_promo_menu_hide" instruction="Menu item that hides this promotion">Ukryj</string>
+    <string name="sync_bookmark_added_set_up_promo_menu_turn_on_sync_label">Rozpocznij synchronizację</string>
+
+    <!-- Multi-device Sync promo in bookmark added dialog -->
+    <string name="sync_bookmark_added_multi_device_promo_title">Synchronizuj z aplikacją komputerową</string>
+    <string name="sync_bookmark_added_multi_device_promo_more_options" instruction="Accessibility label for a button that opens a menu with more options">Więcej opcji</string>
+    <string name="sync_bookmark_added_multi_device_promo_menu_hide" instruction="Menu item that hides this promotion">Ukryj</string>
+    <string name="sync_bookmark_added_multi_device_promo_menu_sync_with_desktop">Synchronizuj z komputerem</string>
+    <string name="sync_bookmark_added_multi_device_promo_menu_get_desktop_app">Pobierz aplikację komputerową</string>
+    <string name="sync_bookmark_added_multi_device_sheet_title">Zsynchronizujmy Twoją aplikację komputerową!</string>
+    <string name="sync_bookmark_added_multi_device_sheet_primary_button">Synchronizuj z komputerem</string>
+    <string name="sync_bookmark_added_multi_device_sheet_secondary_button">Nie mam aplikacji komputerowej</string>
+
+    <!-- Sync promo on passwords screen -->
+    <string name="sync_passwords_promo_title">Synchronizuj i twórz kopie zapasowe haseł</string>
+    <string name="sync_passwords_promo_message">Kompleksowe szyfrowanie oznacza, że nikt poza Tobą nie może zobaczyć Twoich haseł, nawet my.</string>
+    <string name="sync_passwords_promo_primary_button_label">Rozpocznij synchronizację</string>
+    <string name="sync_passwords_promo_toggle" instruction="Label next to a switch that turns on Sync &amp; Backup">Sync &amp; Backup</string>
+
+    <!-- Multi-device Sync promo on passwords screen -->
+    <string name="sync_passwords_multi_device_promo_title">Czy chcesz też synchronizować hasła z aplikacją komputerową?</string>
+    <string name="sync_passwords_multi_device_promo_message">Sync &amp; Backup jest włączone na tym urządzeniu.</string>
+    <string name="sync_passwords_multi_device_promo_primary_button" instruction="Button that starts connecting this device to the DuckDuckGo desktop app with Sync &amp; Backup">Połącz</string>
+    <string name="sync_passwords_multi_device_promo_secondary_button" instruction="Button that opens a page about getting the DuckDuckGo desktop app">Pobierz aplikację</string>
+</resources>

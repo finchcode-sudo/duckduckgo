@@ -1,0 +1,90 @@
+/*
+ * Copyright (c) 2023 DuckDuckGo
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+package com.duckduckgo.sync.impl
+
+import com.duckduckgo.codegen.annotations.ContributesRemoteFeature
+import com.duckduckgo.di.scopes.AppScope
+import com.duckduckgo.feature.toggles.api.Toggle
+import com.duckduckgo.feature.toggles.api.Toggle.DefaultFeatureValue
+
+@ContributesRemoteFeature(
+    scope = AppScope::class,
+    featureName = "sync",
+)
+interface SyncFeature {
+    @Toggle.DefaultValue(DefaultFeatureValue.FALSE)
+    @Toggle.InternalAlwaysEnabled
+    fun self(): Toggle
+
+    @Toggle.DefaultValue(DefaultFeatureValue.TRUE)
+    fun level0ShowSync(): Toggle
+
+    @Toggle.DefaultValue(DefaultFeatureValue.TRUE)
+    fun level1AllowDataSyncing(): Toggle
+
+    @Toggle.DefaultValue(DefaultFeatureValue.TRUE)
+    fun level2AllowSetupFlows(): Toggle
+
+    @Toggle.DefaultValue(DefaultFeatureValue.TRUE)
+    fun level3AllowCreateAccount(): Toggle
+
+    @Toggle.DefaultValue(DefaultFeatureValue.INTERNAL)
+    fun aiChatSync(): Toggle
+
+    /**
+     * Kill switch for the `sync-setup` wide event. Disabled sends no `sync-setup` event from either writer.
+     */
+    @Toggle.DefaultValue(DefaultFeatureValue.TRUE)
+    fun sendSyncSetupWideEvent(): Toggle
+
+    /**
+     * Gates the unified Sync setup wide event. No effect unless [sendSyncSetupWideEvent] is also enabled.
+     */
+    @Toggle.DefaultValue(DefaultFeatureValue.FALSE)
+    fun sendUnifiedSyncSetupWideEvent(): Toggle
+
+    /**
+     * Gates writing `device_info`
+     */
+    @Toggle.DefaultValue(DefaultFeatureValue.TRUE)
+    fun canWriteUnifiedDeviceList(): Toggle
+
+    /**
+     * Gates reading from `device_info`
+     */
+    @Toggle.DefaultValue(DefaultFeatureValue.TRUE)
+    fun canReadUnifiedDeviceList(): Toggle
+
+    /**
+     * Kill switch for refreshing the connected devices count after app-open and background syncs. Syncs after creating or joining
+     * an account always refresh it.
+     */
+    @Toggle.DefaultValue(DefaultFeatureValue.TRUE)
+    fun refreshConnectedDevicesOnSync(): Toggle
+
+    /**
+     * Kill switch for everything that reads the account audit log.
+     */
+    @Toggle.DefaultValue(DefaultFeatureValue.FALSE)
+    fun loginAuditLog(): Toggle
+
+    /**
+     * Gates the new-login banner and system notification. No effect unless [loginAuditLog] is also enabled.
+     */
+    @Toggle.DefaultValue(DefaultFeatureValue.FALSE)
+    fun loginNotification(): Toggle
+}
