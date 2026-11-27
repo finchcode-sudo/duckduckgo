@@ -43,7 +43,7 @@
     <string name="browserPopupMenu">浏览器菜单</string>
     <string name="refresh">刷新</string>
     <string name="back">后退</string>
-    <string name="forward">向前</string>
+    <string name="forward">前进</string>
 
     <string name="omnibarInputHint">搜索或输入网址</string>
     <string name="clearButtonContentDescription">清除搜索输入</string>
@@ -55,7 +55,7 @@
     <string name="bookmarkAddedMessage">已添加书签</string>
     <string name="downloadsMenuTitle">下载</string>
     <string name="favoriteDeleteConfirmationMessage">已移除收藏</string>
-    <string name="fireproofDeleteConfirmationMessage">防火材料已拆除</string>
+    <string name="fireproofDeleteConfirmationMessage">已取消防清除保护</string>
     <string name="privacyProtectionEnabledConfirmationMessage" instruction="Placeholder is a website">已为 %1$s 启用隐私保护</string>
     <string name="privacyProtectionDisabledConfirmationMessage" instruction="Placeholder is a website">%1$s 的隐私保护已禁用</string>
     <string name="undoSnackbarAction">撤销</string>
@@ -86,7 +86,7 @@
     <string name="editQueryBeforeSubmitting">搜索前请先编辑查询语句</string>
     <string name="autocompleteRemoveItemTitle">删除搜索建议？</string>
     <string name="autocompleteRemoveItemCancel">取消</string>
-    <string name="autocompleteRemoveItemRemove">消除</string>
+    <string name="autocompleteRemoveItemRemove">移除</string>
     <string name="autocompleteSwitchToTab" instruction="Placeholder is a website">切换到 Tab 键 · %1$s</string>
 
     <!-- Opening external apps -->
@@ -223,8 +223,8 @@
         <item quantity="one">1 个地点不参与清理</item>
         <item quantity="other" instruction="Placeholder is the number of sites excluded">%1$d 个站点被排除在清理范围之外</item>
     </plurals>
-    <string name="dataClearingAutomaticClearingOn">在</string>
-    <string name="dataClearingAutomaticClearingOff">离开</string>
+    <string name="dataClearingAutomaticClearingOn">开启</string>
+    <string name="dataClearingAutomaticClearingOff">关闭</string>
     <string name="dataClearingClearBrowsingData">清除浏览数据</string>
     <string name="dataClearingAutomaticDataClearing">自动删除数据</string>
     <string name="dataClearingAutomaticallyClearDataToggle">自动删除数据</string>
@@ -263,9 +263,9 @@
     <string name="settingsShowFullUrlTitle">显示完整网站地址</string>
 
     <!-- Settings - Automatically clearing data -->
-    <string name="settingsAutomaticallyClearingDialogSave">节省</string>
+    <string name="settingsAutomaticallyClearingDialogSave">保存</string>
     <string name="settingsAutomaticallyClearWhatDialogTitle">自动清除…</string>
-    <string name="settingsAutomaticallyClearWhatOptionNone">没有任何</string>
+    <string name="settingsAutomaticallyClearWhatOptionNone">无</string>
     <string name="settingsAutomaticallyClearWhatOptionTabs">标签页</string>
     <string name="settingsAutomaticallyClearWhatOptionTabsAndData">表格和数据</string>
     <string name="settingsAutomaticallyClearWhatOptionTabsAndDataAndChats">标签页、数据和 Duck.ai 聊天记录</string>
@@ -436,7 +436,7 @@
     <!-- Dialogs -->
     <string name="dialogAddTitle">添加</string>
     <string name="dialogEditTitle">编辑</string>
-    <string name="dialogSaveAction">节省</string>
+    <string name="dialogSaveAction">保存</string>
 
     <!-- Allowlist -->
     <string name="allowlistActivityTitle">未受保护的站点</string>
@@ -451,34 +451,34 @@
     <string name="settingsPrivacyProtectionAllowlist">未受保护的站点</string>
 
     <!-- Fireproof websites -->
-    <string name="fireproofWebsitesActivityTitle">防火场所</string>
-    <string name="settingsFireproofWebsites">防火场所</string>
-    <string name="fireproofWebsiteMenuTitleAdd">防火措施</string>
-    <string name="fireproofWebsiteSnackbarConfirmation" instruction="Placeholder is a website">&lt;b>%1$s&lt;现在是防火的</string>
+    <string name="fireproofWebsitesActivityTitle">防清除网站</string>
+    <string name="settingsFireproofWebsites">防清除网站</string>
+    <string name="fireproofWebsiteMenuTitleAdd">对此网站启用防清除保护</string>
+    <string name="fireproofWebsiteSnackbarConfirmation" instruction="Placeholder is a website">已对 &lt;b>%1$s&lt;/b> 启用防清除保护</string>
     <string name="fireproofWebsiteSnackbarAction">撤销</string>
     <string name="fireproofWebsiteDeleteConfirmMessage" instruction="Placeholder is a website">您确定要删除吗？ &lt;b>%1$s&lt;/b>?</string>
     <string name="fireproofWebsiteFeatureDescription">网站依靠 Cookie 来保持您的登录状态。当您使用 Fireproof 保护网站时，Cookie 不会被删除，即使您使用 Fire 按钮，您仍将保持登录状态。我们仍然会屏蔽 Fireproof 网站上的第三方追踪器。</string>
-    <string name="fireproofWebsiteOverflowContentDescription" instruction="Placeholder is a website">更多防火网站选项 %1$s</string>
-    <string name="fireproofWebsiteLoginDialogTitle" instruction="Placeholder is a website">您想对 %1$s 进行防火处理吗？</string>
-    <string name="fireproofWebsiteLoginDialogDescription">启用此网站的防火功能后，即使使用“开火”按钮，您仍将保持登录状态。</string>
-    <string name="fireproofWebsiteLoginDialogPositive">防火</string>
+    <string name="fireproofWebsiteOverflowContentDescription" instruction="Placeholder is a website">防清除网站 %1$s 的更多选项</string>
+    <string name="fireproofWebsiteLoginDialogTitle" instruction="Placeholder is a website">要对 %1$s 启用防清除保护吗？</string>
+    <string name="fireproofWebsiteLoginDialogDescription">启用后，使用 Fire 按钮清除数据时，此网站仍保持登录。</string>
+    <string name="fireproofWebsiteLoginDialogPositive">启用保护</string>
     <string name="fireproofWebsiteLoginDialogNegative">现在不要</string>
-    <string name="fireproofWebsiteItemsSectionTitle">防火场所</string>
-    <string name="fireproofWebsiteEmptyListHint">目前还没有防火场所</string>
-    <string name="fireproofWebsiteSettingSelectionTitle">登录时的防火网站</string>
-    <string name="fireproofWebsiteRemoveAllConfirmation">所有工地的防火措施均已拆除</string>
-    <string name="fireproofWebsiteRemovalConfirmation" instruction="Placeholder is a website">已移除防火材料 &lt;b>%1$s&lt;/b></string>
+    <string name="fireproofWebsiteItemsSectionTitle">防清除网站</string>
+    <string name="fireproofWebsiteEmptyListHint">还没有防清除网站</string>
+    <string name="fireproofWebsiteSettingSelectionTitle">登录网站时启用防清除保护</string>
+    <string name="fireproofWebsiteRemoveAllConfirmation">已取消所有网站的防清除保护</string>
+    <string name="fireproofWebsiteRemovalConfirmation" instruction="Placeholder is a website">已取消 &lt;b>%1$s&lt;/b> 的防清除保护</string>
     <string name="fireproofWebsiteSettingsSelectionDialogAskEveryTime">每次都要问</string>
     <string name="fireproofWebsiteSettingsSelectionDialogAlways">总是</string>
     <string name="fireproofWebsiteSettingsSelectionDialogNever">绝不</string>
-    <string name="disableLoginDetectionDialogTitle">登录网站时禁用防火提醒？</string>
+    <string name="disableLoginDetectionDialogTitle">关闭登录网站时的防清除提醒？</string>
     <string name="disableLoginDetectionDialogDescription">您可以在“设置”中随时更改此偏好设置。</string>
     <string name="disableLoginDetectionDialogPositive">禁用</string>
     <string name="disableLoginDetectionDialogNegative">取消</string>
-    <string name="automaticFireproofWebsiteLoginDialogTitle">登录时自动启用防火网站？</string>
-    <string name="automaticFireproofWebsiteLoginDialogDescription">启用防火功能后，您在使用防火按钮后仍将保持登录状态。您随时可以在“设置”中更改此设置。</string>
-    <string name="automaticFireproofWebsiteLoginDialogFirstOption">始终防火</string>
-    <string name="automaticFireproofWebsiteLoginDialogSecondOption">保护此网站防火</string>
+    <string name="automaticFireproofWebsiteLoginDialogTitle">登录网站时自动启用防清除保护？</string>
+    <string name="automaticFireproofWebsiteLoginDialogDescription">启用后，使用 Fire 按钮清除数据时，网站仍保持登录。你可以随时在设置中更改。</string>
+    <string name="automaticFireproofWebsiteLoginDialogFirstOption">始终启用</string>
+    <string name="automaticFireproofWebsiteLoginDialogSecondOption">保护此网站</string>
     <string name="automaticFireproofWebsiteLoginDialogThirdOption">现在不要</string>
 
 
@@ -488,9 +488,9 @@
     <string name="settingsHeroFireAnimationClassic">炼狱经典</string>
     <string name="settingsHeroWaterAnimation">惠而浦</string>
     <string name="settingsHeroAbstractAnimation">气流</string>
-    <string name="settingsNoneAnimation">没有任何</string>
+    <string name="settingsNoneAnimation">无</string>
     <string name="settingsSelectFireAnimationDialog">开火按钮动画</string>
-    <string name="settingsSelectFireAnimationDialogSave">节省</string>
+    <string name="settingsSelectFireAnimationDialogSave">保存</string>
 
     <!-- Dos Attack error-->
     <string name="dosErrorMessage">连接已断开。此网站可能对您的设备有害。</string>
@@ -498,7 +498,7 @@
     <!-- Precise Location -->
     <string name="preciseLocationSystemDialogTitle">为 DuckDuckGo Privacy Browser 启用设备定位？</string>
     <string name="preciseLocationSystemDialogSubtitle" instruction="%1$s and %2$s are both the name of the website requesting the location">%1$s 正在请求您的设备位置信息。您需要先允许应用发送您的设备位置信息，然后%2$s 才能请求权限。</string>
-    <string name="preciseLocationSystemDialogAllow">使能够</string>
+    <string name="preciseLocationSystemDialogAllow">允许</string>
     <string name="preciseLocationSystemDialogDeny">也许以后</string>
     <string name="preciseLocationSystemDialogNeverAllow">请勿再次索要此网站</string>
     <string name="preciseLocationSiteDialogTitle" instruction="Placeholder is the name of a website">是否允许 %1$s 访问位置信息？</string>
@@ -725,14 +725,14 @@
     <string name="preOnboardingComparisonChartYoutubeAdBlocker">无广告播放 YouTube 视频</string>
     <string name="preOnboardingDaxDialog3Button">开始浏览</string>
     <string name="preOnboardingAddressBarTitle">地址栏应该放在哪里？</string>
-    <string name="preOnboardingAddressBarOkButton">下一个</string>
+    <string name="preOnboardingAddressBarOkButton">下一步</string>
     <string name="preOnboardingAddressBarPositionTop">顶部</string>
     <string name="preOnboardingAddressBarPositionBottom">底部</string>
     <string name="preOnboardingAddressBarPositionSplit">分裂</string>
     <string name="highlightsPreOnboardingAddressBarOption1Title">顶部（默认）</string>
     <string name="highlightsPreOnboardingAddressBarOption1Description">很容易看到</string>
     <string name="highlightsPreOnboardingAddressBarOption2Title">底部</string>
-    <string name="highlightsPreOnboardingAddressBarOption2Description">交通便利</string>
+    <string name="highlightsPreOnboardingAddressBarOption2Description">方便点按</string>
     <string name="onboardingSearchDaxDialogTitle">试试搜索！</string>
     <string name="onboardingSearchDaxDialogDescription">您在DuckDuckGo上的搜索记录始终是私密的。</string>
     <string name="onboardingSearchQueryOption1">鸭子用英语怎么说</string>
@@ -780,7 +780,7 @@
     <!-- Input Screen Onboarding step -->
     <string name="preOnboardingInputScreenTitle">想轻松访问私密AI聊天？</string>
     <string name="preOnboardingInputScreenTitleUpdated">想在地址栏轻松访问私密AI聊天吗？</string>
-    <string name="preOnboardingInputScreenButton">下一个</string>
+    <string name="preOnboardingInputScreenButton">下一步</string>
     <string name="preOnboardingInputScreenDescription"><![CDATA[AI features are private and optional. You can make changes in <b>设置 > AI 功能</b>.]]></string>
 
     <!--Onboarding Reinstall Quick Setup-->
@@ -795,7 +795,7 @@
     <string name="quickSetupAddressBarPositionTitle">您希望地址栏放在哪里？</string>
     <string name="quickSetupAddressBarPositionCaption"><![CDATA[You can make changes in <b>设置 > 外观</b>.]]></string>
     <string name="quickSetupSearchOptionsTitle">想要搜索 &amp; 在地址栏中显示AI聊天？</string>
-    <string name="quickSetupBottomSheetDone">完毕</string>
+    <string name="quickSetupBottomSheetDone">完成</string>
     <string name="quickSetupInputScreenSearchOnly">仅搜索</string>
     <string name="quickSetupInputScreenSearchAndDuckAi">搜索和 Duck.ai</string>
     <string name="quickSetupRemoveHomeScreenWidgetTitle">如何移除主屏幕小部件</string>
@@ -904,7 +904,7 @@
     <string name="preOnboardingWelcomeDialogBody1">准备好体验速度更快、操控更自如的浏览器了吗？</string>
     <string name="preOnboardingWelcomeDialogBody2">人工智能始终是可选的，隐私保护始终是开启的。</string>
 
-    <string name="onboardingStepIndicatorText" instruction="a counter above our instructions in onboarding that tells a user what step they are on, for example, 1 of 5">%1$d 的{​​{MTK_2}}</string>
+    <string name="onboardingStepIndicatorText" instruction="a counter above our instructions in onboarding that tells a user what step they are on, for example, 1 of 5">第 %1$d 步，共 %2$d 步</string>
     <string name="onboardingSearchDaxDialogOption1Quoted" instruction="translate 'duck' too.">英文中“鸭子”怎么说</string>
     <string name="onboardingSearchDaxDialogOption1EnglishQuoted" instruction="translate 'duck' too. Don't add question mark">西班牙语中“鸭子”怎么说？</string>
 
