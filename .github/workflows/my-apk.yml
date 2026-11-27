@@ -1,0 +1,28 @@
+name: My APK
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: actions/setup-java@v6
+        with:
+          java-version: '21'
+          distribution: temurin
+      - uses: gradle/actions/setup-gradle@v5
+      - run: ./gradlew assembleFdroidRelease
+      - name: Sign
+        run: |
+          keytool -genkeypair -keystore "$RUNNER_TEMP/k.jks" -storepass android -keypass android -alias k -keyalg RSA -validity 10000 -dname CN=test
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          mkdir out
+          for f in app/build/outputs/apk/fdroid/release/*.apk; do
+            "$BT/apksigner" sign --ks "$RUNNER_TEMP/k.jks" --ks-pass pass:android --out "out/$(basename "$f" -unsigned.apk)-signed.apk" "$f"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apk
+          path: out/*.apk
+          if-no-files-found: error
