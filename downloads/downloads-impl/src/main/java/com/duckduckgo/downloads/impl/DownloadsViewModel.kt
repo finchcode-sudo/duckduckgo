@@ -34,6 +34,7 @@ import com.duckduckgo.downloads.impl.DownloadsViewModel.Command.DisplayMessage
 import com.duckduckgo.downloads.impl.DownloadsViewModel.Command.DisplayUndoMessage
 import com.duckduckgo.downloads.impl.DownloadsViewModel.Command.OpenFile
 import com.duckduckgo.downloads.impl.DownloadsViewModel.Command.ShareFile
+import com.duckduckgo.downloads.impl.DownloadsViewModel.Command.ShareFiles
 import com.duckduckgo.downloads.store.DownloadStatus
 import kotlinx.coroutines.channels.BufferOverflow.DROP_OLDEST
 import kotlinx.coroutines.channels.Channel
