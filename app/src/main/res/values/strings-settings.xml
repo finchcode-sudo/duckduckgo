@@ -31,4 +31,7 @@
     <string name="afterInactivityTimeoutXHours" instruction="'%1$d' is a placeholder and will be replaced with the number of hours, e.g. '2 hours'">%1$d hours</string>
     <string name="returnToLastTabShortcutSettingTitle">\'Return to\' Shortcut</string>
     <string name="returnToLastTabShortcutSettingSubtitle">Displays a link to return to the last used tab when you launch the app after inactivity.</string>
+    <string name="searchEngineSettingTitle">Search Engine</string>
+    <string name="searchEngineDuckDuckGo" translatable="false">DuckDuckGo</string>
+    <string name="searchEngineBing" translatable="false">Bing</string>
 </resources>

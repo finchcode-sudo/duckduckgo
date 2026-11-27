@@ -26,6 +26,8 @@ import androidx.lifecycle.flowWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import com.duckduckgo.app.browser.R
 import com.duckduckgo.app.browser.databinding.ActivityGeneralSettingsBinding
+import com.duckduckgo.app.browser.omnibar.SearchEngine
+import com.duckduckgo.app.browser.omnibar.SearchEnginePreference
 import com.duckduckgo.app.browser.webview.SCAM_PROTECTION_LEARN_MORE_URL
 import com.duckduckgo.app.generalsettings.GeneralSettingsViewModel.Command
 import com.duckduckgo.app.generalsettings.GeneralSettingsViewModel.Command.LaunchShowOnAppLaunchScreen
@@ -41,6 +43,7 @@ import com.duckduckgo.codegen.annotations.InjectWith
 import com.duckduckgo.common.ui.DuckDuckGoActivity
 import com.duckduckgo.common.ui.spans.DuckDuckGoClickableSpan
 import com.duckduckgo.common.ui.view.addClickableSpan
+import com.duckduckgo.common.ui.view.dialog.RadioListAlertDialogBuilder
 import com.duckduckgo.common.ui.view.fadeTransitionConfig
 import com.duckduckgo.common.ui.view.setEnabledOpacity
 import com.duckduckgo.common.ui.viewbinding.viewBinding
@@ -60,6 +63,9 @@ class GeneralSettingsActivity : DuckDuckGoActivity() {
 
     @Inject
     lateinit var edgeToEdgeHandler: EdgeToEdgeHandler
+
+    @Inject
+    lateinit var searchEnginePreference: SearchEnginePreference
 
     private val viewModel: GeneralSettingsViewModel by bindViewModel()
     private val binding: ActivityGeneralSettingsBinding by viewBinding()
@@ -113,7 +119,35 @@ class GeneralSettingsActivity : DuckDuckGoActivity() {
         observeViewModel()
     }
 
+    private fun showSearchEngineDialog() {
+        val engines = SearchEngine.entries
+        RadioListAlertDialogBuilder(this)
+            .setTitle(R.string.searchEngineSettingTitle)
+            .setOptions(
+                listOf(R.string.searchEngineDuckDuckGo, R.string.searchEngineBing),
+                // dialog positions are 1-based
+                searchEnginePreference.searchEngine.ordinal + 1,
+            )
+            .setPositiveButton(com.duckduckgo.mobile.android.R.string.dialogSave)
+            .setNegativeButton(R.string.cancel)
+            .addEventListener(
+                object : RadioListAlertDialogBuilder.EventListener() {
+                    override fun onPositiveButtonClicked(selectedItem: Int) {
+                        searchEnginePreference.searchEngine = engines[selectedItem - 1]
+                        renderSearchEngine()
+                    }
+                },
+            )
+            .show()
+    }
+
+    private fun renderSearchEngine() {
+        binding.searchEngineSetting.setSecondaryText(searchEnginePreference.searchEngine.displayName)
+    }
+
     private fun configureUiEventHandlers() {
+        binding.searchEngineSetting.setClickListener { showSearchEngineDialog() }
+        renderSearchEngine()
         binding.showOnAppLaunchButton.setOnClickListener(showOnAppLaunchClickListener)
     }
 

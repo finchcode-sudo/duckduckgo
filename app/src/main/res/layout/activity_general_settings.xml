@@ -45,6 +45,12 @@
                 android:layout_marginTop="@dimen/keyline_4"
                 app:primaryText="@string/privateSearchActivityTitle" />
 
+            <com.duckduckgo.common.ui.view.listitem.TwoLineListItem
+                android:id="@+id/searchEngineSetting"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:primaryText="@string/searchEngineSettingTitle" />
+
             <com.duckduckgo.common.ui.view.listitem.OneLineListItem
                 android:id="@+id/autocompleteToggle"
                 android:layout_width="match_parent"

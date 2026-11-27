@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="addBookmarkDialogBookmarkAddedInFolder">书签已添加到 %1$s</string>
+    <string name="addBookmarkDialogAddToFavorites">添加到收藏夹</string>
+    <string name="addBookmarkDialogEditBookmark">编辑书签</string>
+</resources>

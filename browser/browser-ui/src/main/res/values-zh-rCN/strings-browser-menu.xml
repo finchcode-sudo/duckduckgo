@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="browserMenuRemoveFireproofing">取消防清除保护</string>
+    <string name="browserMenuBookmarks">书签</string>
+    <string name="browserMenuAddBookmark">添加书签</string>
+    <string name="browserMenuEditBookmark">编辑书签</string>
+    <string name="browserMenuFireproofSite">对此网站启用防清除保护</string>
+    <string name="browserMenuMobileSite">移动版网站</string>
+    <string name="browserMenuDesktopSite">桌面版网站</string>
+    <string name="browserMenuEnablePrivacyProtection">开启隐私保护</string>
+    <string name="browserMenuDisablePrivacyProtection">关闭隐私保护</string>
+    <string name="browserMenuNewTab">新标签页</string>
+    <string name="browserMenuDuckChat">Duck.ai</string>
+    <string name="browserMenuShare">分享</string>
+    <string name="browserMenuEmailAlias">生成 Duck 邮箱地址</string>
+    <string name="browserMenuFindInPage">在网页中查找</string>
+    <string name="browserMenuPrint">打印网页</string>
+    <string name="browserMenuPrintSite">打印</string>
+    <string name="browserMenuOpenAppLink">在应用中打开</string>
+    <string name="browserMenuAddToHome">添加到主屏幕</string>
+    <string name="browserMenuDownloadPdf">下载 PDF</string>
+    <string name="browserMenuReportBrokenSite">报告网站故障</string>
+    <string name="browserMenuAutofill">密码</string>
+    <string name="browserMenuDownloads">下载</string>
+    <string name="browserMenuSettings">设置</string>
+    <string name="browserMenuOpenInDDG">在 DuckDuckGo 中打开</string>
+    <string name="browserMenuRunningInDDG">在 DuckDuckGo 中运行</string>
+    <string name="browserMenuSetAsDefaultBrowser">设为默认浏览器</string>
+    <string name="browserMenuNewChat">新对话</string>
+    <string name="browserMenuNewAIChat">新建 AI 对话</string>
+    <string name="browserMenuChatHistory">对话记录</string>
+    <string name="browserMenuDuckChatHistory">Duck.ai 对话</string>
+    <string name="browserMenuChatSettings">Duck.ai 设置</string>
+    <string name="browserMenuVPN">VPN</string>
+    <string name="browserMenuVpnTryForFree">免费试用</string>
+    <string name="browserMenuBack">后退</string>
+    <string name="browserMenuForward">前进</string>
+    <string name="browserMenuRefresh">刷新</string>
+    <string name="browserMenuFireTabsData">删除标签页和数据</string>
+    <string name="chatMenuPopupNewVoiceChat">新建语音对话</string>
+    <string name="chatMenuPopupNewImage">新建图片</string>
+    <string name="chatMenuPopupNewTab">新标签页</string>
+    <string name="chatMenuPopupNewFireTab">新建 Fire 标签页</string>
+</resources>

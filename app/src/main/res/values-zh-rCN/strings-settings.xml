@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="showExperimentalBrowserMenu">实验性浏览器菜单</string>
+    <string name="afterInactivityOptionTitle">闲置一段时间后</string>
+    <string name="afterInactivityTimeoutTitle">闲置计时</string>
+    <string name="afterInactivityScreenDescription">选择闲置一段时间后返回 DuckDuckGo 时显示的内容</string>
+    <string name="afterInactivityOptionMessage">选择闲置 %1$s 分钟后返回时显示的内容。</string>
+    <string name="afterInactivityTimeoutAlways">始终</string>
+    <string name="afterInactivityTimeout1Minute">1 分钟</string>
+    <string name="afterInactivityTimeoutXMinutes">%1$d 分钟</string>
+    <string name="afterInactivityTimeout1Hour">1 小时</string>
+    <string name="afterInactivityTimeoutXHours">%1$d 小时</string>
+    <string name="returnToLastTabShortcutSettingTitle">“返回到”快捷方式</string>
+    <string name="returnToLastTabShortcutSettingSubtitle">闲置一段时间后启动应用时，显示返回上次使用的标签页的链接。</string>
+    <string name="searchEngineSettingTitle">搜索引擎</string>
+</resources>

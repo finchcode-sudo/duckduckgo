@@ -49,6 +49,7 @@ class QueryUrlConverter @Inject constructor(
     @AppCoroutineScope private val coroutineScope: CoroutineScope,
     private val dispatcherProvider: DispatcherProvider,
     private val queryUrlPredictor: QueryUrlPredictor,
+    private val searchEnginePreference: SearchEnginePreference,
 ) : OmnibarEntryConverter, PrivacyConfigCallbackPlugin {
 
     @Volatile
@@ -107,6 +108,13 @@ class QueryUrlConverter @Inject constructor(
             return searchQuery
         }
 
+        if (searchEnginePreference.searchEngine == SearchEngine.BING) {
+            return Uri.parse(BING_SEARCH_URL).buildUpon()
+                .appendQueryParameter(BING_QUERY_PARAM, searchQuery)
+                .build()
+                .toString()
+        }
+
         val uriBuilder = Uri.Builder()
             .scheme(https)
             .appendQueryParameter(AppUrl.ParamKey.QUERY, searchQuery)
@@ -138,6 +146,8 @@ class QueryUrlConverter @Inject constructor(
     }
 
     companion object {
+        private const val BING_SEARCH_URL = "https://www.bing.com/search"
+        private const val BING_QUERY_PARAM = "q"
         val majorVerticals = listOf("images", "videos", "news", "shopping")
     }
 }

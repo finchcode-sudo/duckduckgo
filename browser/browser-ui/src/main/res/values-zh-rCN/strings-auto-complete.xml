@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="editQueryBeforeSubmitting">搜索前编辑关键词</string>
+    <string name="autocompleteRemoveItemTitle">移除此搜索建议？</string>
+    <string name="autocompleteRemoveItemCancel">取消</string>
+    <string name="autocompleteRemoveItemRemove">移除</string>
+    <string name="autocompleteSwitchToTab">切换到标签页 · %1$s</string>
+    <string name="autocompleteDuckAiPrompt">询问 Duck.ai</string>
+</resources>

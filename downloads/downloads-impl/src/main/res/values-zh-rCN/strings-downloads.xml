@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="downloadsErrorMessage">下载失败，请检查网络连接。</string>
+    <string name="notificationChannelFileDownloading">正在下载文件</string>
+    <string name="notificationChannelFileDownloaded">文件已下载</string>
+    <string name="downloadInProgress">正在下载</string>
+    <string name="downloadsDownloadStartedMessage">开始下载 %1$s</string>
+    <string name="downloadsDownloadFinishedMessage">%1$s 下载完成</string>
+    <string name="downloadsDownloadGenericErrorMessage">下载失败。</string>
+    <string name="downloadsCancel">取消</string>
+    <string name="downloadsRetry">重试</string>
+    <string name="notificationDownloadComplete">下载完成。</string>
+    <string name="notificationDownloadFailed">下载失败。</string>
+    <string name="downloadConfirmationContinue">保存到下载目录</string>
+    <string name="downloadConfirmationSubtitle">来源：%1$s</string>
+    <string name="downloadsActivityMenuDeleteAll">全部删除</string>
+    <string name="downloadsActivityNoItemsDescription">还没有下载任何文件</string>
+    <string name="downloadsActivityTitle">下载</string>
+    <string name="downloadsAllFilesDeletedMessage">已删除所有文件</string>
+    <string name="downloadsCannotOpenFileErrorMessage">无法打开文件，请检查是否有支持该文件的应用。</string>
+    <string name="downloadsFileDeletedMessage">已删除 %1$s</string>
+    <string name="downloadsFileNotFoundErrorMessage">文件已不存在</string>
+    <string name="downloadsItemMenuCancel">取消</string>
+    <string name="downloadsItemMenuDelete">删除</string>
+    <string name="downloadsItemMenuShare">分享</string>
+    <string name="downloadsMoreOptionsContentDescription">%1$s 的更多选项</string>
+    <string name="downloadsNotifyMeSubtitle">下载完成时接收通知。</string>
+    <string name="downloadsNotifyMeTitle">及时了解下载完成情况</string>
+    <string name="downloadsShareTitle">分享到…</string>
+    <string name="downloadsStateInProgress">进行中…</string>
+    <string name="downloadsUndoActionName">撤销</string>
+    <string name="downloadsSearchHint">搜索</string>
+    <string name="downloadsSelectAll">全选</string>
+    <string name="downloadsSelectedCount">已选择 %1$d 项</string>
+    <string name="downloadsSelectedFilesDeletedMessage">已删除所选文件</string>
+</resources>

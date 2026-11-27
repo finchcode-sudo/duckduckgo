@@ -22,6 +22,8 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.duckduckgo.app.browser.omnibar.QueryOrigin
 import com.duckduckgo.app.browser.omnibar.QueryUrlConverter
 import com.duckduckgo.app.browser.omnibar.QueryUrlPredictor
+import com.duckduckgo.app.browser.omnibar.SearchEngine
+import com.duckduckgo.app.browser.omnibar.SearchEnginePreference
 import com.duckduckgo.app.statistics.store.StatisticsDataStore
 import com.duckduckgo.browser.feature.toggles.AndroidBrowserConfigFeature
 import com.duckduckgo.common.test.CoroutineTestRule
@@ -42,6 +44,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.kotlin.any
+import org.mockito.kotlin.doReturn
 import org.mockito.kotlin.mock
 import org.mockito.kotlin.never
 import org.mockito.kotlin.verify
@@ -495,6 +498,7 @@ class QueryUrlConverterTest {
             coroutineTestRule.testScope,
             coroutineTestRule.testDispatcherProvider,
             queryUrlPredictor,
+            mock<SearchEnginePreference> { on { searchEngine } doReturn SearchEngine.DUCKDUCKGO },
         )
         return converter
     }

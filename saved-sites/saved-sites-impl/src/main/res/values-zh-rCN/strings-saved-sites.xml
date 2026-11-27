@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sync_simplified_enable_option_favorites_title">跨设备共享收藏夹</string>
+    <string name="sync_simplified_enable_option_favorites_subtitle">在手机和电脑上使用相同的收藏书签。</string>
+    <string name="saved_site_limit_warning"><b>同步已暂停</b>\n书签数量已达上限。请删除一些书签以恢复同步。\n\n<annotation type="manage_bookmarks">管理书签</annotation></string>
+    <string name="saved_site_limit_warning_notif"><b>书签同步已暂停</b>\n书签数量已达上限。请删除一些书签以恢复同步。</string>
+    <string name="saved_site_invalid_warning"><b>同步已暂停</b>\n部分书签格式不正确或过长，未能同步。\n\n<annotation type="manage_bookmarks">管理书签</annotation></string>
+    <string name="saved_site_invalid_warning_notif"><b>书签同步已暂停</b>\n部分书签格式不正确或过长，未能同步。</string>
+    <plurals name="saved_site_invalid_items_warning">
+        <item quantity="other">%1$s 和另外 %2$d 个网站的书签无法同步，因为部分字段超出了字数限制。\n\n</item>
+    </plurals>
+    <string name="bookmarksSearchMenuContentDescription">搜索书签</string>
+    <string name="bookmarksAddFolderMenuContentDescription">添加文件夹</string>
+    <string name="bookmarksMenuContentDescription">更多选项</string>
+    <string name="newTabFavoritesToggleContentDescription">显示或隐藏收藏夹</string>
+    <string name="saved_site_invalid_items_warning_link"><annotation type="manage_bookmarks">管理书签</annotation></string>
+    <string name="bookmarksMenuTitle">书签</string>
+    <string name="bookmarksActivityTitle">书签</string>
+    <string name="noBookmarks">还没有添加书签</string>
+    <string name="bookmarkOverflowContentDescription">书签 %1$s 的更多选项</string>
+    <string name="bookmarkDeleteConfirmationMessage">已删除 &lt;b>%1$s&lt;/b></string>
+    <string name="exportBookmarksMenu">导出</string>
+    <string name="exportBookmarksEmpty">没有书签可导出</string>
+    <string name="exportBookmarksError">无法导出书签，出了点问题</string>
+    <string name="exportBookmarksSuccess">已成功导出所有书签</string>
+    <string name="importBookmarksMenu">导入</string>
+    <string name="importBookmarksFileTitle">选择要导入的书签文件</string>
+    <string name="importBookmarksError">无法导入书签，出了点问题</string>
+    <string name="importBookmarksEmpty">文件中没有可导入的书签</string>
+    <string name="importBookmarksSuccess">成功导入 %1$d 个书签</string>
+    <string name="savedSiteDialogTitleHint">标题</string>
+    <string name="savedSiteDialogUrlHint">网址</string>
+    <string name="savedSiteDialogTitleEdit">编辑</string>
+    <string name="bookmarksSectionTitle">书签</string>
+    <string name="favoritesSectionTitle">收藏夹</string>
+    <string name="bookmarksEmptyHint">还没有添加书签</string>
+    <string name="favoritesEmptyHint">还没有添加收藏</string>
+    <string name="popupBookmarksSortManually">手动排序</string>
+    <string name="popupBookmarksSortByName">按名称排序</string>
+    <string name="popupBookmarksPreventReordering">切换到手动排序即可调整书签顺序。</string>
+    <string name="bookmarkDialogTitleEdit">编辑书签</string>
+    <string name="favoriteDialogTitleEdit">编辑收藏</string>
+    <string name="locationLabel">位置</string>
+    <string name="folderLocationTitle">选择位置</string>
+    <string name="addFolder">添加文件夹</string>
+    <string name="editFolder">编辑文件夹</string>
+    <string name="bookmarkFolderDeleteDialogTitle">"删除文件夹及其内容？"</string>
+    <string name="bookmarkFolderDeleteDialogMessage">"确定要删除 "</string>
+    <string name="bookmarkFolderEmpty">空</string>
+    <plurals name="bookmarkFolderDeleteDialogMessage">
+        <item quantity="other">%1$s%2$s和 %3$d 个项目吗？</item>
+    </plurals>
+    <plurals name="bookmarkFolderItems">
+        <item quantity="other">%1$d 个项目</item>
+    </plurals>
+    <string name="searchBookmarks">搜索书签</string>
+    <string name="deleteFolder">"删除 %1$s？"</string>
+    <string name="deleteBookmark">"删除书签 %1$s？"</string>
+    <string name="addToFavorites">添加到收藏夹</string>
+    <string name="editBookmark">编辑书签</string>
+    <string name="importBookmarksDescription">如果书签保存在其他浏览器中，\n可以将它们导入 DuckDuckGo。</string>
+    <string name="importBookmarks">导入书签</string>
+    <string name="noResultsFor">未找到与“%1$s”相关的结果</string>
+    <string name="removeFromFavorites">从收藏夹中移除</string>
+    <string name="addToFavoritesMenu">添加到收藏夹</string>
+    <plurals name="bookmarkFolderDeleteMessage">
+        <item quantity="other">确定要删除此文件夹和其中的 %1$d 个项目吗？</item>
+    </plurals>
+    <string name="deleteBookmarkConfirmationDescription">确定要删除 &lt;b>%1$s&lt;/b> 的书签吗？</string>
+    <string name="sync_simplified_fetch_icons_title">加载书签图标</string>
+    <string name="sync_simplified_fetch_icons_subtitle">从已添加书签的网站加载图标。下载图标时会产生可被你所在网络看到的请求。</string>
+    <string name="faviconsPromptTitle">下载缺失的图标？</string>
+    <string name="faviconsPromptMessage">是否让此设备自动从书签网站下载已同步书签的图标？</string>
+    <string name="faviconsPromptPrimaryCta">保持书签图标更新</string>
+    <string name="faviconsPromptSecondaryCta">以后再说</string>
+    <string name="deleteBookmarkConfirmationDialogTitle">删除此书签？</string>
+    <string name="deleteBookmarkConfirmationDialogDescription">这会删除 &lt;b>%1$s&lt;/b> 的书签。</string>
+    <string name="deleteFavoriteConfirmationDialogTitle">删除此收藏？</string>
+    <string name="deleteFavoriteConfirmationDialogDescription">这会删除 &lt;b>%1$s&lt;/b> 的收藏。</string>
+    <string name="deleteBookmarkFolderConfirmationDialogTitle">删除此书签文件夹？</string>
+    <string name="deleteBookmarkFolderConfirmationDialogDescription">这会删除书签文件夹 &lt;b>%1$s&lt;/b>。</string>
+    <string name="deleteSavedSiteConfirmationDialogCancel">取消</string>
+    <string name="deleteSavedSiteConfirmationDialogDelete">删除</string>
+    <string name="importBookmarksFromGooglePreImportDialogTitle">从 Google 导入书签</string>
+    <string name="importBookmarksFromGooglePreImportDialogInstruction">Google 可能会要求你登录或输入密码以进行确认。</string>
+    <string name="importBookmarksFromGooglePreImportDialogImportButton">从 Google 导入</string>
+    <string name="importBookmarksFromGooglePreImportDialogSelectFileButton">选择书签文件…</string>
+    <string name="bookmarksImportDialogClose">关闭</string>
+</resources>
