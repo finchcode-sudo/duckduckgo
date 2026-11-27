@@ -180,7 +180,7 @@
     <!-- Sync settings screen: turn off this device dialog -->
     <string name="sync_simplified_settings_turn_off_device_dialog_title" instruction="Placeholder is a device name. e.g., Samsung S23">从同步中移除 %1$s &#160;&amp;&#160;备份？</string>
     <string name="sync_simplified_settings_turn_off_device_dialog_body" instruction="Placeholder is a device name. e.g., Samsung S23">“%1$s”将无法再访问您同步的数据。书签、自动填充数据和Duck.ai聊天记录将保留在您的设备上。</string>
-    <string name="sync_simplified_settings_turn_off_device_dialog_primary_button">消除</string>
+    <string name="sync_simplified_settings_turn_off_device_dialog_primary_button">移除</string>
     <string name="sync_simplified_settings_turn_off_device_dialog_secondary_button">取消</string>
 
     <!-- Sync settings screen: require device passcode dialog -->
@@ -261,7 +261,7 @@
     <string name="sync_simplified_recovery_code_download_button">下载您的恢复代码</string>
     <string name="sync_simplified_recovery_code_restore_on_reinstall_item">应用重新安装时恢复</string>
     <string name="sync_simplified_recovery_code_restore_on_reinstall_item_hint">如果你重新安装 DuckDuckGo&#160;应用程序会询问您是否要将数据恢复到此设备上。</string>
-    <string name="sync_simplified_recovery_code_primary_button">完毕</string>
+    <string name="sync_simplified_recovery_code_primary_button">完成</string>
     <string name="sync_simplified_recovery_code_copied_message">恢复码已复制</string>
     <string name="sync_simplified_recovery_code_storage_permission_message">保存恢复 PDF 需要存储权限</string>
 
@@ -275,11 +275,11 @@
 
     <!-- Edit Device screen: edit name dialog -->
     <string name="sync_simplified_edit_device_edit_name_dialog_title">编辑名称</string>
-    <string name="sync_simplified_edit_device_edit_name_dialog_primary_button">完毕</string>
+    <string name="sync_simplified_edit_device_edit_name_dialog_primary_button">完成</string>
     <string name="sync_simplified_edit_device_edit_name_dialog_secondary_button">取消</string>
 
     <!-- Edit Device screen: remove device dialog -->
-    <string name="sync_simplified_edit_device_remove_dialog_primary_button">消除</string>
+    <string name="sync_simplified_edit_device_remove_dialog_primary_button">移除</string>
     <string name="sync_simplified_edit_device_remove_dialog_secondary_button">取消</string>
     <string name="sync_simplified_edit_device_remove_dialog_title_v2" instruction="Placeholder is a device name. e.g., Samsung S23">从同步中移除 %1$s &#160;&amp;&#160;备份？</string>
     <string name="sync_simplified_edit_device_remove_dialog_body_v2" instruction="Placeholder is a device name. e.g., Samsung S23">“%1$s”将无法再访问您同步的数据。书签、自动填充数据和Duck.ai聊天记录将保留在您的设备上。</string>

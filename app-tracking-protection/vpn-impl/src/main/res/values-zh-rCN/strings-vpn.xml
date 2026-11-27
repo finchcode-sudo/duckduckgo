@@ -155,7 +155,7 @@
     <string name="atp_ReportBreakageAppFeature"><b>选择出现问题的应用</b>您的反馈对我们改进非常有帮助！\n\n对应用追踪保护有任何一般性反馈？请使用 <annotation type="use_this_form_link">此表格</annotation>反而。</string>
     <string name="atp_ReportBreakageAppEntry" instruction="Placeholder is the name of an app">%1$s 应用程序</string>
     <string name="atp_ReportBreakageAppSubmitCta">提交</string>
-    <string name="atp_ReportBreakageAppNextCta">下一个</string>
+    <string name="atp_ReportBreakageAppNextCta">下一步</string>
     <string name="atp_ReportBreakageFormWhatHappenedText">请描述一下发生了什么，你预期会发生什么，以及导致该问题的步骤。</string>
     <string name="atp_ReportBreakageFormInputHint">请详细描述您遇到的问题。</string>
     <string name="atp_ReportBreakageFormCheckboxText">点击“提交”即表示我同意 DuckDuckGo 可以使用本报告中的信息来改进应用程序的功能。

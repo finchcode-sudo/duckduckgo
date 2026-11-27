@@ -86,7 +86,7 @@
     <!-- Manage -->
     <string name="netpManagementManageHeader">管理</string>
     <string name="netpManagementManageItemExclusion">排除的应用</string>
-    <string name="netpManagementManageItemExclusionSubtitleEmpty">没有任何</string>
+    <string name="netpManagementManageItemExclusionSubtitleEmpty">无</string>
     <plurals name="netpManagementManageItemExclusionSubtitleAppCount">
         <item quantity="one" instruction="Placeholder is a number">%1$d 应用程序</item>
         <item quantity="other" instruction="Placeholder is a number">%1$d 应用</item>
@@ -94,7 +94,7 @@
     <string name="netpManagementVpnSettings">VPN设置</string>
 
     <!-- VPN settings -->
-    <string name="netpVpnSettingsGeneralHeader">一般的</string>
+    <string name="netpVpnSettingsGeneralHeader">常规</string>
     <string name="netpVpnSettingsSystemHeader">系统</string>
     <string name="netpVpnNotificationSettingsTitle">VPN通知</string>
     <string name="netpVpnSettingsTitle">VPN设置</string>

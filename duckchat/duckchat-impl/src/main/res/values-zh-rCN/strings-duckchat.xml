@@ -256,7 +256,7 @@
     <string name="duck_ai_chat_history_exit_select_mode_content_description">退出选择模式</string>
     <string name="duck_ai_chat_history_rename_title">重命名聊天</string>
     <string name="duck_ai_chat_history_rename_chat_title_hint">聊天标题</string>
-    <string name="duck_ai_chat_history_rename_confirm_title">节省</string>
+    <string name="duck_ai_chat_history_rename_confirm_title">保存</string>
     <string name="duck_ai_chat_history_rename_confirm_content_description">保存聊天标题</string>
     <string name="duck_ai_chat_history_rename_error">无法重命名聊天室</string>
     <string name="duck_ai_chat_history_pin_snackbar">置顶聊天记录</string>

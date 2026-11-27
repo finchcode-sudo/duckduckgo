@@ -128,7 +128,7 @@
     <string name="settingsActivityTitle">设置</string>
     <string name="settingsMenuItemTitle">设置</string>
     <string name="settingsHeadingProtections">保护措施</string>
-    <string name="settingsHeadingAppearance">外貌</string>
+    <string name="settingsHeadingAppearance">外观</string>
     <string name="settingsWhatsNew">什么是新的</string>
     <string name="settingsHeadingAbout">关于</string>
     <string name="settingsAboutDuckduckgo">关于 DuckDuckGo</string>
@@ -153,7 +153,7 @@
     <string name="settingsSubtitleNotificationsEnabled">已启用</string>
     <string name="settingsDefaultBrowserTitle">默认浏览器</string>
     <string name="settingsPrivateSearchTitle">私人搜索</string>
-    <string name="settingsGeneral" instruction="List item for general settings">一般的</string>
+    <string name="settingsGeneral" instruction="List item for general settings">常规</string>
     <string name="settingsWebTrackingProtectionTitle">网络跟踪保护</string>
     <string name="settingsHeadingMainSettings">其他设置</string>
     <string name="settingsPermissionsSetting">权限</string>
@@ -179,7 +179,7 @@
     <string name="privateSearchAutocompleteHintWithChatSuggestions">在搜索栏中输入内容时，系统会根据您的历史记录、书签以及（可选）Duck.ai 聊天记录显示搜索建议。所有搜索均私密进行。</string>
 
     <!-- General Settings -->
-    <string name="generalSettingsActivityTitle" instruction="Title of the general settings screen">一般的</string>
+    <string name="generalSettingsActivityTitle" instruction="Title of the general settings screen">常规</string>
 
     <!-- Web Tracking Protection -->
     <string name="webTrackingProtectionActivityTitle">网络跟踪保护</string>
@@ -259,7 +259,7 @@
     <string name="permissionsGeneralPermissionsTitle" instruction="Section header on the Permissions settings screen, above the Notifications and Open Links in Apps settings">通用权限</string>
 
     <!-- Appearance -->
-    <string name="appearanceActivityTitle">外貌</string>
+    <string name="appearanceActivityTitle">外观</string>
     <string name="settingsShowFullUrlTitle">显示完整网站地址</string>
 
     <!-- Settings - Automatically clearing data -->

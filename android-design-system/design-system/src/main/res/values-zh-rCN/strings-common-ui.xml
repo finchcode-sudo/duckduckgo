@@ -23,22 +23,22 @@
     <!-- Dialogs -->
     <string name="dialogAddTitle">添加</string>
     <string name="dialogEditTitle">编辑</string>
-    <string name="dialogSaveAction">节省</string>
+    <string name="dialogSaveAction">保存</string>
     <string name="dialogConfirmTitle">确认</string>
-    <string name="dialogSave">节省</string>
+    <string name="dialogSave">保存</string>
     <string name="delete">删除</string>
     <string name="edit">编辑</string>
-    <string name="remove">消除</string>
+    <string name="remove">移除</string>
     <string name="removeAll">全部移除</string>
     <string name="undo">撤销</string>
     <string name="cancel">取消</string>
-    <string name="done">完毕</string>
+    <string name="done">完成</string>
     <string name="search">搜索</string>
 
     <!--Status Indicator-->
     <string name="alwaysOn">始终开启</string>
-    <string name="on">在</string>
-    <string name="off">离开</string>
+    <string name="on">开启</string>
+    <string name="off">关闭</string>
 
     <!-- Page Header -->
     <string name="pageHeaderLearnMore">了解更多</string>
