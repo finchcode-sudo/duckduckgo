@@ -185,7 +185,7 @@
     <string name="webTrackingProtectionActivityTitle">网络跟踪保护</string>
     <string name="webTrackingProtectionLearnMoreTitle">网络跟踪保护</string>
     <string name="webTrackingProtectionTitle">网络跟踪保护</string>
-    <string name="webTrackingProtectionExplanationDescription"><![CDATA[The DuckDuckGo browser provides tracking protections, which are always active.\n<a href="">了解更多</a>]]></string>
+    <string name="webTrackingProtectionExplanationDescription"><![CDATA[DuckDuckGo 浏览器提供始终开启的跟踪保护。\n<a href="">了解更多</a>]]></string>
     <string name="webTrackingProtectionExplanationTitle">我们如何保护您</string>
     <string name="webTrackingProtectionThirdPartyTrackersTitle">阻止第三方追踪器</string>
     <string name="webTrackingProtectionThirdPartyTrackersDescription">通过阻止第三方跟踪器加载，帮助阻止第三方 cookie 跟踪您在不同网站之间的活动。</string>
@@ -401,15 +401,15 @@
     <string name="daxDialogGotIt">知道了</string>
 
     <!-- AppTP Retention Experiment Dax Dialog -->
-    <string name="daxDialogAppTpRetentionText"><![CDATA[You\'re now blocking trackers across the web 🎉<br/><br/>即使您未使用手机，我也可以屏蔽隐藏在其他应用程序中的追踪器。]]></string>
+    <string name="daxDialogAppTpRetentionText"><![CDATA[你现在已在浏览网页时拦截跟踪器 🎉<br/><br/>即使你没在用手机，我也能拦截藏在其他应用中的跟踪器。]]></string>
     <string name="daxDialogAppTpRetentionPrimaryButtonText">启用应用跟踪保护</string>
     <string name="daxDialogAppTpRetentionSecondaryButtonText">现在不要</string>
 
     <!-- New Onboarding Experience -->
     <string name="onboardingWelcomeTitle">欢迎使用 DuckDuckGo！</string>
-    <string name="onboardingDaxText"><![CDATA[The Internet can be kinda creepy.<br/><br/>别担心！私密搜索和浏览比你想象的要容易得多。]]></string>
+    <string name="onboardingDaxText"><![CDATA[互联网有时让人有点不安。<br/><br/>别担心！私密搜索和浏览比你想象的容易。]]></string>
     <string name="onboardingLetsDoItButton">我们开始做吧！</string>
-    <string name="daxNonSerpCtaText"><![CDATA[As you tap and scroll, I\'ll block pesky trackers. <br/><br/>请继续浏览！]]></string>
+    <string name="daxNonSerpCtaText"><![CDATA[在你点按和滑动时，我会拦截烦人的跟踪器。<br/><br/>请继续浏览！]]></string>
     <string name="daxMainNetworkCtaText" instruction="%1$s is the name of a company, %2$s is the website where the tracking is happening, %3$s is the name of the company showing in %1$s">注意！我无法阻止 %1$s  查看您在 %2$s 上的活动。 &lt;br/&gt;&lt;br/&gt;但是，如果您与我一起浏览，我可以通过屏蔽许多其他网站上的跟踪器来减少 %3$s  对您整体的了解。</string>
     <string name="daxMainNetworkOwnedCtaText" instruction="%1$s is the name of a company, %2$s is the website where the tracking is happening, %3$s is the name of the company showing in %1$s">注意！由于 %1$s  拥有 %2$s，我无法阻止他们看到您在这里的活动。&lt;br/&gt;&lt;br/&gt;但是，如果您与我一起浏览，我可以通过屏蔽许多其他网站上的跟踪器来减少 %3$s  对您整体的了解。</string>
 
@@ -524,7 +524,7 @@
 
     <!--  Global Privacy Control-->
     <string name="globalPrivacyControlActivityTitle">全球隐私控制（GPC）</string>
-    <string name="globalPrivacyControlDescription"><![CDATA[DuckDuckGo automatically blocks many trackers. With Global Privacy Control (GPC), you can also ask participating websites to restrict selling or sharing your personal data with other companies. <u><a href="">了解更多</a><u/>]]></string>
+    <string name="globalPrivacyControlDescription"><![CDATA[DuckDuckGo 会自动拦截许多跟踪器。借助全球隐私控制 (GPC)，你还可以要求参与的网站限制向其他公司出售或共享你的个人数据。<u><a href="">了解更多</a><u/>]]></string>
     <string name="globalPrivacyControlSetting">全球隐私控制（GPC）</string>
     <string name="globalPrivacyControlToggle">全球隐私控制（GPC）</string>
     <string name="disabled">已禁用</string>
@@ -712,8 +712,8 @@
     <string name="preOnboardingDaxDialog1SecondaryButton">我以前来过这里。</string>
     <string name="preOnboardingDaxDialog2Title">防护措施已启动！</string>
     <string name="preOnboardingDaxDialog2Button">选择您的浏览器</string>
-    <string name="preOnboardingDaxDialog3Title"><![CDATA[Got it! I\'ll skip the other tips.]]></string>
-    <string name="preOnboardingDaxDialog3Text"><![CDATA[Remember: you can delete all your tabs, history, and browsing data in two taps with the <b>Fire 按钮</b> 🔥]]></string>
+    <string name="preOnboardingDaxDialog3Title"><![CDATA[明白了！我会跳过其他提示。]]></string>
+    <string name="preOnboardingDaxDialog3Text"><![CDATA[记住：使用 <b>Fire 按钮</b>，点按两次即可删除所有标签页、历史记录和浏览数据 🔥]]></string>
     <string name="preOnboardingDaxDialog3SecondaryButton">显示教程</string>
     <string name="preOnboardingComparisonChartItem1">默认启用私密搜索</string>
     <string name="preOnboardingComparisonChartItem2">阻止第三方追踪器</string>
@@ -762,7 +762,7 @@
         <item quantity="other" instruction="This sentence is preceded by the name of several companies, i.e. Facebook and Google were trying to track..."><![CDATA[&#160;were trying to track you here. I blocked them!<br/><br/>☝️点击盾牌了解更多信息。]]></item>
     </plurals>
     <string name="onboardingTrackersBlockedDaxDialogButton">知道了！</string>
-    <string name="onboardingFireButtonDaxDialogDescription"><![CDATA[Instantly clear your browsing activity with the <b>Fire 按钮</b>.<br/><br/>试试看！ &#128293;]]></string>
+    <string name="onboardingFireButtonDaxDialogDescription"><![CDATA[使用 <b>Fire 按钮</b>可立即清除浏览记录。<br/><br/>试试看！🔥]]></string>
     <string name="onboardingFireButtonDaxDialogOkButton">试试看</string>
     <string name="onboardingFireButtonDaxDialogCancelButton">跳过</string>
     <string name="onboardingEndDaxDialogTitle">你一定能行！</string>
@@ -781,7 +781,7 @@
     <string name="preOnboardingInputScreenTitle">想轻松访问私密AI聊天？</string>
     <string name="preOnboardingInputScreenTitleUpdated">想在地址栏轻松访问私密AI聊天吗？</string>
     <string name="preOnboardingInputScreenButton">下一步</string>
-    <string name="preOnboardingInputScreenDescription"><![CDATA[AI features are private and optional. You can make changes in <b>设置 > AI 功能</b>.]]></string>
+    <string name="preOnboardingInputScreenDescription"><![CDATA[AI 功能注重隐私，可自由选用。你可以在<b>设置 > AI 功能</b>中更改。]]></string>
 
     <!--Onboarding Reinstall Quick Setup-->
     <string name="preOnboardingReinstallQuickSetupTitle">欢迎回来！&lt;br/&gt;想要定制任何内容吗？</string>
@@ -793,7 +793,7 @@
 
     <!-- Quick setup bottom sheets -->
     <string name="quickSetupAddressBarPositionTitle">您希望地址栏放在哪里？</string>
-    <string name="quickSetupAddressBarPositionCaption"><![CDATA[You can make changes in <b>设置 > 外观</b>.]]></string>
+    <string name="quickSetupAddressBarPositionCaption"><![CDATA[你可以在<b>设置 > 外观</b>中更改。]]></string>
     <string name="quickSetupSearchOptionsTitle">想要搜索 &amp; 在地址栏中显示AI聊天？</string>
     <string name="quickSetupBottomSheetDone">完成</string>
     <string name="quickSetupInputScreenSearchOnly">仅搜索</string>
@@ -831,12 +831,12 @@
 
     <!-- Threat protection -->
     <string name="maliciousSiteTitle">警告：此网站可能存在安全风险。</string>
-    <string name="maliciousSiteMalwareHeadline"><![CDATA[DuckDuckGo blocked this page because it may be distributing malware designed to compromise your device or steal your personal information.\n<a href="">了解更多</a>]]></string>
-    <string name="maliciousSitePhishingHeadline"><![CDATA[This website may be impersonating a legitimate site in order to trick you into providing personal information, such as passwords or credit card numbers.\n<a href="">了解更多</a>]]></string>
-    <string name="maliciousSiteScamHeadline"><![CDATA[DuckDuckGo blocked this page because it may be trying to deceive or manipulate you into transferring money, buying counterfeit goods, or installing malware under false pretenses.\n<a href="">了解更多</a>]]></string>
+    <string name="maliciousSiteMalwareHeadline"><![CDATA[DuckDuckGo 拦截了此页面，因为它可能在传播恶意软件，危害你的设备或窃取个人信息。\n<a href="">了解更多</a>]]></string>
+    <string name="maliciousSitePhishingHeadline"><![CDATA[此网站可能在冒充正规网站，诱骗你提供密码、信用卡号等个人信息。\n<a href="">了解更多</a>]]></string>
+    <string name="maliciousSiteScamHeadline"><![CDATA[DuckDuckGo 拦截了此页面，因为它可能试图欺骗或操纵你转账、购买假货，或以虚假理由诱导你安装恶意软件。\n<a href="">了解更多</a>]]></string>
     <string name="maliciousSiteLeaveCTA">离开本网站</string>
     <string name="maliciousSiteAdvancedCTA">先进的</string>
-    <string name="maliciousSiteExpandedHeadline"><![CDATA[If you believe this website is safe, you can <a href="">报告错误</a>您仍然可以自行承担风险访问该网站。]]></string>
+    <string name="maliciousSiteExpandedHeadline"><![CDATA[如果你认为此网站是安全的，可以<a href="">报告错误</a>。你仍可访问此网站，但风险自负。]]></string>
     <string name="maliciousSiteExpandedCTA"><![CDATA[<u>接受风险并访问网站</u>]]></string>
     <string name="maliciousSiteReportErrorTitle">举报被错误标记为恶意网站</string>
     <string name="maliciousSiteLearnMoreTitle">了解更多</string>
@@ -847,7 +847,7 @@
     <string name="threatProtectionTitle">威胁防护</string>
     <string name="threatProtectionDescription">DuckDuckGo 的增强型保护功能可以阻止常见威胁，同时确保您的连接安全。</string>
     <string name="smarterEncryptionTitle">更智能的加密</string>
-    <string name="smarterEncryptionDescription"><![CDATA[Automatically upgrades links to HTTPS whenever possible.<br><a href="">了解更多</a>]]></string>
+    <string name="smarterEncryptionDescription"><![CDATA[尽可能自动将链接升级为 HTTPS。<br><a href="">了解更多</a>]]></string>
     <string name="scamBlockerTitle">诈骗拦截器</string>
     <string name="scamBlockerDescription">对被标记为诈骗、网络钓鱼和恶意软件的网站发出警告。</string>
     <string name="threatProtectionLearnMoreTitle">了解更多</string>
@@ -909,9 +909,9 @@
     <string name="onboardingSearchDaxDialogOption1EnglishQuoted" instruction="translate 'duck' too. Don't add question mark">西班牙语中“鸭子”怎么说？</string>
 
     <string name="onboardingDuckAiFireButtonDaxDialogTitle">那就是 Duck.ai！</string>
-    <string name="onboardingDuckAiFireButtonDaxDialogDescription"><![CDATA[Private AI chats you can delete anytime with the <b>Fire 按钮</b>试试看！🔥]]></string>
+    <string name="onboardingDuckAiFireButtonDaxDialogDescription"><![CDATA[私密 AI 对话可随时用 <b>Fire 按钮</b>删除。试试看！🔥]]></string>
     <string name="onboardingDuckAiEndCtaTitle">你一定能行！</string>
-    <string name="onboardingDuckAiEndCtaDescription"><![CDATA[Use the address bar to search and visit sites or toggle to Duck.ai for private AI chat.<br/><br/>只要看到聊天图标，你就可以使用 Duck.ai。]]></string>
+    <string name="onboardingDuckAiEndCtaDescription"><![CDATA[使用地址栏搜索和访问网站，或切换到 Duck.ai 进行私密 AI 对话。<br/><br/>在任何看到聊天图标的地方都可以使用 Duck.ai。]]></string>
     <string name="onboardingDuckAiEndCtaButton">击掌！</string>
 
     <!-- Input Mode Demo Onboarding step -->
@@ -965,7 +965,7 @@
     <!-- Pre-onboarding: add to home screen -->
 
     <!-- In-context onboarding. -->
-    <string name="onboardingEndCustomAiFlowDaxDialogDescription"><![CDATA[Start a private AI chat with Duck.ai or toggle to Search for protected browsing.<br/><br/>只要看到聊天图标，你就可以使用 Duck.ai。]]></string>
+    <string name="onboardingEndCustomAiFlowDaxDialogDescription"><![CDATA[开始与 Duck.ai 进行私密 AI 对话，或切换到“搜索”进行受保护的浏览。<br/><br/>在任何看到聊天图标的地方都可以使用 Duck.ai。]]></string>
     <string name="onboardingPrivacyProCustomAiFlowDaxDialogDescription">我们还提供付费订阅服务，其中包括 GPT 和 Claude 的高级 AI 模型（聊天限制更高）、安全 VPN 等。</string>
 
     <string name="input_screen_user_pref_without_ai_updated">仅搜索</string>
@@ -1001,7 +1001,7 @@
     <string name="webViewErrorTitle" instruction="Title shown on the error pages">DuckDuckGo 无法加载此页面</string>
     <string name="webViewErrorNoConnection" instruction="Message shown when the page fails to load because the device has no internet connection">网络连接似乎已断开。</string>
     <string name="webViewErrorBadUrl" instruction="Message shown when the hostname of the website could not be resolved">找不到具有指定主机名的服务器。</string>
-    <string name="webViewErrorSslProtocol" instruction="Message shown when the website's SSL certificate is invalid. Placeholder is the website's address"><![CDATA[The certificate for this server is invalid. You might be connecting to a server that is pretending to be <b>%1$s</b>这可能会使您的机密信息面临风险。]]></string>
+    <string name="webViewErrorSslProtocol" instruction="Message shown when the website's SSL certificate is invalid. Placeholder is the website's address"><![CDATA[此服务器的证书无效。你连接的服务器可能在冒充 <b>%1$s</b>，这可能危及你的机密信息。]]></string>
     <string name="webViewErrorRedirectSuggestionMessage" instruction="Shown when a domain fails to load, offering a link to the www. version of the address. Placeholder is a tappable link to the suggested address.">你的意思 <annotation type="redirect_link">^1</annotation>?</string>
     <string name="webViewErrorTimeout" instruction="Message shown when a website is taking too long to load">页面加载时间过长。</string>
 </resources>
