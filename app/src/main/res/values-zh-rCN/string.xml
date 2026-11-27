@@ -279,7 +279,7 @@
     <string name="settingsAutomaticallyClearWhenAppExit30Minutes">应用退出，30 分钟未活动</string>
     <string name="settingsAutomaticallyClearWhenAppExit60Minutes">应用已退出，1 小时未活动</string>
     <string name="settingsClearAiDataTitle">删除 Duck.ai 聊天记录</string>
-    <string name="settingsClearAiDataDeleteMessage">按下“开火按钮”还会删除 Duck.ai 的历史记录，包括置顶的聊天记录。</string>
+    <string name="settingsClearAiDataDeleteMessage">按下“Fire 按钮”还会删除 Duck.ai 的历史记录，包括置顶的聊天记录。</string>
     <!-- About Activity -->
     <string name="aboutActivityTitle">关于 DuckDuckGo</string>
     <string name="aboutActivityTitleNew">关于</string>
@@ -483,13 +483,13 @@
 
 
     <!-- Fire Animation settings -->
-    <string name="settingsFireAnimation">开火按钮动画</string>
+    <string name="settingsFireAnimation">Fire 按钮动画</string>
     <string name="settingsHeroFireAnimation">地狱</string>
     <string name="settingsHeroFireAnimationClassic">炼狱经典</string>
     <string name="settingsHeroWaterAnimation">惠而浦</string>
     <string name="settingsHeroAbstractAnimation">气流</string>
     <string name="settingsNoneAnimation">无</string>
-    <string name="settingsSelectFireAnimationDialog">开火按钮动画</string>
+    <string name="settingsSelectFireAnimationDialog">Fire 按钮动画</string>
     <string name="settingsSelectFireAnimationDialogSave">保存</string>
 
     <!-- Dos Attack error-->
@@ -713,7 +713,7 @@
     <string name="preOnboardingDaxDialog2Title">防护措施已启动！</string>
     <string name="preOnboardingDaxDialog2Button">选择您的浏览器</string>
     <string name="preOnboardingDaxDialog3Title"><![CDATA[Got it! I\'ll skip the other tips.]]></string>
-    <string name="preOnboardingDaxDialog3Text"><![CDATA[Remember: you can delete all your tabs, history, and browsing data in two taps with the <b>开火按钮</b> 🔥]]></string>
+    <string name="preOnboardingDaxDialog3Text"><![CDATA[Remember: you can delete all your tabs, history, and browsing data in two taps with the <b>Fire 按钮</b> 🔥]]></string>
     <string name="preOnboardingDaxDialog3SecondaryButton">显示教程</string>
     <string name="preOnboardingComparisonChartItem1">默认启用私密搜索</string>
     <string name="preOnboardingComparisonChartItem2">阻止第三方追踪器</string>
@@ -762,7 +762,7 @@
         <item quantity="other" instruction="This sentence is preceded by the name of several companies, i.e. Facebook and Google were trying to track..."><![CDATA[&#160;were trying to track you here. I blocked them!<br/><br/>☝️点击盾牌了解更多信息。]]></item>
     </plurals>
     <string name="onboardingTrackersBlockedDaxDialogButton">知道了！</string>
-    <string name="onboardingFireButtonDaxDialogDescription"><![CDATA[Instantly clear your browsing activity with the <b>开火按钮</b>.<br/><br/>试试看！ &#128293;]]></string>
+    <string name="onboardingFireButtonDaxDialogDescription"><![CDATA[Instantly clear your browsing activity with the <b>Fire 按钮</b>.<br/><br/>试试看！ &#128293;]]></string>
     <string name="onboardingFireButtonDaxDialogOkButton">试试看</string>
     <string name="onboardingFireButtonDaxDialogCancelButton">跳过</string>
     <string name="onboardingEndDaxDialogTitle">你一定能行！</string>
@@ -909,7 +909,7 @@
     <string name="onboardingSearchDaxDialogOption1EnglishQuoted" instruction="translate 'duck' too. Don't add question mark">西班牙语中“鸭子”怎么说？</string>
 
     <string name="onboardingDuckAiFireButtonDaxDialogTitle">那就是 Duck.ai！</string>
-    <string name="onboardingDuckAiFireButtonDaxDialogDescription"><![CDATA[Private AI chats you can delete anytime with the <b>开火按钮</b>试试看！🔥]]></string>
+    <string name="onboardingDuckAiFireButtonDaxDialogDescription"><![CDATA[Private AI chats you can delete anytime with the <b>Fire 按钮</b>试试看！🔥]]></string>
     <string name="onboardingDuckAiEndCtaTitle">你一定能行！</string>
     <string name="onboardingDuckAiEndCtaDescription"><![CDATA[Use the address bar to search and visit sites or toggle to Duck.ai for private AI chat.<br/><br/>只要看到聊天图标，你就可以使用 Duck.ai。]]></string>
     <string name="onboardingDuckAiEndCtaButton">击掌！</string>
