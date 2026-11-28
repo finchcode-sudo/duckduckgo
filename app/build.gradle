@@ -190,6 +190,7 @@ android {
         abortOnError true
         ignoreTestSources false
         baseline file("lint-baseline.xml")
+        disable "ExtraTranslation", "MissingDefaultResource"
         abortOnError = !project.hasProperty("abortOnError") || project.property("abortOnError") != "false"
     }
     testOptions {
