@@ -38,6 +38,7 @@ import android.os.Bundle
 import android.os.Environment
 import android.os.Handler
 import android.os.Message
+import android.print.DdgPdfFileWriter
 import android.print.PrintAttributes
 import android.print.PrintDocumentAdapter
 import android.print.PrintManager
@@ -1889,6 +1890,9 @@ class BrowserTabFragment :
             }
             onMenuItemClicked(printPageMenuItem) {
                 viewModel.onPrintSelected()
+            }
+            onMenuItemClicked(saveAsPdfMenuItem) {
+                saveAsPdf()
             }
             onMenuItemClicked(autofillMenuItem) {
                 pixel.fire(AppPixelName.MENU_ACTION_AUTOFILL_PRESSED)
@@ -5734,6 +5738,8 @@ class BrowserTabFragment :
 
         private const val REQUEST_CODE_CHOOSE_FILE = 100
         private const val PERMISSION_REQUEST_WRITE_EXTERNAL_STORAGE = 200
+        private const val PDF_DPI = 600
+        private const val PDF_MAX_NAME_LENGTH = 60
 
         private const val URL_BUNDLE_KEY = "url"
 
@@ -6776,6 +6782,48 @@ class BrowserTabFragment :
             printAdapter,
             PrintAttributes.Builder().setMediaSize(defaultMediaSize).build(),
         )
+    }
+
+    /** Saves the current page to Downloads as a PDF. Opens the system print dialog if that isn't possible. */
+    private fun saveAsPdf() {
+        if (viewModel.isPrinting()) return
+        val currentWebView = webView ?: return
+        val fileName = pdfFileNameFor(currentWebView.title)
+        val adapter = currentWebView.createSafePrintDocumentAdapter(fileName) ?: return
+        val cacheFile = File(requireContext().cacheDir, "save-as-pdf-${System.currentTimeMillis()}.pdf")
+        val attributes = PrintAttributes.Builder()
+            .setMediaSize(PrintAttributes.MediaSize.ISO_A4)
+            .setResolution(PrintAttributes.Resolution("pdf", "pdf", PDF_DPI, PDF_DPI))
+            .setMinMargins(PrintAttributes.Margins.NO_MARGINS)
+            .build()
+
+        viewModel.onStartPrint()
+        try {
+            DdgPdfFileWriter.write(adapter, attributes, cacheFile) { success ->
+                viewModel.onFinishPrint()
+                if (success) {
+                    viewModel.onPageSavedAsPdf(Uri.fromFile(cacheFile), fileName)
+                } else {
+                    cacheFile.delete()
+                    viewModel.onPrintSelected()
+                }
+            }
+        } catch (e: Throwable) {
+            logcat(WARN) { "Save as PDF failed: ${e.asLog()}" }
+            cacheFile.delete()
+            viewModel.onFinishPrint()
+            viewModel.onPrintSelected()
+        }
+    }
+
+    private fun pdfFileNameFor(title: String?): String {
+        val name = title.orEmpty()
+            .replace(Regex("[\\\\/:*?\"<>|\\p{Cntrl}]"), " ")
+            .trim()
+            .trim('.')
+            .take(PDF_MAX_NAME_LENGTH)
+            .trim()
+        return "${name.ifEmpty { "page" }}.pdf"
     }
 
     /**

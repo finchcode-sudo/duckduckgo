@@ -320,6 +320,14 @@
                 app:menuSize="medium"
                 app:primaryText="@string/browserMenuPrintSite" />
 
+            <com.duckduckgo.common.ui.view.MenuItemView
+                android:id="@+id/saveAsPdfMenuItem"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:iconDrawable="@drawable/ic_document_download_24"
+                app:menuSize="medium"
+                app:primaryText="@string/browserMenuSaveAsPdf" />
+
             <com.duckduckgo.common.ui.view.divider.HorizontalDivider
                 android:id="@+id/customTabsMenuDivider"
                 style="@style/Widget.DuckDuckGo.PopupMenuHorizontalDivider"

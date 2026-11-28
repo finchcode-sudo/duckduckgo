@@ -22,6 +22,9 @@
 
 -dontoptimize
 
+# save page as PDF: must stay in the android.print package
+-keep class android.print.DdgPdfFileWriter** { *; }
+
 # disable obfuscation
 -dontobfuscate
 

@@ -4721,7 +4721,22 @@ class BrowserTabViewModel @Inject constructor(
         val state = currentBrowserViewState()
         val cachedUri = state.currentPdfCachedUri ?: return
         val fileName = state.currentPdfFileName ?: return
+        savePdfToDownloads(cachedUri, fileName)
+    }
 
+    /** Saves a PDF generated from the current page, then removes the temporary file. */
+    fun onPageSavedAsPdf(
+        cachedUri: Uri,
+        fileName: String,
+    ) {
+        savePdfToDownloads(cachedUri, fileName, deleteCachedFile = true)
+    }
+
+    private fun savePdfToDownloads(
+        cachedUri: Uri,
+        fileName: String,
+        deleteCachedFile: Boolean = false,
+    ) {
         viewModelScope.launch(dispatchers.io()) {
             pdfDownloadCommandFlow.emit(
                 DownloadCommand.ShowDownloadStartedMessage(
@@ -4759,6 +4774,7 @@ class BrowserTabViewModel @Inject constructor(
                     ),
                 )
             }
+            if (deleteCachedFile) cachedUri.path?.let { File(it).delete() }
         }
     }
 

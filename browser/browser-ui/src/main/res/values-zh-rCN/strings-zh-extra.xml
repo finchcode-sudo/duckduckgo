@@ -7,4 +7,5 @@
     <string name="browserMenuChats">聊天</string>
     <string name="chatMenuPopupChat">聊天</string>
     <string name="chatMenuPopupImage">图片</string>
+    <string name="browserMenuSaveAsPdf">另存为 PDF</string>
 </resources>

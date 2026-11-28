@@ -128,6 +128,9 @@ class BrowserMenuBottomSheet(
     val printPageMenuItem: MenuItemView
         get() = binding.printPageMenuItem
 
+    val saveAsPdfMenuItem: MenuItemView
+        get() = binding.saveAsPdfMenuItem
+
     val downloadPdfMenuItem: MenuItemView
         get() = binding.downloadPdfMenuItem
 
@@ -288,6 +291,7 @@ class BrowserMenuBottomSheet(
         refreshMenuItem.isVisible = true
         defaultBrowserMenuItem.isVisible = viewState.showSelectDefaultBrowserMenuItem
         printPageMenuItem.isVisible = viewState.canPrintPage
+        saveAsPdfMenuItem.isVisible = viewState.canPrintPage && !viewState.showDownloadPdfMenuItem
         downloadPdfMenuItem.isVisible = viewState.showDownloadPdfMenuItem
         sharePageMenuItem.isVisible = viewState.canSharePage
         openInAppMenuItem.isVisible = viewState.hasPreviousAppLink
@@ -406,6 +410,7 @@ class BrowserMenuBottomSheet(
 
         refreshMenuItem.isVisible = false
         printPageMenuItem.isVisible = true
+        saveAsPdfMenuItem.isVisible = true
         sharePageMenuItem.isVisible = viewState.canSharePage
         findInPageMenuItem.isVisible = viewState.canFindInPage
         openInDdgBrowserMenuItem.isVisible = true
@@ -458,6 +463,7 @@ class BrowserMenuBottomSheet(
         // Duck.ai issues aren't site breakage, they go through the feedback flow instead
         brokenSiteMenuItem.isVisible = false
         printPageMenuItem.isVisible = viewState.canPrintPage
+        saveAsPdfMenuItem.isVisible = false
         autofillMenuItem.isVisible = viewState.showAutofill
         downloadsMenuItem.isVisible = true
         downloadsMenuItem.showDotIndicator = viewState.showDownloadDot
