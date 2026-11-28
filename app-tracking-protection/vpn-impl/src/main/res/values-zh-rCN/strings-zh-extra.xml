@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="atp_ExcludedReasonExcludedThroughNetP">已在 DuckDuckGo VPN 中手动停用</string>
+    <string name="atp_CompanyDetailsBannerForUnprotectedThroughNetP">此应用的保护已通过 DuckDuckGo VPN 手动停用。要重新启用，请在 <annotation type="manage_app_exclusion_link">DuckDuckGo VPN</annotation> 中设置。</string>
+    <string name="vpn_SilentNotificationTitleAppTPAndNetpEnabledNoneBlockedNoLocation">设备流量正通过 VPN 传输。过去一小时内未在应用中拦截到跟踪尝试。</string>
+    <string name="vpn_SilentNotificationTitleAppTPAndNetpEnabledNoneBlocked">设备流量正通过 &lt;b>%1$s&lt;/b> 传输。过去一小时内未在应用中拦截到跟踪尝试。</string>
+    <plurals name="vpn_SilentNotificationTitleAppTPAndNetpEnabledBlocked">
+        <item quantity="other">设备流量正通过 &lt;b>%1$s&lt;/b> 传输。过去一小时内在 &lt;b>%2$s 个应用&lt;/b>中拦截到跟踪尝试。</item>
+    </plurals>
+    <plurals name="vpn_SilentNotificationTitleAppTPAndNetpEnabledBlockedNoLocation">
+        <item quantity="other">设备流量正通过 VPN 传输。过去一小时内在 &lt;b>%1$s 个应用&lt;/b>中拦截到跟踪尝试。</item>
+    </plurals>
+    <string name="vpn_NotificationCTASnoozeVpn">暂停</string>
+    <string name="vpn_NotificationCTADisableVpn">断开连接</string>
+    <string name="vpn_LockdownNotificationTextWithNetPOnlyEnabled">需要操作！必须更改一项 Android 设置才能使用 DuckDuckGo VPN。</string>
+    <string name="vpn_LockdownNotificationTextWithNetPAndAppTPEnabled">需要操作！请更改一项 Android 设置，以使用 DuckDuckGo VPN 和应用跟踪保护。</string>
+    <string name="vpn_NewTabSectionSettingsTitle">应用跟踪保护状态</string>
+    <string name="vpnMenuTitle">VPN</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dax_top_app_bar_back_content_description">返回</string>
+    <string name="dax_top_app_bar_close_content_description">关闭</string>
+    <string name="dax_top_app_bar_clear_search_content_description">清除搜索内容</string>
+    <string name="dax_top_app_bar_exit_search_content_description">退出搜索</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="newTabPageShortcuts">快捷方式</string>
+    <string name="newTabPageEdit">自定义</string>
+    <string name="newTabPageSettingsTitle">自定义新标签页</string>
+    <string name="newTabPageCustomize">自定义</string>
+    <string name="newTabPageSettingsSections">版块</string>
+    <string name="newTabPageSettingsReorderMessage">显示、隐藏和排序新标签页上的版块</string>
+    <string name="newTabPageSettingsShortcuts">快捷方式</string>
+    <string name="newTabPageWelcomeTitle">你的新标签页…焕然一新！</string>
+    <string name="newTabPageWelcomeMessage">自定义收藏夹和常用功能。重新排序或隐藏它们，让页面保持整洁。</string>
+</resources>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pirStorageUnavailableDialogTitle">个人信息移除功能暂时出现问题</string>
+    <string name="pirStorageUnavailableDialogMessage">请重新启动 DuckDuckGo 应用后再试。</string>
+    <string name="pirStorageUnavailableDialogButton">知道了</string>
+    <string name="pirNotificationMessageInProgress">正在扫描…</string>
+    <string name="pirNotificationTitleComplete">扫描完成！</string>
+    <string name="pirNotificationMessageComplete">DuckDuckGo 已开始移除网上与你个人信息匹配的记录。查看我们的发现…</string>
+    <string name="pirOptOutNotificationMessageInProgress">正在提交退出请求…</string>
+    <string name="pirOptOutNotificationMessageComplete">退出请求已完成！查看结果。</string>
+    <string name="pirFreemiumSettingSubtitle">查找在出售你个人信息的网站上的信息。</string>
+    <string name="pirFreemiumSettingStartScan">开始免费扫描</string>
+    <string name="pirFreemiumSettingViewResults">查看扫描结果</string>
+    <string name="pirFreemiumNotificationTitle">免费个人信息扫描</string>
+    <string name="pirFreemiumNotificationMessageComplete">你的免费个人信息扫描已完成。快来看看结果…</string>
+    <string name="pirOnboardingStepTitle">个人信息移除</string>
+    <string name="pirOnboardingStepDescription">DuckDuckGo 查找并从数据经纪网站移除你的个人信息，帮助防范身份盗用和垃圾信息。</string>
+    <string name="pirOnboardingStepActivate">启用</string>
+    <string name="pirOnboardingStepItem1Title">平台</string>
+    <string name="pirOnboardingStepItem1Description">个人信息移除仅适用于 iOS、Mac 和 Windows。</string>
+    <string name="pirOnboardingStepItem2Title">反复扫描出售你信息的数据经纪网站</string>
+    <string name="pirOnboardingStepItem2Description">查找并从网上各个数据经纪网站移除你的个人信息。DuckDuckGo 会定期重新扫描，尽量降低信息再次出现的风险。</string>
+    <string name="pirOnboardingStepItem3Title">信息保存在你的设备上，而不是我们的服务器上</string>
+    <string name="pirOnboardingStepItem3Description">与其他服务不同，自动移除过程完全在你的设备上进行，而非远程服务器：你在设置时提供的个人信息保存在设备上，移除请求也由设备发起。</string>
+    <string name="pirOnboardingStepItem4Title">自动移除，省时省力</string>
+    <string name="pirOnboardingStepItem4Description">我们在试图出售你信息的数据经纪网站上找出你的个人信息，并代你提交移除请求，努力让这些资料被删除。</string>
+    <string name="pirOnboardingStepItem5Title">实时查看移除进度</string>
+    <string name="pirOnboardingStepItem5Description">网站更新可能需要一段时间，但你可以通过个人面板实时跟踪正在进行的自动移除进度，并查看哪些地方需要手动跟进。</string>
+    <string name="pirNotificationPermissionPromptTitle">扫描结果需要通知你吗？</string>
+    <string name="pirNotificationPermissionPromptMessage">扫描可能需要一段时间。如果允许通知，结果准备好时我们会告诉你。</string>
+    <string name="pirNotificationPermissionPromptSettingsMessage">扫描可能需要一段时间。如果在设置中开启通知，结果准备好时我们会告诉你。</string>
+    <string name="pirNotificationPermissionPromptAllow">允许通知</string>
+    <string name="pirNotificationPermissionPromptOpenSettings">打开设置</string>
+    <string name="pirNotificationPermissionPromptNotNow">以后再说</string>
+</resources>

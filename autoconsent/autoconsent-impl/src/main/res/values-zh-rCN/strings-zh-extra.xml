@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="autoconsent_onboarding_reject_optional_cookies_primary">拒绝可选 Cookie</string>
+    <string name="autoconsent_onboarding_reject_optional_cookies_secondary">最大限度保护隐私，并关闭 Cookie 弹窗</string>
+    <string name="autoconsent_onboarding_accept_non_opt_out_cookies_primary">接受部分 Cookie</string>
+    <string name="autoconsent_onboarding_accept_non_opt_out_cookies_secondary">通过接受无法拒绝的 Cookie 来隐藏更多弹窗</string>
+</resources>

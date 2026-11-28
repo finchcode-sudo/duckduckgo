@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="syncAuditLogTitle">设备活动</string>
+    <string name="syncAuditLogListLabel">最近同步或移除的设备：</string>
+    <string name="syncAuditLogError">暂时无法查看设备活动。</string>
+    <string name="syncAuditLogLoadMoreError">暂时无法查看更早的活动。点按重试。</string>
+    <string name="syncAuditLogEmpty">近期没有活动。</string>
+    <string name="syncAuditLogSynced">已同步</string>
+    <string name="syncAuditLogRemoved">已移除</string>
+    <plurals name="syncNewDeviceBannerTitle">
+        <item quantity="other">新同步的设备</item>
+    </plurals>
+    <string name="syncNewDeviceBannerBody">此手机已与 %1$s 同步。</string>
+    <string name="syncNewDeviceBannerLastName">%1$s 和 %2$s</string>
+    <plurals name="syncNewDeviceBannerMore">
+        <item quantity="other">%1$s 等另外 %2$d 台设备</item>
+    </plurals>
+    <string name="syncNewDeviceBannerReview">查看活动</string>
+    <string name="syncAuditLogJustNow">刚刚</string>
+    <plurals name="syncAuditLogMinutesAgo">
+        <item quantity="other">%1$d 分钟前</item>
+    </plurals>
+    <plurals name="syncAuditLogHoursAgo">
+        <item quantity="other">%1$d 小时前</item>
+    </plurals>
+    <plurals name="syncAuditLogDaysAgo">
+        <item quantity="other">%1$d 天前</item>
+    </plurals>
+    <plurals name="syncAuditLogMonthsAgo">
+        <item quantity="other">%1$d 个月前</item>
+    </plurals>
+    <plurals name="syncAuditLogYearsAgo">
+        <item quantity="other">%1$d 年前</item>
+    </plurals>
+</resources>

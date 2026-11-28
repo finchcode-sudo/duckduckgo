@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="newTabReturnHatchSerpPlaceholderTitle">DuckDuckGo - 保护、隐私、安心。</string>
+    <string name="newTabReturnHatchDuckChatPlaceholderTitle">DuckDuckGo 出品的 Duck.ai。私密 AI 聊天，免费。</string>
+    <string name="tabSwitcherContentDescription">标签页</string>
+    <string name="duck_ai_tab_icon_content_description">Duck.ai 图标</string>
+    <string name="browserMenuChats">聊天</string>
+    <string name="chatMenuPopupChat">聊天</string>
+    <string name="chatMenuPopupImage">图片</string>
+</resources>

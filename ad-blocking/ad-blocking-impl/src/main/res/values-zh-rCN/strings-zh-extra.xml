@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ad_blocking_onboarding_preference_primary">拦截 YouTube 视频广告</string>
+    <string name="segment_skip_settings_description_v2">跳过 YouTube 上的赞助片段，例如付费推广。片段由 SponsorBlock 社区提交，因此并非所有视频都能覆盖。</string>
+    <string name="segment_skip_settings_description_with_consent">跳过 YouTube 上的赞助片段，例如付费推广。片段由 SponsorBlock 社区提交，因此并非所有视频都能覆盖。\n\n开启后，DuckDuckGo 会匿名检测广告拦截受到的干扰或 YouTube 错误，以改善所有人的体验。DuckDuckGo 绝不会看到你观看了哪些视频，也不会看到任何可识别个人身份的信息。</string>
+    <string name="ad_blocking_settings_description_v2">DuckDuckGo 会拦截 YouTube 视频广告，让你不受打扰地观看视频。</string>
+    <string name="ad_blocking_settings_description_with_consent_v2">DuckDuckGo 会拦截 YouTube 视频广告，让你不受打扰地观看视频。\n\n开启后，DuckDuckGo 会匿名检测广告拦截受到的干扰或 YouTube 错误，以改善所有人的体验。DuckDuckGo 绝不会看到你观看了哪些视频，也不会看到任何可识别个人身份的信息。</string>
+    <string name="ad_blocking_settings_header_description_v2">在侵入性跟踪器加载前将其拦截，有效消除依赖跟踪的广告。<annotation type="learn_more_link">了解更多</annotation></string>
+</resources>

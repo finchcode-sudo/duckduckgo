@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="duck_chat_remove_chat_suggestion_content_description">删除聊天</string>
+    <string name="subscriptionOnboardingDuckAiTitle">第 3 步，共 3 步</string>
+    <string name="subscriptionOnboardingDuckAiHeaderTitle">Duck.ai 私密聊天</string>
+    <string name="subscriptionOnboardingDuckAiHeaderText">订阅可解锁高级模型。我们会将聊天匿名化，且绝不用于训练 AI。<annotation type="learn_more_link">了解更多</annotation></string>
+    <string name="subscriptionOnboardingDuckAiStart">开始 Duck.ai 聊天</string>
+    <string name="subscriptionOnboardingDuckAiNotNow">以后再说</string>
+    <string name="subscriptionOnboardingCompletionDuckAiTitle">Duck.ai 中的高级模型</string>
+    <string name="duckChatPageContextRemoveContentDescription">移除页面上下文</string>
+    <string name="duckChatOnboardingNewTabTogglePositionDuckAi">新标签页打开 AI 聊天</string>
+    <string name="duckChatOnboardingNewTabTogglePositionLastUsed">以后再说</string>
+    <string name="duckChatOnboardingDuckAiStateOn">开启 Duck.ai</string>
+    <string name="duckChatOnboardingDuckAiStateOff">保持关闭 Duck.ai</string>
+    <string name="duckAiRespondingNotificationTitle">Duck.ai 正在回复…</string>
+    <string name="duckAiRespondingNotificationChannelName">进行中的 Duck.ai 回复</string>
+    <string name="duckAiWidgetLabel">Duck.ai 和最近聊天</string>
+    <string name="duckAiWidgetDescription">与 Duck.ai 开始私密聊天，或继续最近的聊天。</string>
+    <string name="duckAiWidgetHint">私密聊天</string>
+    <string name="duckAiWidgetVoiceAction">语音</string>
+    <string name="duckAiWidgetImageAction">图片</string>
+    <string name="duckAiWidgetCameraAction">相机</string>
+</resources>

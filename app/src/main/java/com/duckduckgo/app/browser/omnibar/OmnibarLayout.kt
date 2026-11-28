@@ -32,6 +32,7 @@ import android.view.ViewTreeObserver.OnGlobalLayoutListener
 import android.view.animation.OvershootInterpolator
 import android.widget.FrameLayout
 import android.widget.ImageView
+import android.widget.PopupMenu
 import android.widget.ProgressBar
 import android.widget.Toast
 import androidx.annotation.DrawableRes
@@ -1519,6 +1520,24 @@ class OmnibarLayout @JvmOverloads constructor(
         omnibarTextInputClickCatcher.setOnClickListener {
             viewModel.onTextInputClickCatcherClicked()
         }
+        omnibarTextInputClickCatcher.setOnLongClickListener { anchor ->
+            showCopyLinkMenu(anchor)
+        }
+    }
+
+    private fun showCopyLinkMenu(anchor: View): Boolean {
+        val viewState = viewModel.viewState.value
+        val url = viewState.url
+        if (viewState.viewMode !is ViewMode.Browser || url.isEmpty() || url == "about:blank") return false
+        PopupMenu(context, anchor).apply {
+            menu.add(R.string.omnibarCopyLink)
+            setOnMenuItemClickListener {
+                copyUrlToClipboardAndShowToast(Command.CopyUrlToClipboard(url))
+                true
+            }
+            show()
+        }
+        return true
     }
 
     private fun onFindInPageShown() {

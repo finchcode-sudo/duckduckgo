@@ -22,9 +22,9 @@
     <string name="segment_skip_mode_off">绝不</string>
     <string name="ad_blocking_settings_title">YouTube广告拦截</string>
     <string name="ad_blocking_settings_toggle_title">在 YouTube 上屏蔽广告</string>
-    <string name="ad_blocking_settings_duck_player_header">鸭子玩家</string>
+    <string name="ad_blocking_settings_duck_player_header">Duck Player</string>
     <string name="ad_blocking_settings_duck_player_description">以无干扰的影院模式打开视频，防止您观看的内容影响您的 YouTube 信息流。</string>
-    <string name="ad_blocking_settings_duck_player_link">寻找鸭子玩家？</string>
+    <string name="ad_blocking_settings_duck_player_link">在找 Duck Player？</string>
     <string name="ad_blocking_settings_title_v2">广告拦截</string>
     <string name="contingencyMessageTitle">YouTube 广告拦截功能不可用</string>
     <string name="contingencyMessageContent">由于 YouTube 近期进行了更改，广告拦截功能受到影响。我们正在努力修复这些问题，感谢您的理解。</string>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="subscriptionOnboardingVpnTitle">第 1 步，共 3 步</string>
+    <string name="subscriptionOnboardingVpnHeaderTitle">DuckDuckGo VPN 已关闭</string>
+    <string name="subscriptionOnboardingVpnHeaderText">连接后即可保护设备的全部网络流量。<annotation type="learn_more_link">了解更多</annotation></string>
+    <string name="subscriptionOnboardingVpnIpAddressTitle">你的 IP 地址可见</string>
+    <string name="subscriptionOnboardingVpnOffIpAddressInfo">VPN 关闭时，网站和应用可以看到此信息，并用它关联你在不同会话中的活动。</string>
+    <string name="subscriptionOnboardingVpnBenefitShielding">保护你的在线活动</string>
+    <string name="subscriptionOnboardingVpnBenefitLocation">隐藏你的位置和 IP 地址</string>
+    <string name="subscriptionOnboardingVpnBenefitHarmful">拦截有害网站</string>
+    <string name="subscriptionOnboardingVpnTurnOn">开启 VPN</string>
+    <string name="subscriptionOnboardingVpnNext">下一步</string>
+    <string name="subscriptionOnboardingVpnSkip">以后再说</string>
+    <string name="subscriptionOnboardingVpnHeaderTitleOn">DuckDuckGo VPN 已开启</string>
+    <string name="subscriptionOnboardingVpnHeaderTextOn">设备的全部网络流量正受到 VPN 保护。<annotation type="learn_more_link">了解更多</annotation></string>
+    <string name="subscriptionOnboardingVpnIpAddressTitleOn">你的 IP 地址已隐藏</string>
+    <string name="subscriptionOnboardingVpnNewIpAddressTitle">你的新 IP 地址</string>
+    <string name="subscriptionOnboardingVpnOnIpAddressInfo">VPN 开启时，网站和应用看到的是你的新 IP，有助于让你的活动保持匿名。</string>
+    <string name="subscriptionOnboardingVpnErrorTitle">无法启用 DuckDuckGo VPN</string>
+    <string name="subscriptionOnboardingVpnErrorText">要启用，需要\"允许\" DuckDuckGo VPN 配置。</string>
+    <string name="subscriptionOnboardingVpnTryAgain">再试一次</string>
+    <string name="subscriptionOnboardingVpnInfoTitle">使用 VPN 须知</string>
+    <string name="subscriptionOnboardingVpnInfoGotIt">知道了</string>
+    <string name="subscriptionOnboardingVpnInfoNoCapsTitle">无流量和速度上限</string>
+    <string name="subscriptionOnboardingVpnInfoNoCapsText">流媒体、下载、游戏，流量随便用。与其他 VPN 不同，我们仅在防止滥用或网络出错时限制连接。</string>
+    <string name="subscriptionOnboardingVpnInfoSpeedsTitle">所有 VPN 都会影响网速</string>
+    <string name="subscriptionOnboardingVpnInfoSpeedsText">通过 VPN 传输网络流量可能造成速度差异。DuckDuckGo VPN 的设计目标是让大多数浏览场景感觉不到速度问题。</string>
+    <string name="subscriptionOnboardingVpnInfoBlockTitle">部分网站和应用会直接屏蔽 VPN</string>
+    <string name="subscriptionOnboardingVpnInfoBlockText">无论使用哪种 VPN，访问某些网站和应用时都需要将其关闭。例如，银行应用可能屏蔽 VPN 以防范欺诈行为。</string>
+</resources>

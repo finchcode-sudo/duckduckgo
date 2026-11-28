@@ -74,6 +74,7 @@
     <string name="shareLink">Share Link</string>
     <string name="copyUrl">Copy Link Address</string>
     <string name="urlCopiedToClipboard">URL copied to clipboard</string>
+    <string name="omnibarCopyLink">Copy link</string>
 
     <!-- Find in page -->
     <string name="nextSearchTermDescription">Find next</string>

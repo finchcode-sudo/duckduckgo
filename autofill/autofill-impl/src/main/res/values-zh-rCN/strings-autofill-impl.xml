@@ -82,16 +82,16 @@
 
     <string name="credentialManagementLinkButtonContentDescription" instruction="Accessibility text for a button that will show next to a text field containing a website address; it will launch the website when tapped">打开网站</string>
 
-    <string name="credentialManagementDuckAddressLabel" translatable="false">鸭子地址</string>
+    <string name="credentialManagementDuckAddressLabel" translatable="false">Duck Address</string>
 
-    <string name="credentialManagementDeactivateDuckAddressDialogTitle" instruction="'Duck Address' is the feature name, and should not be translated. We are confirming with the user that they are about to deactivate their private 'Duck Address'">停用私人鸭子地址？</string>
+    <string name="credentialManagementDeactivateDuckAddressDialogTitle" instruction="'Duck Address' is the feature name, and should not be translated. We are confirming with the user that they are about to deactivate their private 'Duck Address'">停用私人 Duck Address？</string>
     <string name="credentialManagementDeactivateDuckAddressDialogMessage" instruction="Placeholder is an email address">发送到 %1$s  的电子邮件将不再转发到您的收件箱。</string>
     <string name="credentialManagementDeactivateDuckAddressPositiveButton" instruction="This is the text shown on a button. When pressed, it will deactivate their email address, meaning emails sent there will no longer be forwarded to their inbox">停用</string>
-    <string name="credentialManagementActivateDuckAddressDialogTitle" instruction="'Duck Address' is the feature name, and should not be translated. We are confirming with the user that they are about to reactivate their private 'Duck Address'">重新激活私人鸭子地址？</string>
+    <string name="credentialManagementActivateDuckAddressDialogTitle" instruction="'Duck Address' is the feature name, and should not be translated. We are confirming with the user that they are about to reactivate their private 'Duck Address'">重新激活私人 Duck Address？</string>
     <string name="credentialManagementActivateDuckAddressDialogMessage" instruction="Placeholder is an email address">发送到 %1$s  的电子邮件将再次转发到您的收件箱。</string>
     <string name="credentialManagementActivateDuckAddressPositiveButton" instruction="This is the text shown on a button. When pressed, it will reactivate their email address, meaning emails sent there will again be forwarded to their inbox">重新激活</string>
 
-    <string name="credentialManagementDuckAddressActivatedLabel" instruction="This indicates that the 'status' of their private 'Duck Address' is active">积极的</string>
+    <string name="credentialManagementDuckAddressActivatedLabel" instruction="This indicates that the 'status' of their private 'Duck Address' is active">已启用</string>
     <string name="credentialManagementDuckAddressActivatingLabel" instruction="This is text shown briefly while changing the status of their 'Duck Address', going from deactivated to active">激活…</string>
 
     <string name="credentialManagementDuckAddressDeactivatedLabel" instruction="This indicates that the 'status' of their private 'Duck Address' is deactivated">已停用</string>
@@ -103,7 +103,7 @@
 
     <string name="autofill_email_protection_choose_email_dialog_title">选择电子邮件地址</string>
     <string name="autofillTooltipUseYourAliasDescription">阻止电子邮件追踪器</string>
-    <string name="autofillTooltipGenerateAddress" instruction="'Duck Address' is the feature name, and should not be translated.">生成私有鸭子地址</string>
+    <string name="autofillTooltipGenerateAddress" instruction="'Duck Address' is the feature name, and should not be translated.">生成私有 Duck Address</string>
     <string name="autofillTooltipGenerateAddressDescription" instruction="'hide address' refers to using an alias so your real email address is not used">阻止电子邮件追踪器 &amp; 隐藏地址</string>
 
     <string name="autofillDisableAutofillPromptMessage">您可随时在“设置”中禁用此功能。</string>
@@ -115,7 +115,7 @@
     <string name="autofillEmailProtectionInContextSignUpDialogExplanation">创建一个独一无二的随机地址，该地址还能移除隐藏的跟踪器并将电子邮件转发到您的收件箱。</string>
     <string name="autofillEmailProtectionInContextSignUpDialogProtectEmailButtonText">保护我的电子邮件</string>
     <string name="autofillEmailProtectionInContextSignUpDialogDoNotShowAgainButtonText">不要再次显示</string>
-    <string name="autofillEmailProtectionInContextSignUpConfirmExitDialogTitle">如果您现在退出，您的鸭子地址将不会被保存。</string>
+    <string name="autofillEmailProtectionInContextSignUpConfirmExitDialogTitle">如果您现在退出，您的 Duck Address 将不会被保存。</string>
     <string name="autofillEmailProtectionInContextSignUpConfirmExitDialogPositiveButton">继续设置</string>
     <string name="autofillEmailProtectionInContextSignUpConfirmExitDialogNegativeButton">退出设置</string>
 
