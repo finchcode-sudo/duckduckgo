@@ -6860,6 +6860,7 @@ class BrowserTabFragment :
     override fun continueDownload(pendingFileDownload: PendingFileDownload) {
         logcat(INFO) { "Continuing to download ${pendingFileDownload.url}" }
         viewModel.download(pendingFileDownload)
+        viewModel.closeAndReturnToSourceIfBlankTab()
     }
 
     override fun cancelDownload() {
