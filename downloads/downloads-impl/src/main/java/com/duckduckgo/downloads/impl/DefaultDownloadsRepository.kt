@@ -55,6 +55,10 @@ class DefaultDownloadsRepository @Inject constructor(
         downloadsDatabase.downloadsDao().update(fileName, downloadStatus, contentLength)
     }
 
+    override suspend fun rename(oldFilePath: String, newFileName: String, newFilePath: String) {
+        downloadsDatabase.downloadsDao().rename(oldFilePath, newFileName, newFilePath)
+    }
+
     override suspend fun delete(downloadId: Long) {
         downloadsDatabase.downloadsDao().delete(downloadId)
         urlFileDownloadCallManager.remove(downloadId)

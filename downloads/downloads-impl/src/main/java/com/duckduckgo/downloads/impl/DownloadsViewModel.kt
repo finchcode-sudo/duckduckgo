@@ -35,6 +35,7 @@ import com.duckduckgo.downloads.impl.DownloadsViewModel.Command.DisplayUndoMessa
 import com.duckduckgo.downloads.impl.DownloadsViewModel.Command.OpenFile
 import com.duckduckgo.downloads.impl.DownloadsViewModel.Command.ShareFile
 import com.duckduckgo.downloads.impl.DownloadsViewModel.Command.ShareFiles
+import com.duckduckgo.downloads.impl.DownloadsViewModel.Command.ShowRenameDialog
 import com.duckduckgo.downloads.store.DownloadStatus
 import kotlinx.coroutines.channels.BufferOverflow.DROP_OLDEST
 import kotlinx.coroutines.channels.Channel
@@ -48,6 +49,7 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import java.io.File
+import java.io.IOException
 import java.time.LocalDateTime
 import javax.inject.Inject
 
@@ -57,6 +59,7 @@ class DownloadsViewModel @Inject constructor(
     private val downloadsRepository: DownloadsRepository,
     private val dispatcher: DispatcherProvider,
     private val newDownloadState: InternalNewDownloadState,
+    private val mediaScanner: MediaScanner,
 ) : ViewModel(), DownloadsItemListener {
 
     data class ViewState(
@@ -73,6 +76,7 @@ class DownloadsViewModel @Inject constructor(
         data class ShareFile(val item: DownloadItem) : Command()
         data class ShareFiles(val items: List<DownloadItem>) : Command()
         data class CancelDownload(val item: DownloadItem) : Command()
+        data class ShowRenameDialog(val item: DownloadItem) : Command()
     }
 
     private val command = Channel<Command>(1, DROP_OLDEST)
@@ -248,6 +252,49 @@ class DownloadsViewModel @Inject constructor(
 
     override fun onShareItemClicked(item: DownloadItem) {
         viewModelScope.launch { command.send(ShareFile(item)) }
+    }
+
+    override fun onRenameItemClicked(item: DownloadItem) {
+        viewModelScope.launch { command.send(ShowRenameDialog(item)) }
+    }
+
+    fun rename(item: DownloadItem, newName: String) {
+        val name = newName.trim()
+        if (name == item.fileName) return
+        viewModelScope.launch(dispatcher.io()) {
+            val newFile = renameFile(File(item.filePath), name)
+            if (newFile == null) {
+                command.send(DisplayMessage(R.string.downloadsRenameFailedMessage))
+            } else {
+                downloadsRepository.rename(item.filePath, newFile.name, newFile.absolutePath)
+                mediaScanner.scan(newFile)
+            }
+        }
+    }
+
+    /** Renames [source] without overwriting other files, appending -1, -2, ... if [newName] is taken. */
+    private fun renameFile(source: File, newName: String): File? {
+        val directory = source.parentFile ?: return null
+        if (!source.exists() || newName.isEmpty() || newName == "." || newName == ".." || '/' in newName) return null
+        return try {
+            // a change of letter case only: shared storage ignores case, so the new name looks taken by the file itself
+            if (newName.equals(source.name, ignoreCase = true)) {
+                File(directory, newName).takeIf { source.renameTo(it) }
+            } else {
+                // the empty placeholder reserves the name and is then replaced by the renamed file
+                val target = createUniqueFile(directory, newName)
+                if (source.renameTo(target)) {
+                    target
+                } else {
+                    target.delete()
+                    null
+                }
+            }
+        } catch (e: IOException) {
+            null
+        } catch (e: SecurityException) {
+            null
+        }
     }
 
     override fun onDeleteItemClicked(item: DownloadItem) {

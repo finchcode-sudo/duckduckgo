@@ -24,6 +24,8 @@ interface DownloadsItemListener {
 
     fun onShareItemClicked(item: DownloadItem)
 
+    fun onRenameItemClicked(item: DownloadItem)
+
     fun onDeleteItemClicked(item: DownloadItem)
 
     fun onItemSelectionToggled(item: DownloadItem)

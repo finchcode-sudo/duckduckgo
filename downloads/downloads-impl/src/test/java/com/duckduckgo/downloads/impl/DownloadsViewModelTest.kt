@@ -73,6 +73,7 @@ class DownloadsViewModelTest {
                 mockDownloadsRepository,
                 coroutineRule.testDispatcherProvider,
                 mockNewDownloadState,
+                mock(),
             )
         model
     }

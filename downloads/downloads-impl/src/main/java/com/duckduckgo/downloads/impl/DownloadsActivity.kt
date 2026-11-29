@@ -21,8 +21,12 @@ import android.content.ClipData
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.text.InputType
 import android.view.Menu
 import android.view.MenuItem
+import android.view.WindowManager
+import android.widget.EditText
+import android.widget.FrameLayout
 import androidx.annotation.StringRes
 import androidx.core.view.isVisible
 import androidx.lifecycle.Lifecycle.State.STARTED
@@ -53,9 +57,11 @@ import com.duckduckgo.downloads.impl.DownloadsViewModel.Command.DisplayUndoMessa
 import com.duckduckgo.downloads.impl.DownloadsViewModel.Command.OpenFile
 import com.duckduckgo.downloads.impl.DownloadsViewModel.Command.ShareFile
 import com.duckduckgo.downloads.impl.DownloadsViewModel.Command.ShareFiles
+import com.duckduckgo.downloads.impl.DownloadsViewModel.Command.ShowRenameDialog
 import com.duckduckgo.downloads.impl.DownloadsViewModel.ViewState
 import com.duckduckgo.downloads.impl.databinding.ActivityDownloadsBinding
 import com.duckduckgo.navigation.api.GlobalActivityStarter
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.snackbar.BaseTransientBottomBar
 import com.google.android.material.snackbar.Snackbar
 import kotlinx.coroutines.flow.collectLatest
@@ -179,6 +185,7 @@ class DownloadsActivity : DuckDuckGoActivity() {
             is DisplayMessage -> showSnackbar(command.messageId, command.arg)
             is DisplayUndoMessage -> showUndo(command)
             is CancelDownload -> cancelDownload(command)
+            is ShowRenameDialog -> showRenameDialog(command.item)
         }
     }
 
@@ -202,6 +209,30 @@ class DownloadsActivity : DuckDuckGoActivity() {
         if (!result) {
             showSnackbar(R.string.downloadsCannotOpenFileErrorMessage)
         }
+    }
+
+    private fun showRenameDialog(item: DownloadItem) {
+        val input = EditText(this).apply {
+            inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
+            setText(item.fileName)
+        }
+        val padding = (DIALOG_PADDING_DP * resources.displayMetrics.density).toInt()
+        val container = FrameLayout(this).apply {
+            setPadding(padding, 0, padding, 0)
+            addView(input)
+        }
+        val dialog = MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.downloadsRenameDialogTitle)
+            .setView(container)
+            .setPositiveButton(android.R.string.ok) { _, _ -> viewModel.rename(item, input.text.toString()) }
+            .setNegativeButton(android.R.string.cancel, null)
+            .create()
+        dialog.window?.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE)
+        dialog.show()
+        // select the name without the extension
+        input.requestFocus()
+        val extensionStart = item.fileName.lastIndexOf('.').takeIf { it > 0 } ?: item.fileName.length
+        input.setSelection(0, minOf(extensionStart, input.length()))
     }
 
     private fun showShare(command: ShareFile) {
@@ -346,6 +377,8 @@ class DownloadsActivity : DuckDuckGoActivity() {
     }
 
     companion object {
+        private const val DIALOG_PADDING_DP = 20
+
         fun intent(context: Context): Intent = Intent(context, DownloadsActivity::class.java)
     }
 }

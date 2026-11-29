@@ -187,16 +187,19 @@ class DownloadsAdapter @Inject constructor(
             )
             val view = popupMenu.contentView
             val shareItemView = view.findViewById<View>(R.id.share)
+            val renameItemView = view.findViewById<View>(R.id.rename)
             val deleteItemView = view.findViewById<View>(R.id.delete)
             val cancelItemView = view.findViewById<View>(R.id.cancel)
 
             val downloadFinished = item.downloadItem.downloadStatus == FINISHED
             shareItemView.show().takeIf { downloadFinished } ?: shareItemView.gone()
+            renameItemView.show().takeIf { downloadFinished } ?: renameItemView.gone()
             deleteItemView.show().takeIf { downloadFinished } ?: deleteItemView.gone()
             cancelItemView.show().takeIf { !downloadFinished } ?: cancelItemView.gone()
 
             popupMenu.apply {
                 onMenuItemClicked(shareItemView) { listener.onShareItemClicked(item.downloadItem) }
+                onMenuItemClicked(renameItemView) { listener.onRenameItemClicked(item.downloadItem) }
                 onMenuItemClicked(deleteItemView) { listener.onDeleteItemClicked(item.downloadItem) }
                 onMenuItemClicked(cancelItemView) { listener.onCancelItemClicked(item.downloadItem) }
             }

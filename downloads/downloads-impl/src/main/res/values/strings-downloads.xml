@@ -54,4 +54,7 @@
     <string name="downloadsSelectAll">Select all</string>
     <string name="downloadsSelectedCount" instruction="Placeholder is the number of selected files">%1$d selected</string>
     <string name="downloadsSelectedFilesDeletedMessage">Selected files deleted</string>
+    <string name="downloadsItemMenuRename">Rename</string>
+    <string name="downloadsRenameDialogTitle">Rename file</string>
+    <string name="downloadsRenameFailedMessage">Couldn\'t rename the file</string>
 </resources>

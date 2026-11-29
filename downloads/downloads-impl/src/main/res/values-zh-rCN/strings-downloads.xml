@@ -33,4 +33,7 @@
     <string name="downloadsSelectAll">全选</string>
     <string name="downloadsSelectedCount">已选择 %1$d 项</string>
     <string name="downloadsSelectedFilesDeletedMessage">已删除所选文件</string>
+    <string name="downloadsItemMenuRename">重命名</string>
+    <string name="downloadsRenameDialogTitle">重命名文件</string>
+    <string name="downloadsRenameFailedMessage">重命名失败</string>
 </resources>

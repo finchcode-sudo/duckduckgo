@@ -40,6 +40,9 @@ interface DownloadsDao {
     )
     suspend fun update(fileName: String, downloadStatus: Int, contentLength: Long)
 
+    @Query("update downloads set fileName = :newFileName, filePath = :newFilePath where filePath = :oldFilePath")
+    suspend fun rename(oldFilePath: String, newFileName: String, newFilePath: String)
+
     @Query("delete from downloads where downloadId = :downloadId")
     suspend fun delete(downloadId: Long)
 

@@ -29,6 +29,12 @@
             app:primaryText="@string/downloadsItemMenuShare" />
 
     <com.duckduckgo.common.ui.view.PopupMenuItemView
+            android:id="@+id/rename"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:primaryText="@string/downloadsItemMenuRename" />
+
+    <com.duckduckgo.common.ui.view.PopupMenuItemView
             android:id="@+id/delete"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
