@@ -73,4 +73,5 @@
     <string name="syncAfterDeviceTransferDaxDialogDescription"><![CDATA[想让数据在你的其他设备间保持同步吗？<br/><br/>同步与备份会以端到端加密同步书签、自动填充数据和 Duck.ai 聊天。]]></string>
     <string name="syncAfterDeviceTransferDaxDialogPrimaryCta">开启同步与备份</string>
     <string name="omnibarCopyLink">复制链接</string>
+    <string name="privateSearchOtherEngineDescription">当前使用 %1$s 搜索，搜索内容会发送给 %1$s，并受其隐私政策约束。</string>
 </resources>

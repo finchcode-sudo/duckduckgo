@@ -75,6 +75,7 @@
     <string name="copyUrl">Copy Link Address</string>
     <string name="urlCopiedToClipboard">URL copied to clipboard</string>
     <string name="omnibarCopyLink">Copy link</string>
+    <string name="privateSearchOtherEngineDescription">Your search engine is %1$s. Your searches are sent to %1$s and handled under its privacy policy.</string>
 
     <!-- Find in page -->
     <string name="nextSearchTermDescription">Find next</string>

@@ -24,12 +24,15 @@ import androidx.lifecycle.flowWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import com.duckduckgo.app.browser.R
 import com.duckduckgo.app.browser.databinding.ActivityPrivateSearchBinding
+import com.duckduckgo.app.browser.omnibar.SearchEngine
+import com.duckduckgo.app.browser.omnibar.SearchEnginePreference
 import com.duckduckgo.app.privatesearch.PrivateSearchViewModel.Command
 import com.duckduckgo.browser.api.ui.BrowserScreens.PrivateSearchScreenNoParams
 import com.duckduckgo.browser.api.ui.BrowserScreens.WebViewActivityWithParams
 import com.duckduckgo.codegen.annotations.ContributeToActivityStarter
 import com.duckduckgo.codegen.annotations.InjectWith
 import com.duckduckgo.common.ui.DuckDuckGoActivity
+import com.duckduckgo.common.ui.view.StatusIndicatorView
 import com.duckduckgo.common.ui.viewbinding.viewBinding
 import com.duckduckgo.common.utils.edgetoedge.EdgeToEdgeHandler
 import com.duckduckgo.di.scopes.ActivityScope
@@ -51,6 +54,9 @@ class PrivateSearchActivity : DuckDuckGoActivity() {
 
     @Inject
     lateinit var edgeToEdgeHandler: EdgeToEdgeHandler
+
+    @Inject
+    lateinit var searchEnginePreference: SearchEnginePreference
 
     private val viewModel: PrivateSearchViewModel by bindViewModel()
     private val binding: ActivityPrivateSearchBinding by viewBinding()
@@ -77,6 +83,14 @@ class PrivateSearchActivity : DuckDuckGoActivity() {
 
         configureUiEventHandlers()
         observeViewModel()
+        renderSearchEngineStatus()
+    }
+
+    private fun renderSearchEngineStatus() {
+        val searchEngine = searchEnginePreference.searchEngine
+        if (searchEngine == SearchEngine.DUCKDUCKGO) return
+        binding.statusIndicator.setStatus(StatusIndicatorView.Status.OFF)
+        binding.privateSearchDescription.text = getString(R.string.privateSearchOtherEngineDescription, searchEngine.displayName)
     }
 
     private fun configureEdgeToEdgeInsets() {

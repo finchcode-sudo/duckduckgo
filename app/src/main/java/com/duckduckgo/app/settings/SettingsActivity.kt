@@ -35,6 +35,8 @@ import com.duckduckgo.app.browser.BrowserActivity
 import com.duckduckgo.app.browser.R
 import com.duckduckgo.app.browser.databinding.ActivitySettingsNewBinding
 import com.duckduckgo.app.browser.mode.InAppNavigation
+import com.duckduckgo.app.browser.omnibar.SearchEngine
+import com.duckduckgo.app.browser.omnibar.SearchEnginePreference
 import com.duckduckgo.app.email.ui.EmailProtectionUnsupportedScreenNoParams
 import com.duckduckgo.app.firebutton.DataClearingSettingsScreenNoParams
 import com.duckduckgo.app.generalsettings.GeneralSettingsScreenNoParams
@@ -127,6 +129,9 @@ class SettingsActivity : DuckDuckGoActivity() {
 
     @Inject
     lateinit var edgeToEdgeHandler: EdgeToEdgeHandler
+
+    @Inject
+    lateinit var searchEnginePreference: SearchEnginePreference
 
     @Inject
     lateinit var internalFeaturePlugins: PluginPoint<InternalFeaturePlugin>
@@ -257,6 +262,8 @@ class SettingsActivity : DuckDuckGoActivity() {
     override fun onResume() {
         super.onResume()
         viewModel.refreshWidgetsInstalledState()
+        // Private Search only applies while queries go to DuckDuckGo. The engine can change in General settings.
+        viewsPrivacy.privateSearchSetting.setStatus(searchEnginePreference.searchEngine == SearchEngine.DUCKDUCKGO)
     }
 
     private fun configureUiEventHandlers() {
