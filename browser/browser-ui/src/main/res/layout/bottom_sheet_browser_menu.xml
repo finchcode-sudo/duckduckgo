@@ -169,20 +169,21 @@
                 app:primaryText="@string/browserMenuAddBookmark" />
 
             <com.duckduckgo.common.ui.view.MenuItemView
-                android:id="@+id/sharePageMenuItem"
+                android:id="@+id/bookmarksMenuItem"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:iconDrawable="@drawable/ic_share_android_24"
+                android:contentDescription="@string/browserMenuBookmarks"
+                app:iconDrawable="@drawable/ic_bookmarks_24"
                 app:menuSize="medium"
-                app:primaryText="@string/browserMenuShare" />
+                app:primaryText="@string/browserMenuBookmarks" />
 
             <com.duckduckgo.common.ui.view.MenuItemView
-                android:id="@+id/addToHomeMenuItem"
+                android:id="@+id/downloadsMenuItem"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:iconDrawable="@drawable/ic_add_to_home_24"
+                app:iconDrawable="@drawable/ic_downloads_24"
                 app:menuSize="medium"
-                app:primaryText="@string/browserMenuAddToHome" />
+                app:primaryText="@string/browserMenuDownloads" />
 
             <com.duckduckgo.common.ui.view.MenuItemView
                 android:id="@+id/findInPageMenuItem"
@@ -228,13 +229,12 @@
                 app:fullWidth="false" />
 
             <com.duckduckgo.common.ui.view.MenuItemView
-                android:id="@+id/bookmarksMenuItem"
+                android:id="@+id/sharePageMenuItem"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:contentDescription="@string/browserMenuBookmarks"
-                app:iconDrawable="@drawable/ic_bookmarks_24"
+                app:iconDrawable="@drawable/ic_share_android_24"
                 app:menuSize="medium"
-                app:primaryText="@string/browserMenuBookmarks" />
+                app:primaryText="@string/browserMenuShare" />
 
             <com.duckduckgo.common.ui.view.MenuItemView
                 android:id="@+id/autofillMenuItem"
@@ -245,12 +245,12 @@
                 app:primaryText="@string/browserMenuAutofill" />
 
             <com.duckduckgo.common.ui.view.MenuItemView
-                android:id="@+id/downloadsMenuItem"
+                android:id="@+id/addToHomeMenuItem"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:iconDrawable="@drawable/ic_downloads_24"
+                app:iconDrawable="@drawable/ic_add_to_home_24"
                 app:menuSize="medium"
-                app:primaryText="@string/browserMenuDownloads" />
+                app:primaryText="@string/browserMenuAddToHome" />
 
             <com.duckduckgo.common.ui.view.divider.HorizontalDivider
                 android:id="@+id/privacyToolsSectionDivider"
