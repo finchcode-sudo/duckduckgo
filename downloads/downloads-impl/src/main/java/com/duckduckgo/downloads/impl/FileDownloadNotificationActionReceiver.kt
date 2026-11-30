@@ -20,7 +20,6 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
-import android.os.Environment
 import androidx.core.app.NotificationManagerCompat
 import androidx.lifecycle.LifecycleOwner
 import com.duckduckgo.app.di.AppCoroutineScope
@@ -30,6 +29,7 @@ import com.duckduckgo.browsermode.api.BrowserMode
 import com.duckduckgo.common.utils.DispatcherProvider
 import com.duckduckgo.common.utils.extensions.registerNotExportedReceiver
 import com.duckduckgo.di.scopes.AppScope
+import com.duckduckgo.downloads.api.DownloadPreferences
 import com.duckduckgo.downloads.api.*
 import com.duckduckgo.downloads.api.FileDownloader.PendingFileDownload
 import com.duckduckgo.downloads.impl.pixels.DownloadsPixelName.DOWNLOAD_REQUEST_CANCELLED_BY_USER
@@ -101,7 +101,7 @@ class FileDownloadNotificationActionReceiver @Inject constructor(
                 failedDownloadRetryUrlStore.removeRetryUrl(downloadId)
                 val pendingDownload = PendingFileDownload(
                     url = url,
-                    subfolder = Environment.DIRECTORY_DOWNLOADS,
+                    subfolder = DownloadPreferences.subfolder(context),
                     // an app-level action with no live browsing session uses the Regular mode jar
                     browserMode = BrowserMode.REGULAR,
                 )

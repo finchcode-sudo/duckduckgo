@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="downloadSettingsTitle">下载</string>
+    <string name="downloadSettingsFolder">文件存储目录</string>
+    <string name="downloadSettingsSkipConfirmation">下载文件时不再询问</string>
+    <string name="downloadSettingsSkipConfirmationHint">开启后，网站可以不经确认就将文件下载到你的设备。</string>
+    <string name="downloadSettingsFolderMessage">只能使用 Download 或它的子文件夹。留空则使用 Download。</string>
+    <string name="downloadSettingsFolderHint">子文件夹名称，例如 DuckDuckGo</string>
+</resources>

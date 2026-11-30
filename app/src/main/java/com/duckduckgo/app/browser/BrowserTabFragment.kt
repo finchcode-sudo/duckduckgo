@@ -337,6 +337,7 @@ import com.duckduckgo.common.utils.plugins.PluginPoint
 import com.duckduckgo.dataclearing.api.fire.FireDialogProvider
 import com.duckduckgo.dataclearing.api.fire.FireDialogProvider.FireDialogOrigin
 import com.duckduckgo.di.scopes.FragmentScope
+import com.duckduckgo.downloads.api.DownloadPreferences
 import com.duckduckgo.downloads.api.DOWNLOAD_SNACKBAR_DELAY
 import com.duckduckgo.downloads.api.DOWNLOAD_SNACKBAR_LENGTH
 import com.duckduckgo.downloads.api.DownloadCommand
@@ -5466,7 +5467,7 @@ class BrowserTabFragment :
                 url = url,
                 contentDisposition = contentDisposition,
                 mimeType = mimeType,
-                subfolder = Environment.DIRECTORY_DOWNLOADS,
+                subfolder = DownloadPreferences.subfolder(requireContext()),
                 browserMode = browserMode,
             )
 
@@ -5484,7 +5485,7 @@ class BrowserTabFragment :
         pendingFileDownload =
             PendingFileDownload(
                 url = url,
-                subfolder = Environment.DIRECTORY_DOWNLOADS,
+                subfolder = DownloadPreferences.subfolder(requireContext()),
                 browserMode = browserMode,
             )
 
@@ -5501,7 +5502,7 @@ class BrowserTabFragment :
 
         pendingFileDownload = null
 
-        if (requestUserConfirmation) {
+        if (requestUserConfirmation && !DownloadPreferences.skipConfirmation(requireContext())) {
             requestDownloadConfirmation(pendingDownload)
         } else {
             continueDownload(pendingDownload)

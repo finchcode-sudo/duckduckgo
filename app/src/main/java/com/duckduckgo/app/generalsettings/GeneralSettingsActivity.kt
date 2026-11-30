@@ -17,9 +17,12 @@
 package com.duckduckgo.app.generalsettings
 
 import android.os.Bundle
+import android.os.Environment
 import android.view.View
 import android.view.View.OnClickListener
 import android.widget.CompoundButton
+import android.widget.EditText
+import android.widget.FrameLayout
 import androidx.core.view.isVisible
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.flowWithLifecycle
@@ -49,7 +52,9 @@ import com.duckduckgo.common.ui.view.setEnabledOpacity
 import com.duckduckgo.common.ui.viewbinding.viewBinding
 import com.duckduckgo.common.utils.edgetoedge.EdgeToEdgeHandler
 import com.duckduckgo.di.scopes.ActivityScope
+import com.duckduckgo.downloads.api.DownloadPreferences
 import com.duckduckgo.navigation.api.GlobalActivityStarter
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import javax.inject.Inject
@@ -148,7 +153,46 @@ class GeneralSettingsActivity : DuckDuckGoActivity() {
     private fun configureUiEventHandlers() {
         binding.searchEngineSetting.setClickListener { showSearchEngineDialog() }
         renderSearchEngine()
+        configureDownloadSettings()
         binding.showOnAppLaunchButton.setOnClickListener(showOnAppLaunchClickListener)
+    }
+
+    private fun configureDownloadSettings() {
+        binding.downloadFolderSetting.setClickListener { showDownloadFolderDialog() }
+        renderDownloadFolder()
+        binding.downloadSkipConfirmationToggle.quietlySetIsChecked(
+            newCheckedState = DownloadPreferences.skipConfirmation(this),
+        ) { _, isChecked ->
+            DownloadPreferences.setSkipConfirmation(this, isChecked)
+        }
+    }
+
+    private fun renderDownloadFolder() {
+        val directory = Environment.getExternalStoragePublicDirectory(DownloadPreferences.subfolder(this))
+        binding.downloadFolderSetting.setSecondaryText(directory.absolutePath)
+    }
+
+    private fun showDownloadFolderDialog() {
+        val input = EditText(this).apply {
+            setSingleLine()
+            setHint(R.string.downloadSettingsFolderHint)
+            setText(DownloadPreferences.folder(this@GeneralSettingsActivity))
+        }
+        val horizontalPadding = resources.getDimensionPixelSize(com.duckduckgo.mobile.android.R.dimen.keyline_5)
+        val container = FrameLayout(this).apply {
+            setPadding(horizontalPadding, 0, horizontalPadding, 0)
+            addView(input)
+        }
+        MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.downloadSettingsFolder)
+            .setMessage(R.string.downloadSettingsFolderMessage)
+            .setView(container)
+            .setPositiveButton(com.duckduckgo.mobile.android.R.string.dialogSave) { _, _ ->
+                DownloadPreferences.setFolder(this, input.text.toString())
+                renderDownloadFolder()
+            }
+            .setNegativeButton(R.string.cancel, null)
+            .show()
     }
 
     private fun configureEdgeToEdgeInsets() {

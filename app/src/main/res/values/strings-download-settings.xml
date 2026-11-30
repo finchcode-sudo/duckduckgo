@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="downloadSettingsTitle">Downloads</string>
+    <string name="downloadSettingsFolder">Download location</string>
+    <string name="downloadSettingsSkipConfirmation">Download without asking</string>
+    <string name="downloadSettingsSkipConfirmationHint">When on, websites can download files to your device without asking you first.</string>
+    <string name="downloadSettingsFolderMessage">Only Download or a folder inside it can be used. Leave empty to use Download.</string>
+    <string name="downloadSettingsFolderHint">Folder name, e.g. DuckDuckGo</string>
+</resources>

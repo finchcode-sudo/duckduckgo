@@ -25,6 +25,7 @@ import android.provider.MediaStore
 import androidx.annotation.RequiresApi
 import com.duckduckgo.common.utils.DispatcherProvider
 import com.duckduckgo.di.scopes.AppScope
+import com.duckduckgo.downloads.api.DownloadPreferences
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.withContext
@@ -86,7 +87,7 @@ class RealCachedFileDownloader @Inject constructor(
         val values = ContentValues().apply {
             put(MediaStore.Downloads.DISPLAY_NAME, uniqueName)
             put(MediaStore.Downloads.MIME_TYPE, mimeType)
-            put(MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS)
+            put(MediaStore.Downloads.RELATIVE_PATH, DownloadPreferences.subfolder(context))
             put(MediaStore.Downloads.IS_PENDING, 1)
         }
         val targetUri = resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values) ?: return null
@@ -102,7 +103,7 @@ class RealCachedFileDownloader @Inject constructor(
     }
 
     private fun saveDirectly(cachedFileUri: Uri, fileName: String): String? {
-        val downloadsDir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)
+        val downloadsDir = Environment.getExternalStoragePublicDirectory(DownloadPreferences.subfolder(context))
         if (!downloadsDir.exists()) downloadsDir.mkdirs()
         val uniqueName = resolveUniqueName(fileName) { File(downloadsDir, it).exists() }
         val targetFile = File(downloadsDir, uniqueName)
