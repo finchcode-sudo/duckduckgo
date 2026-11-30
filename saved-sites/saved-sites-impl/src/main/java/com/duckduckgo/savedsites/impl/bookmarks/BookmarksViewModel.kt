@@ -260,11 +260,11 @@ class BookmarksViewModel @Inject constructor(
 
     fun fetchBookmarksAndFolders(parentId: String) {
         viewModelScope.launch(dispatcherProvider.io()) {
-            if (faviconsFetchingPrompt.shouldShow()) {
+            launch { if (faviconsFetchingPrompt.shouldShow()) {
                 withContext(dispatcherProvider.main()) {
                     command.value = ShowFaviconsPrompt
                 }
-            }
+            } }
 
             savedSitesRepository.getSavedSites(parentId)
                 .combine(hiddenIds) { savedSites, hiddenIds ->
