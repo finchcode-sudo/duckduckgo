@@ -29,6 +29,7 @@ import android.content.pm.ActivityInfo
 import android.content.pm.PackageManager
 import android.content.pm.ResolveInfo
 import android.content.res.Configuration
+import android.graphics.Bitmap
 import android.graphics.Rect
 import android.graphics.drawable.ColorDrawable
 import android.graphics.drawable.LayerDrawable
@@ -410,6 +411,7 @@ import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.flow.onEach
+import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
@@ -881,6 +883,7 @@ class BrowserTabFragment :
     }
 
     private var webView: DuckDuckGoWebView? = null
+    private var longScreenshotJob: Job? = null
     private var isWebViewGestureInProgress = false
     private var lastTouchX: Float = 0f
     private var lastTouchY: Float = 0f
@@ -1894,6 +1897,9 @@ class BrowserTabFragment :
             }
             onMenuItemClicked(saveAsPdfMenuItem) {
                 saveAsPdf()
+            }
+            onMenuItemClicked(longScreenshotMenuItem) {
+                takeLongScreenshot()
             }
             onMenuItemClicked(autofillMenuItem) {
                 pixel.fire(AppPixelName.MENU_ACTION_AUTOFILL_PRESSED)
@@ -5741,6 +5747,8 @@ class BrowserTabFragment :
         private const val PERMISSION_REQUEST_WRITE_EXTERNAL_STORAGE = 200
         private const val PDF_DPI = 600
         private const val PDF_MAX_NAME_LENGTH = 60
+        private const val LONG_SCREENSHOT_START_DELAY_MS = 400L
+        private const val LONG_SCREENSHOT_QUALITY = 92
 
         private const val URL_BUNDLE_KEY = "url"
 
@@ -6814,6 +6822,44 @@ class BrowserTabFragment :
             cacheFile.delete()
             viewModel.onFinishPrint()
             viewModel.onPrintSelected()
+        }
+    }
+
+    /** Captures the whole page as one image and saves it with the other downloads. */
+    private fun takeLongScreenshot() {
+        if (longScreenshotJob?.isActive == true) return
+        val currentWebView = webView ?: return
+        val appContext = requireContext().applicationContext
+        val fileName = pdfFileNameFor(currentWebView.title).removeSuffix(".pdf") + ".jpg"
+        val cacheFile = File(appContext.cacheDir, "long-screenshot-${System.currentTimeMillis()}.jpg")
+
+        longScreenshotJob = viewLifecycleOwner.lifecycleScope.launch(dispatchers.main()) {
+            Toast.makeText(appContext, R.string.longScreenshotStarted, Toast.LENGTH_SHORT).show()
+            try {
+                // gives the menu time to close
+                delay(LONG_SCREENSHOT_START_DELAY_MS)
+                val result = LongScreenshot.capture(currentWebView)
+                val saved = withContext(dispatchers.io()) {
+                    try {
+                        cacheFile.outputStream().use { result.bitmap.compress(Bitmap.CompressFormat.JPEG, LONG_SCREENSHOT_QUALITY, it) }
+                    } finally {
+                        result.bitmap.recycle()
+                    }
+                }
+                check(saved) { "Image could not be encoded" }
+                if (result.truncated) {
+                    Toast.makeText(appContext, R.string.longScreenshotTruncated, Toast.LENGTH_LONG).show()
+                }
+                viewModel.onLongScreenshotTaken(Uri.fromFile(cacheFile), fileName)
+            } catch (e: CancellationException) {
+                cacheFile.delete()
+                throw e
+            } catch (e: Throwable) {
+                // includes OutOfMemoryError on very large pages
+                logcat(WARN) { "Long screenshot failed: ${e.asLog()}" }
+                cacheFile.delete()
+                Toast.makeText(appContext, R.string.longScreenshotFailed, Toast.LENGTH_LONG).show()
+            }
         }
     }
 

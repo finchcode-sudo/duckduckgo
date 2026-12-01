@@ -111,6 +111,9 @@ class DuckDuckGoWebView :
         isNestedScrollingEnabled = true
     }
 
+    /** Full height of the page in view pixels. */
+    fun contentScrollRange(): Int = computeVerticalScrollRange()
+
     override fun startActionMode(callback: ActionMode.Callback?): ActionMode? =
         super.startActionMode(decorate(callback))
 

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="longScreenshotStarted">正在截长图，请不要触摸页面…</string>
+    <string name="longScreenshotTruncated">页面太长，只截取了前面的部分。</string>
+    <string name="longScreenshotFailed">截长图失败。</string>
+</resources>

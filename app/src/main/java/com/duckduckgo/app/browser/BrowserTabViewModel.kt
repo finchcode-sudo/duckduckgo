@@ -4732,10 +4732,19 @@ class BrowserTabViewModel @Inject constructor(
         savePdfToDownloads(cachedUri, fileName, deleteCachedFile = true)
     }
 
+    /** Saves a screenshot of the whole page, then removes the temporary file. */
+    fun onLongScreenshotTaken(
+        cachedUri: Uri,
+        fileName: String,
+    ) {
+        savePdfToDownloads(cachedUri, fileName, deleteCachedFile = true, mimeType = "image/jpeg")
+    }
+
     private fun savePdfToDownloads(
         cachedUri: Uri,
         fileName: String,
         deleteCachedFile: Boolean = false,
+        mimeType: String = "application/pdf",
     ) {
         viewModelScope.launch(dispatchers.io()) {
             pdfDownloadCommandFlow.emit(
@@ -4744,7 +4753,7 @@ class BrowserTabViewModel @Inject constructor(
                     fileName = fileName,
                 ),
             )
-            val savedFilePath = cachedFileDownloader.saveToDownloads(cachedUri, fileName, "application/pdf")
+            val savedFilePath = cachedFileDownloader.saveToDownloads(cachedUri, fileName, mimeType)
             if (savedFilePath != null) {
                 val savedFileName = File(savedFilePath).name
                 val contentLength = cachedUri.path?.let { File(it) }?.takeIf { it.exists() }?.length() ?: 0L
@@ -4764,7 +4773,7 @@ class BrowserTabViewModel @Inject constructor(
                         messageId = com.duckduckgo.downloads.impl.R.string.downloadsDownloadFinishedMessage,
                         fileName = savedFileName,
                         filePath = savedFilePath,
-                        mimeType = "application/pdf",
+                        mimeType = mimeType,
                     ),
                 )
             } else {

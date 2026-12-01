@@ -34,6 +34,7 @@
     <string name="browserMenuPrint">Print Page</string>
     <string name="browserMenuPrintSite">Print</string>
     <string name="browserMenuSaveAsPdf">Save as PDF</string>
+    <string name="browserMenuLongScreenshot">Full Page Screenshot</string>
     <string name="browserMenuOpenAppLink">Open in App</string>
     <string name="browserMenuAddToHome">Add to Home Screen</string>
     <string name="browserMenuDownloadPdf">Download PDF</string>

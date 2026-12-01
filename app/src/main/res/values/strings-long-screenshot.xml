@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="longScreenshotStarted">Taking screenshot, please don’t touch the page…</string>
+    <string name="longScreenshotTruncated">The page is too long. Only the top part was captured.</string>
+    <string name="longScreenshotFailed">Couldn’t take the screenshot.</string>
+</resources>

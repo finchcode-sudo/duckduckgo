@@ -8,4 +8,5 @@
     <string name="chatMenuPopupChat">聊天</string>
     <string name="chatMenuPopupImage">图片</string>
     <string name="browserMenuSaveAsPdf">另存为 PDF</string>
+    <string name="browserMenuLongScreenshot">截长图</string>
 </resources>

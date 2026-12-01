@@ -131,6 +131,9 @@ class BrowserMenuBottomSheet(
     val saveAsPdfMenuItem: MenuItemView
         get() = binding.saveAsPdfMenuItem
 
+    val longScreenshotMenuItem: MenuItemView
+        get() = binding.longScreenshotMenuItem
+
     val downloadPdfMenuItem: MenuItemView
         get() = binding.downloadPdfMenuItem
 
@@ -292,6 +295,7 @@ class BrowserMenuBottomSheet(
         defaultBrowserMenuItem.isVisible = viewState.showSelectDefaultBrowserMenuItem
         printPageMenuItem.isVisible = viewState.canPrintPage
         saveAsPdfMenuItem.isVisible = viewState.canPrintPage && !viewState.showDownloadPdfMenuItem
+        longScreenshotMenuItem.isVisible = viewState.canPrintPage && !viewState.showDownloadPdfMenuItem
         downloadPdfMenuItem.isVisible = viewState.showDownloadPdfMenuItem
         sharePageMenuItem.isVisible = viewState.canSharePage
         openInAppMenuItem.isVisible = viewState.hasPreviousAppLink
@@ -411,6 +415,7 @@ class BrowserMenuBottomSheet(
         refreshMenuItem.isVisible = false
         printPageMenuItem.isVisible = true
         saveAsPdfMenuItem.isVisible = true
+        longScreenshotMenuItem.isVisible = true
         sharePageMenuItem.isVisible = viewState.canSharePage
         findInPageMenuItem.isVisible = viewState.canFindInPage
         openInDdgBrowserMenuItem.isVisible = true
@@ -464,6 +469,7 @@ class BrowserMenuBottomSheet(
         brokenSiteMenuItem.isVisible = false
         printPageMenuItem.isVisible = viewState.canPrintPage
         saveAsPdfMenuItem.isVisible = false
+        longScreenshotMenuItem.isVisible = false
         autofillMenuItem.isVisible = viewState.showAutofill
         downloadsMenuItem.isVisible = true
         downloadsMenuItem.showDotIndicator = viewState.showDownloadDot
