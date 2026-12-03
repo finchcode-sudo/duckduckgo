@@ -39,54 +39,74 @@ object LongScreenshot {
         val truncated: Boolean,
     )
 
-    /** Must be called on the main thread. The scroll position and page styles are restored afterwards. */
+    /**
+     * Must be called on the main thread. The page is scrolled in both directions, one screen at a time.
+     * The scroll position and page styles are restored afterwards.
+     */
     suspend fun capture(webView: DuckDuckGoWebView): Result {
-        val width = webView.width
-        val screenHeight = webView.height
-        check(width > 0 && screenHeight > 0) { "WebView is not laid out" }
-
-        val pageHeight = maxOf(webView.contentScrollRange(), screenHeight)
-        val height = minOf(pageHeight, maxOf(MAX_PIXELS / width, screenHeight))
-        val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.RGB_565)
-        bitmap.eraseColor(Color.WHITE)
-        val canvas = Canvas(bitmap)
+        val viewWidth = webView.width
+        val viewHeight = webView.height
+        check(viewWidth > 0 && viewHeight > 0) { "WebView is not laid out" }
 
         val originalX = webView.scrollX
         val originalY = webView.scrollY
         val scrollBarEnabled = webView.isVerticalScrollBarEnabled
         webView.isVerticalScrollBarEnabled = false
+        webView.isHorizontalScrollBarEnabled = false
+        var bitmap: Bitmap? = null
         try {
-            var capturedHeight = 0
-            var screen = 0
-            while (capturedHeight < height) {
-                webView.scrollTo(originalX, minOf(capturedHeight, pageHeight - screenHeight))
-                // fixed and sticky elements would otherwise show up again on every screen
-                if (height > screenHeight) {
-                    if (screen == 0) webView.runScript(HIDE_BOTTOM_BARS) else if (screen == 1) webView.runScript(HIDE_FIXED_ELEMENTS)
+            // areas of the page that scroll on their own are widened so that all of their content is visible
+            webView.runScript(EXPAND_SCROLLING_AREAS)
+            delay(RENDER_DELAY_MS)
+
+            val pageWidth = maxOf(webView.contentHorizontalRange(), viewWidth)
+            val pageHeight = maxOf(webView.contentScrollRange(), viewHeight)
+            val width = minOf(pageWidth, MAX_PIXELS / viewHeight)
+            val height = minOf(pageHeight, maxOf(MAX_PIXELS / width, viewHeight))
+            val result = Bitmap.createBitmap(width, height, Bitmap.Config.RGB_565)
+            bitmap = result
+            result.eraseColor(Color.WHITE)
+            val canvas = Canvas(result)
+
+            var top = 0
+            var row = 0
+            while (top < height) {
+                var left = 0
+                val targetY = minOf(top, pageHeight - viewHeight).coerceAtLeast(0)
+                while (left < width) {
+                    val targetX = minOf(left, pageWidth - viewWidth).coerceAtLeast(0)
+                    webView.scrollTo(targetX, targetY)
+                    // fixed and sticky elements would otherwise show up again on every screen
+                    if (row == 0 && left == 0 && height > viewHeight) webView.runScript(HIDE_BOTTOM_BARS)
+                    if (row == 1 && left == 0) webView.runScript(HIDE_FIXED_ELEMENTS)
+                    delay(RENDER_DELAY_MS)
+
+                    val right = minOf(webView.scrollX + viewWidth, width)
+                    val bottom = minOf(webView.scrollY + viewHeight, height)
+                    canvas.save()
+                    canvas.clipRect(left, top, right, bottom)
+                    // the WebView draws its content using page coordinates
+                    webView.draw(canvas)
+                    canvas.restore()
+                    if (right <= left) break
+                    left = right
                 }
-                delay(RENDER_DELAY_MS)
-
-                val bottom = minOf(webView.scrollY + screenHeight, height)
-                if (bottom <= capturedHeight) break
-                canvas.save()
-                canvas.clipRect(0, capturedHeight, width, bottom)
-                // the WebView draws using page coordinates, so each screen lands at its own position
-                canvas.translate(-webView.scrollX.toFloat(), 0f)
-                webView.draw(canvas)
-                canvas.restore()
-
-                capturedHeight = bottom
-                screen++
+                val rowBottom = minOf(webView.scrollY + viewHeight, height)
+                if (rowBottom <= top) break
+                top = rowBottom
+                row++
             }
+            bitmap = null
+            return Result(result, truncated = pageHeight > height || pageWidth > width)
         } catch (e: Throwable) {
-            bitmap.recycle()
+            bitmap?.recycle()
             throw e
         } finally {
             webView.evaluateJavascript(RESTORE_ELEMENTS, null)
             webView.scrollTo(originalX, originalY)
             webView.isVerticalScrollBarEnabled = scrollBarEnabled
+            webView.isHorizontalScrollBarEnabled = true
         }
-        return Result(bitmap, truncated = pageHeight > height)
     }
 
     private suspend fun WebView.runScript(script: String) {
@@ -112,6 +132,17 @@ object LongScreenshot {
             }
         })();
     """.trimIndent()
+
+    private val EXPAND_SCROLLING_AREAS = elementsScript(
+        """
+        var style = getComputedStyle(element);
+        if ((style.overflowX === 'auto' || style.overflowX === 'scroll') && element.scrollWidth > element.clientWidth + 1) {
+            change('overflow-x', 'visible');
+            change('width', element.scrollWidth + 'px');
+            change('max-width', 'none');
+        }
+        """,
+    )
 
     private val HIDE_BOTTOM_BARS = elementsScript(
         """

@@ -114,6 +114,9 @@ class DuckDuckGoWebView :
     /** Full height of the page in view pixels. */
     fun contentScrollRange(): Int = computeVerticalScrollRange()
 
+    /** Full width of the page in view pixels. */
+    fun contentHorizontalRange(): Int = computeHorizontalScrollRange()
+
     override fun startActionMode(callback: ActionMode.Callback?): ActionMode? =
         super.startActionMode(decorate(callback))
 
