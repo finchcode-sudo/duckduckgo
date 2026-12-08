@@ -60,6 +60,7 @@ class DownloadsViewModel @Inject constructor(
     private val dispatcher: DispatcherProvider,
     private val newDownloadState: InternalNewDownloadState,
     private val mediaScanner: MediaScanner,
+    private val downloadResumer: DownloadResumer,
 ) : ViewModel(), DownloadsItemListener {
 
     data class ViewState(
@@ -207,6 +208,7 @@ class DownloadsViewModel @Inject constructor(
     fun syncDownloads() {
         viewModelScope.launch(dispatcher.io()) {
             val downloads = downloadsRepository.getDownloads()
+            downloadResumer.markInterruptedAsStopped(downloads)
             val staleDownloadIds = downloads
                 .filter { it.downloadStatus == DownloadStatus.FINISHED && !File(it.filePath).exists() }
                 .map { it.downloadId }
@@ -305,9 +307,17 @@ class DownloadsViewModel @Inject constructor(
     }
 
     override fun onCancelItemClicked(item: DownloadItem) {
+        // stops the download but keeps what was saved, so it can be continued later
         viewModelScope.launch(dispatcher.io()) {
-            downloadsRepository.delete(item.downloadId)
-            command.send(CancelDownload(item))
+            downloadResumer.stop(item)
+        }
+    }
+
+    override fun onResumeItemClicked(item: DownloadItem) {
+        viewModelScope.launch(dispatcher.io()) {
+            if (!downloadResumer.resume(item)) {
+                command.send(DisplayMessage(R.string.downloadsDownloadGenericErrorMessage))
+            }
         }
     }
 

@@ -32,5 +32,7 @@ interface DownloadsItemListener {
 
     fun onCancelItemClicked(item: DownloadItem)
 
+    fun onResumeItemClicked(item: DownloadItem)
+
     fun onItemVisibilityChanged(visible: Boolean)
 }

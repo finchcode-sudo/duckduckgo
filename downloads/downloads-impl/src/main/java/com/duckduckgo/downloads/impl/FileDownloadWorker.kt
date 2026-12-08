@@ -47,12 +47,16 @@ class FileDownloadWorker(
 
     @Inject lateinit var callback: FileDownloadCallback
 
+    @Inject lateinit var urlFileDownloader: UrlFileDownloader
+
     @Inject lateinit var dispatcherProvider: DispatcherProvider
 
     override suspend fun doWork(): Result = withContext(dispatcherProvider.io()) {
         val pending = inputData.toPendingFileDownload()
 
+        val resumeId = inputData.getLong(RESUME_DOWNLOAD_ID, 0L)
         when {
+            pending.isNetworkUrl && resumeId != 0L -> urlFileDownloader.resumeFile(resumeId, pending, callback)
             // the worker should only handle URL downloads
             pending.isNetworkUrl -> networkFileDownloader.download(pending, callback)
             else -> callback.onError(url = pending.url, reason = DownloadFailReason.UnsupportedUrlType)
@@ -69,6 +73,8 @@ private const val MIME_TYPE = "MIME_TYPE"
 private const val SUBFOLDER = "SUBFOLDER"
 private const val DIRECTORY = "DIRECTORY"
 private const val BROWSER_MODE = "BROWSER_MODE"
+private const val FILE_NAME = "FILE_NAME"
+private const val RESUME_DOWNLOAD_ID = "RESUME_DOWNLOAD_ID"
 
 @VisibleForTesting
 internal const val IS_URL_COMPRESSED = "IS_URL_COMPRESSED"
@@ -85,8 +91,15 @@ fun FileDownloader.PendingFileDownload.toInputData(): Data {
         .putString(DIRECTORY, directory.absolutePath)
         .putBoolean(IS_URL_COMPRESSED, urlTooLarge)
         .putString(BROWSER_MODE, browserMode.name)
+        .putString(FILE_NAME, fileName)
         .build()
 }
+
+fun FileDownloader.PendingFileDownload.toResumeInputData(downloadId: Long): Data =
+    Data.Builder()
+        .putAll(toInputData())
+        .putLong(RESUME_DOWNLOAD_ID, downloadId)
+        .build()
 
 fun Data.toPendingFileDownload(): FileDownloader.PendingFileDownload {
     val isUrlCompressed = getBoolean(IS_URL_COMPRESSED, false)
@@ -98,6 +111,7 @@ fun Data.toPendingFileDownload(): FileDownloader.PendingFileDownload {
         subfolder = getString(SUBFOLDER)!!,
         directory = File(getString(DIRECTORY)!!),
         isUrlCompressed = false,
+        fileName = getString(FILE_NAME),
         browserMode = getString(BROWSER_MODE)?.let { BrowserMode.valueOf(it) } ?: BrowserMode.REGULAR,
     )
 }

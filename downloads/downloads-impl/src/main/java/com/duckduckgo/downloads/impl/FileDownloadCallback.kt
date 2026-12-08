@@ -31,6 +31,7 @@ import com.duckduckgo.downloads.impl.pixels.DownloadsPixelName
 import com.duckduckgo.downloads.impl.pixels.DownloadsPixelName.DOWNLOAD_REQUEST_FAILED
 import com.duckduckgo.downloads.impl.pixels.DownloadsPixelName.DOWNLOAD_REQUEST_STARTED
 import com.duckduckgo.downloads.impl.pixels.DownloadsPixelName.DOWNLOAD_REQUEST_SUCCEEDED
+import com.duckduckgo.downloads.store.DownloadStatus
 import com.duckduckgo.downloads.store.DownloadStatus.FINISHED
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.SingleIn
@@ -188,6 +189,8 @@ class FileDownloadCallback @Inject constructor(
             val item = downloadsRepository.getDownloadItem(downloadId)
             if (item == null) {
                 logcat { "Cancelled download file with downloadId $downloadId from the app." }
+            } else if (item.downloadStatus == DownloadStatus.STOPPED) {
+                logcat { "Stopped download file with downloadId $downloadId, keeping what was saved." }
             } else {
                 logcat { "Cancelled to download file with downloadId $downloadId from the notification." }
                 downloadsRepository.delete(listOf(downloadId))

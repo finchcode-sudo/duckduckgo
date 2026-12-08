@@ -30,6 +30,14 @@ interface UrlFileDownloadCallManager {
     fun add(downloadId: Long, call: Call<ResponseBody>)
 
     fun remove(downloadId: Long)
+
+    /** Marks a download as stopped by the user, so that its partial file is kept. Call this before [remove]. */
+    fun markStopped(downloadId: Long)
+
+    fun isStopped(downloadId: Long): Boolean
+
+    /** True while a network call exists for the download. */
+    fun isActive(downloadId: Long): Boolean
 }
 
 @ContributesBinding(
@@ -39,6 +47,15 @@ interface UrlFileDownloadCallManager {
 @SingleIn(AppScope::class)
 class RealUrlFileDownloadCallManager @Inject constructor() : UrlFileDownloadCallManager {
     private val callsMap = ConcurrentHashMap<Long, Call<ResponseBody>>()
+    private val stoppedIds = ConcurrentHashMap.newKeySet<Long>()
+
+    override fun markStopped(downloadId: Long) {
+        stoppedIds.add(downloadId)
+    }
+
+    override fun isStopped(downloadId: Long): Boolean = stoppedIds.contains(downloadId)
+
+    override fun isActive(downloadId: Long): Boolean = callsMap.containsKey(downloadId)
 
     /**
      * Call this method to cancel and remove an ongoing download, or to clean up the [downloadId] from the list of downloads.
@@ -56,6 +73,7 @@ class RealUrlFileDownloadCallManager @Inject constructor() : UrlFileDownloadCall
      */
     override fun add(downloadId: Long, call: Call<ResponseBody>) {
         logcat { "Adding download $downloadId" }
+        stoppedIds.remove(downloadId)
         callsMap[downloadId] = call
     }
 }

@@ -20,7 +20,8 @@
     <string name="downloadsCannotOpenFileErrorMessage">无法打开文件，请检查是否有支持该文件的应用。</string>
     <string name="downloadsFileDeletedMessage">已删除 %1$s</string>
     <string name="downloadsFileNotFoundErrorMessage">文件已不存在</string>
-    <string name="downloadsItemMenuCancel">取消</string>
+    <string name="downloadsItemMenuCancel">停止</string>
+    <string name="downloadsItemMenuResume">继续</string>
     <string name="downloadsItemMenuDelete">删除</string>
     <string name="downloadsItemMenuShare">分享</string>
     <string name="downloadsMoreOptionsContentDescription">%1$s 的更多选项</string>
@@ -28,6 +29,7 @@
     <string name="downloadsNotifyMeTitle">及时了解下载完成情况</string>
     <string name="downloadsShareTitle">分享到…</string>
     <string name="downloadsStateInProgress">进行中…</string>
+    <string name="downloadsStateStopped">已停止</string>
     <string name="downloadsUndoActionName">撤销</string>
     <string name="downloadsSearchHint">搜索</string>
     <string name="downloadsSelectAll">全选</string>

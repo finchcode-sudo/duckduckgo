@@ -36,6 +36,7 @@ import com.duckduckgo.downloads.impl.databinding.ViewItemDownloadsEmptyBinding
 import com.duckduckgo.downloads.impl.databinding.ViewItemDownloadsHeaderBinding
 import com.duckduckgo.downloads.impl.databinding.ViewItemDownloadsNotifyMeBinding
 import com.duckduckgo.downloads.store.DownloadStatus.FINISHED
+import com.duckduckgo.downloads.store.DownloadStatus.STOPPED
 import com.duckduckgo.mobile.android.databinding.RowTwoLineItemBinding
 import javax.inject.Inject
 
@@ -142,6 +143,7 @@ class DownloadsAdapter @Inject constructor(
             twoListItem.setPrimaryText(item.downloadItem.fileName)
             val subtitle = when {
                 item.downloadItem.contentLength > 0 -> formatter.format(item.downloadItem.contentLength)
+                item.downloadItem.downloadStatus == STOPPED -> context.getString(R.string.downloadsStateStopped)
                 else -> context.getString(R.string.downloadsStateInProgress)
             }
             twoListItem.setSecondaryText(subtitle)
@@ -190,18 +192,22 @@ class DownloadsAdapter @Inject constructor(
             val renameItemView = view.findViewById<View>(R.id.rename)
             val deleteItemView = view.findViewById<View>(R.id.delete)
             val cancelItemView = view.findViewById<View>(R.id.cancel)
+            val resumeItemView = view.findViewById<View>(R.id.resume)
 
             val downloadFinished = item.downloadItem.downloadStatus == FINISHED
             shareItemView.show().takeIf { downloadFinished } ?: shareItemView.gone()
             renameItemView.show().takeIf { downloadFinished } ?: renameItemView.gone()
-            deleteItemView.show().takeIf { downloadFinished } ?: deleteItemView.gone()
-            cancelItemView.show().takeIf { !downloadFinished } ?: cancelItemView.gone()
+            val downloadStopped = item.downloadItem.downloadStatus == STOPPED
+            deleteItemView.show().takeIf { downloadFinished || downloadStopped } ?: deleteItemView.gone()
+            cancelItemView.show().takeIf { !downloadFinished && !downloadStopped } ?: cancelItemView.gone()
+            resumeItemView.show().takeIf { downloadStopped } ?: resumeItemView.gone()
 
             popupMenu.apply {
                 onMenuItemClicked(shareItemView) { listener.onShareItemClicked(item.downloadItem) }
                 onMenuItemClicked(renameItemView) { listener.onRenameItemClicked(item.downloadItem) }
                 onMenuItemClicked(deleteItemView) { listener.onDeleteItemClicked(item.downloadItem) }
                 onMenuItemClicked(cancelItemView) { listener.onCancelItemClicked(item.downloadItem) }
+                onMenuItemClicked(resumeItemView) { listener.onResumeItemClicked(item.downloadItem) }
             }
             popupMenu.show(binding.root, anchor)
         }

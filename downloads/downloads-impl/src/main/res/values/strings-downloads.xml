@@ -41,7 +41,8 @@
     <string name="downloadsCannotOpenFileErrorMessage">Can\'t open file. Check for compatible app.</string>
     <string name="downloadsFileDeletedMessage" instruction="Placeholder is the name of the file deleted">Deleted %1$s</string>
     <string name="downloadsFileNotFoundErrorMessage">File no longer exists</string>
-    <string name="downloadsItemMenuCancel">Cancel</string>
+    <string name="downloadsItemMenuCancel">Stop</string>
+    <string name="downloadsItemMenuResume">Resume</string>
     <string name="downloadsItemMenuDelete">Delete</string>
     <string name="downloadsItemMenuShare">Share</string>
     <string name="downloadsMoreOptionsContentDescription" instruction="Placeholder is the name of a file">More options for %1$s</string>
@@ -49,6 +50,7 @@
     <string name="downloadsNotifyMeTitle">Find out when downloads are ready</string>
     <string name="downloadsShareTitle">Share with…</string>
     <string name="downloadsStateInProgress">In progress…</string>
+    <string name="downloadsStateStopped">Stopped</string>
     <string name="downloadsUndoActionName">Undo</string>
     <string name="downloadsSearchHint">Search</string>
     <string name="downloadsSelectAll">Select all</string>

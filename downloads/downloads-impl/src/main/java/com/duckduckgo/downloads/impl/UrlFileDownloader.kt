@@ -48,6 +48,7 @@ class UrlFileDownloader @Inject constructor(
     private val urlFileDownloadCallManager: UrlFileDownloadCallManager,
     private val cookieManagerWrapper: CookieManagerWrapper,
     private val fileDownloadFeature: FileDownloadFeature,
+    private val resumeStore: DownloadResumeStore,
 ) {
 
     @WorkerThread
@@ -66,7 +67,7 @@ class UrlFileDownloader @Inject constructor(
         @Suppress("NAME_SHADOWING")
         val fileName = reservedFile.name
         val cookie = cookieManagerWrapper.getCookie(url, pendingFileDownload.browserMode).handleNull()
-        var call = downloadFileService.downloadFile(
+        val call = downloadFileService.downloadFile(
             urlString = url,
             cookie = cookie,
         )
@@ -94,46 +95,130 @@ class UrlFileDownloader @Inject constructor(
                 response.body()?.let {
                     val file = directory.getOrCreate(fileName)
                     val remote = RemoteFile.from(response, it)
-                    var writeResult = writeStreamingResponseBodyToDisk(downloadId, file, it, 0, remote.length, downloadCallback)
-                    val retryState = RetryState(file.length())
-
-                    // the connection dropped: reconnect and continue from the bytes already saved
-                    while (writeResult == WriteResult.NETWORK_ERROR && !call.isCanceled) {
-                        val resumed = reconnect(downloadId, url, cookie, file, remote, retryState, call) { newCall -> call = newCall } ?: break
-                        writeResult = writeStreamingResponseBodyToDisk(downloadId, file, resumed.body, resumed.offset, remote.length, downloadCallback)
-                        retryState.onBytesSaved(file.length())
-                    }
-
-                    if (writeResult == WriteResult.COMPLETE) {
-                        // for file length we don't use body.contentLength() as it is not reliable. Eg. when downloading image from DDG search
-                        // as the link is a re-direct, contentLength() will be -1
-                        downloadCallback.onSuccess(downloadId, file.length(), file, pendingFileDownload.mimeType)
-                    } else {
-                        if (call.isCanceled) {
-                            logcat { "Download $fileName cancelled" }
-                            downloadCallback.onCancel(downloadId)
-                        } else {
-                            logcat { "Download $fileName failed" }
-                            downloadCallback.onError(url = url, downloadId = downloadId, reason = Other)
-                        }
-                        // clean up
-                        directory.getOrCreate(fileName).delete()
-                    }
+                    resumeStore.put(
+                        downloadId,
+                        ResumeInfo(
+                            url = url,
+                            mimeType = pendingFileDownload.mimeType,
+                            subfolder = pendingFileDownload.subfolder,
+                            directory = directory.absolutePath,
+                            browserMode = pendingFileDownload.browserMode.name,
+                            fileName = fileName,
+                            validator = remote.validator,
+                            length = remote.length,
+                            resumable = remote.resumable,
+                        ),
+                    )
+                    val writeResult = writeStreamingResponseBodyToDisk(downloadId, file, it, 0, remote.length, downloadCallback)
+                    transfer(downloadId, file, url, cookie, call, remote, writeResult, pendingFileDownload.mimeType, downloadCallback)
                 }
             } else {
                 logcat { "Failed to download $fileName / ${response.errorBody()?.string()}" }
                 downloadCallback.onError(url = url, downloadId = downloadId, reason = ConnectionRefused)
+                resumeStore.remove(downloadId)
                 reservedFile.delete()
             }
         }.onFailure {
-            logcat { "Failed to download $fileName: ${it.asLog()}" }
+            failTransfer(it, downloadId, File(directory, fileName), url, call, downloadCallback)
+        }
+    }
+
+    /** Continues a stopped download from the bytes that were already saved. */
+    @WorkerThread
+    fun resumeFile(
+        downloadId: Long,
+        pendingFileDownload: FileDownloader.PendingFileDownload,
+        downloadCallback: DownloadCallback,
+    ) {
+        val url = pendingFileDownload.url
+        val info = resumeStore.get(downloadId)
+        val fileName = pendingFileDownload.fileName
+        val file = fileName?.let { File(pendingFileDownload.directory, it) }
+        if (info == null || file == null || !file.exists()) {
+            logcat { "Cannot resume download $downloadId" }
+            resumeStore.remove(downloadId)
+            downloadCallback.onError(url = url, downloadId = downloadId, reason = Other)
+            return
+        }
+        val cookie = cookieManagerWrapper.getCookie(url, pendingFileDownload.browserMode).handleNull()
+        // only used to be able to cancel while waiting, the real request is made by the reconnect step
+        val placeholder = downloadFileService.resumeDownload(cookie = cookie, range = null, ifRange = null, urlString = url)
+        urlFileDownloadCallManager.add(downloadId, placeholder)
+        logcat { "Resuming download $fileName / $url" }
+        runCatching {
+            val remote = RemoteFile(info.length, info.validator, info.resumable)
+            transfer(downloadId, file, url, cookie, placeholder, remote, WriteResult.NETWORK_ERROR, info.mimeType, downloadCallback)
+        }.onFailure {
+            failTransfer(it, downloadId, file, url, placeholder, downloadCallback)
+        }
+    }
+
+    private fun failTransfer(
+        error: Throwable,
+        downloadId: Long,
+        file: File,
+        url: String,
+        call: Call<ResponseBody>,
+        downloadCallback: DownloadCallback,
+    ) {
+        logcat { "Failed to download ${file.name}: ${error.asLog()}" }
+        if (urlFileDownloadCallManager.isStopped(downloadId)) {
+            downloadCallback.onCancel(downloadId)
+            return
+        }
+        if (call.isCanceled) {
+            downloadCallback.onCancel(downloadId)
+        } else {
+            downloadCallback.onError(url = url, downloadId = downloadId, reason = ConnectionRefused)
+        }
+        // clean up
+        resumeStore.remove(downloadId)
+        file.delete()
+    }
+
+    /** Finishes a download, reconnecting and continuing from the saved bytes whenever the connection drops. */
+    private fun transfer(
+        downloadId: Long,
+        file: File,
+        url: String,
+        cookie: String?,
+        initialCall: Call<ResponseBody>,
+        remote: RemoteFile,
+        initialResult: WriteResult,
+        mimeType: String?,
+        downloadCallback: DownloadCallback,
+    ) {
+        var call = initialCall
+        var writeResult = initialResult
+        val retryState = RetryState(file.length())
+
+        // the connection dropped: reconnect and continue from the bytes already saved
+        while (writeResult == WriteResult.NETWORK_ERROR && !call.isCanceled) {
+            val resumed = reconnect(downloadId, url, cookie, file, remote, retryState, call) { newCall -> call = newCall } ?: break
+            writeResult = writeStreamingResponseBodyToDisk(downloadId, file, resumed.body, resumed.offset, remote.length, downloadCallback)
+            retryState.onBytesSaved(file.length())
+        }
+
+        if (writeResult == WriteResult.COMPLETE) {
+            resumeStore.remove(downloadId)
+            // for file length we don't use body.contentLength() as it is not reliable. Eg. when downloading image from DDG search
+            // as the link is a re-direct, contentLength() will be -1
+            downloadCallback.onSuccess(downloadId, file.length(), file, mimeType)
+        } else if (urlFileDownloadCallManager.isStopped(downloadId)) {
+            // stopped by the user: keep the file and the information needed to continue
+            logcat { "Download ${file.name} stopped" }
+            downloadCallback.onCancel(downloadId)
+        } else {
             if (call.isCanceled) {
+                logcat { "Download ${file.name} cancelled" }
                 downloadCallback.onCancel(downloadId)
             } else {
-                downloadCallback.onError(url = url, downloadId = downloadId, reason = ConnectionRefused)
+                logcat { "Download ${file.name} failed" }
+                downloadCallback.onError(url = url, downloadId = downloadId, reason = Other)
             }
             // clean up
-            directory.getOrCreate(fileName).delete()
+            resumeStore.remove(downloadId)
+            file.delete()
         }
     }
 

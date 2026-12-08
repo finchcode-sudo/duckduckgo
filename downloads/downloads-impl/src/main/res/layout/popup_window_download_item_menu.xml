@@ -41,6 +41,12 @@
             app:primaryText="@string/downloadsItemMenuDelete" />
 
     <com.duckduckgo.common.ui.view.PopupMenuItemView
+            android:id="@+id/resume"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:primaryText="@string/downloadsItemMenuResume" />
+
+    <com.duckduckgo.common.ui.view.PopupMenuItemView
             android:id="@+id/cancel"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
