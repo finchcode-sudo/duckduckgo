@@ -53,20 +53,24 @@ class BackupActivity : DuckDuckGoActivity() {
 
     private val binding: ActivityBackupBinding by viewBinding()
 
+    private var pendingPassword: String = ""
+
     private val createDocument = registerForActivityResult(ActivityResultContracts.CreateDocument("application/zip")) { uri ->
         if (uri == null) return@registerForActivityResult
         runTask(R.string.backupDone) {
             val output = contentResolver.openOutputStream(uri, "wt") ?: return@runTask false
-            output.use { backupManager.writeBackup(it) }
+            output.use { backupManager.writeBackup(it, pendingPassword) }
         }
     }
 
     private val openDocument = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri == null) return@registerForActivityResult
         confirmRestore {
-            runTask(R.string.backupRestoreDone) {
-                val input = contentResolver.openInputStream(uri) ?: return@runTask false
-                input.use { backupManager.readBackup(it) }
+            askPassword(confirm = false) { password ->
+                runTask(R.string.backupRestoreDone) {
+                    val input = contentResolver.openInputStream(uri) ?: return@runTask false
+                    input.use { backupManager.readBackup(it, password) }
+                }
             }
         }
     }
@@ -82,8 +86,11 @@ class BackupActivity : DuckDuckGoActivity() {
         edgeToEdgeHandler.applyNavigationBarInsets(binding.contentScrollView, drawBehindGestureNav = true)
 
         binding.backupLocalExport.setClickListener {
-            val stamp = SimpleDateFormat("yyyyMMdd-HHmmss", Locale.US).format(Date())
-            createDocument.launch("duckduckgo-backup-$stamp.zip")
+            askPassword(confirm = true) { password ->
+                pendingPassword = password
+                val stamp = SimpleDateFormat("yyyyMMdd-HHmmss", Locale.US).format(Date())
+                createDocument.launch("duckduckgo-backup-$stamp.bak")
+            }
         }
         binding.backupLocalRestore.setClickListener { openDocument.launch(arrayOf("*/*")) }
         binding.backupWebDavServer.setClickListener { showWebDavDialog() }
@@ -99,18 +106,22 @@ class BackupActivity : DuckDuckGoActivity() {
 
     private fun webDavUpload() {
         if (!requireWebDav()) return
-        runTask(R.string.backupDone) {
-            val buffer = ByteArrayOutputStream()
-            backupManager.writeBackup(buffer) && backupManager.webDavUpload(buffer.toByteArray())
+        askPassword(confirm = true) { password ->
+            runTask(R.string.backupDone) {
+                val buffer = ByteArrayOutputStream()
+                backupManager.writeBackup(buffer, password) && backupManager.webDavUpload(buffer.toByteArray())
+            }
         }
     }
 
     private fun webDavDownload() {
         if (!requireWebDav()) return
         confirmRestore {
-            runTask(R.string.backupRestoreDone) {
-                val data = backupManager.webDavDownload() ?: return@runTask false
-                backupManager.readBackup(ByteArrayInputStream(data))
+            askPassword(confirm = false) { password ->
+                runTask(R.string.backupRestoreDone) {
+                    val data = backupManager.webDavDownload() ?: return@runTask false
+                    backupManager.readBackup(ByteArrayInputStream(data), password)
+                }
             }
         }
     }
@@ -137,6 +148,47 @@ class BackupActivity : DuckDuckGoActivity() {
             .setTitle(R.string.backupConfirmTitle)
             .setMessage(R.string.backupConfirmMessage)
             .setPositiveButton(R.string.backupRestoreAction) { _, _ -> onConfirmed() }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
+    }
+
+    private fun askPassword(
+        confirm: Boolean,
+        onOk: (String) -> Unit,
+    ) {
+        val input = EditText(this).apply {
+            setSingleLine()
+            setHint(R.string.backupPasswordHint)
+            inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
+        }
+        val again = if (confirm) {
+            EditText(this).apply {
+                setSingleLine()
+                setHint(R.string.backupPasswordAgainHint)
+                inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
+            }
+        } else {
+            null
+        }
+        val padding = resources.getDimensionPixelSize(com.duckduckgo.mobile.android.R.dimen.keyline_5)
+        val container = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(padding, 0, padding, 0)
+            addView(input)
+            again?.let { addView(it) }
+        }
+        MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.backupPasswordTitle)
+            .setMessage(if (confirm) R.string.backupPasswordSetMessage else R.string.backupPasswordEnterMessage)
+            .setView(container)
+            .setPositiveButton(android.R.string.ok) { _, _ ->
+                val password = input.text.toString()
+                if (again != null && (password.isEmpty() || password != again.text.toString())) {
+                    Toast.makeText(this, R.string.backupPasswordMismatch, Toast.LENGTH_LONG).show()
+                } else {
+                    onOk(password)
+                }
+            }
             .setNegativeButton(android.R.string.cancel, null)
             .show()
     }

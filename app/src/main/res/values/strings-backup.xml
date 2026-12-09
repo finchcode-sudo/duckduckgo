@@ -19,6 +19,12 @@
     <string name="backupWorking">Please wait…</string>
     <string name="backupDone">Backup finished.</string>
     <string name="backupRestoreDone">Restored. Reopen the bookmarks page to see them.</string>
-    <string name="backupFailed">It didn’t work. Check the file, the address and the account.</string>
-    <string name="backupNote">The backup contains bookmarks, favorites, the search engine and download settings. It does not contain saved passwords, tabs or history. The WebDAV password is stored on this device, and the address needs to start with https://.</string>
+    <string name="backupFailed">It didn’t work. Check the file, password, address and account.</string>
+    <string name="backupNote">The backup is encrypted with a password you choose. It contains bookmarks, favorites, the search engine and download settings. It does not contain saved passwords, tabs or history. The WebDAV password is stored encrypted on this device, and the address needs to start with https://.</string>
+    <string name="backupPasswordTitle">Backup password</string>
+    <string name="backupPasswordSetMessage">The backup is encrypted with this password. If you forget it, the backup cannot be opened.</string>
+    <string name="backupPasswordEnterMessage">Enter the password used for this backup. Leave it empty for an old backup without a password.</string>
+    <string name="backupPasswordHint">Password</string>
+    <string name="backupPasswordAgainHint">Repeat password</string>
+    <string name="backupPasswordMismatch">The passwords are empty or do not match.</string>
 </resources>
