@@ -26,3 +26,4 @@ fi
 new_cmd=$(printf '%s' "$cmd" | sed -E 's#\./gradlew#./gradlew -q#g')
 encoded=$(printf '%s' "$new_cmd" | jq -Rs .)
 printf '{"hookSpecificOutput":{"hookEventName":"PreToolUse","updatedInput":{"command":%s}}}\n' "$encoded"  
+
