@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backupTitle">备份与恢复</string>
+    <string name="backupSettingsEntry">备份与恢复</string>
+    <string name="backupLocalHeader">本地备份</string>
+    <string name="backupLocalExport">导出备份文件</string>
+    <string name="backupLocalRestore">从文件恢复</string>
+    <string name="backupWebDavHeader">WebDAV</string>
+    <string name="backupWebDavServer">WebDAV 服务器</string>
+    <string name="backupWebDavNotSet">未设置，点击填写地址和账号</string>
+    <string name="backupWebDavUpload">上传备份</string>
+    <string name="backupWebDavDownload">下载并恢复</string>
+    <string name="backupWebDavUrlHint">文件夹地址，例如 https://example.com/dav</string>
+    <string name="backupWebDavUserHint">用户名</string>
+    <string name="backupWebDavPasswordHint">密码</string>
+    <string name="backupConfirmTitle">恢复备份？</string>
+    <string name="backupConfirmMessage">备份里的书签会加入现有书签，已有的书签可能重复出现。搜索引擎和下载设置会被替换。</string>
+    <string name="backupRestoreAction">恢复</string>
+    <string name="backupWorking">请稍候…</string>
+    <string name="backupDone">备份完成。</string>
+    <string name="backupRestoreDone">已恢复，重新打开书签页就能看到。</string>
+    <string name="backupFailed">操作失败，请检查文件、地址和账号。</string>
+    <string name="backupNote">备份内容：书签、收藏夹、搜索引擎和下载设置。不包含保存的密码、标签页和历史记录。WebDAV 密码保存在本机，地址需要以 https:// 开头。</string>
+</resources>

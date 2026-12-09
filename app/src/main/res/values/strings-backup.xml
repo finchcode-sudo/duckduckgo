@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backupTitle">Backup and restore</string>
+    <string name="backupSettingsEntry">Backup and restore</string>
+    <string name="backupLocalHeader">Local backup</string>
+    <string name="backupLocalExport">Export backup file</string>
+    <string name="backupLocalRestore">Restore from file</string>
+    <string name="backupWebDavHeader">WebDAV</string>
+    <string name="backupWebDavServer">WebDAV server</string>
+    <string name="backupWebDavNotSet">Not set. Tap to enter the address and account.</string>
+    <string name="backupWebDavUpload">Upload backup</string>
+    <string name="backupWebDavDownload">Download and restore</string>
+    <string name="backupWebDavUrlHint">Folder address, e.g. https://example.com/dav</string>
+    <string name="backupWebDavUserHint">Username</string>
+    <string name="backupWebDavPasswordHint">Password</string>
+    <string name="backupConfirmTitle">Restore backup?</string>
+    <string name="backupConfirmMessage">Bookmarks in the backup are added to your current bookmarks, so some may appear twice. The search engine and download settings are replaced.</string>
+    <string name="backupRestoreAction">Restore</string>
+    <string name="backupWorking">Please wait…</string>
+    <string name="backupDone">Backup finished.</string>
+    <string name="backupRestoreDone">Restored. Reopen the bookmarks page to see them.</string>
+    <string name="backupFailed">It didn’t work. Check the file, the address and the account.</string>
+    <string name="backupNote">The backup contains bookmarks, favorites, the search engine and download settings. It does not contain saved passwords, tabs or history. The WebDAV password is stored on this device, and the address needs to start with https://.</string>
+</resources>

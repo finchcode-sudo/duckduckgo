@@ -16,6 +16,7 @@
 
 package com.duckduckgo.app.generalsettings
 
+import android.content.Intent
 import android.os.Bundle
 import android.os.Environment
 import android.view.View
@@ -27,6 +28,7 @@ import androidx.core.view.isVisible
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.flowWithLifecycle
 import androidx.lifecycle.lifecycleScope
+import com.duckduckgo.app.backup.BackupActivity
 import com.duckduckgo.app.browser.R
 import com.duckduckgo.app.browser.databinding.ActivityGeneralSettingsBinding
 import com.duckduckgo.app.browser.omnibar.SearchEngine
@@ -158,6 +160,7 @@ class GeneralSettingsActivity : DuckDuckGoActivity() {
     }
 
     private fun configureDownloadSettings() {
+        binding.backupSetting.setClickListener { startActivity(Intent(this, BackupActivity::class.java)) }
         binding.downloadFolderSetting.setClickListener { showDownloadFolderDialog() }
         renderDownloadFolder()
         binding.downloadSkipConfirmationToggle.quietlySetIsChecked(
