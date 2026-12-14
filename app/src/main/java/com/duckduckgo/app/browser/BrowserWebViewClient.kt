@@ -437,6 +437,9 @@ class BrowserWebViewClient @Inject constructor(
 
                 is SpecialUrlDetector.UrlType.Unknown -> {
                     logcat(WARN) { "Unable to process link type for ${urlType.uriString}" }
+                    if (url.scheme !in STANDARD_WEB_SCHEMES) {
+                        return true
+                    }
                     webView.originalUrl?.let {
                         webView.loadUrl(it)
                     }
