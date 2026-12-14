@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dashboardViewCertificate">View certificate</string>
+    <string name="dashboardViewCookies">View cookies</string>
+    <string name="dashboardNoCertificate">No certificate information. The site may not use HTTPS.</string>
+    <string name="dashboardNoCookies">This site has no cookies.</string>
+    <string name="dashboardCopy">Copy</string>
+    <string name="dashboardClose">Close</string>
+    <string name="dashboardCopied">Copied.</string>
+    <string name="dashboardCertIssuedTo">Issued to</string>
+    <string name="dashboardCertIssuedBy">Issued by</string>
+    <string name="dashboardCertValidFrom">Valid from</string>
+    <string name="dashboardCertValidUntil">Valid until</string>
+    <string name="dashboardCertFingerprint">SHA-256 fingerprint</string>
+</resources>

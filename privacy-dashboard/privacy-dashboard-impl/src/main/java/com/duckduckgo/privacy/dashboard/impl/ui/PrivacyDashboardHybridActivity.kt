@@ -17,13 +17,21 @@
 package com.duckduckgo.privacy.dashboard.impl.ui
 
 import android.annotation.SuppressLint
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context
+import android.net.http.SslCertificate
+import android.os.Build
 import android.os.Bundle
+import android.webkit.CookieManager
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import android.widget.Toast
 import androidx.lifecycle.Lifecycle.State.STARTED
 import androidx.lifecycle.flowWithLifecycle
 import androidx.lifecycle.lifecycleScope
+import com.duckduckgo.app.global.model.Site
 import com.duckduckgo.app.statistics.pixels.Pixel
 import com.duckduckgo.app.tabs.BrowserNav
 import com.duckduckgo.app.tabs.model.TabRepository
@@ -44,6 +52,7 @@ import com.duckduckgo.privacy.dashboard.api.ui.PrivacyDashboardHybridScreenParam
 import com.duckduckgo.privacy.dashboard.api.ui.PrivacyDashboardHybridScreenParams.PrivacyDashboardPrimaryScreen
 import com.duckduckgo.privacy.dashboard.api.ui.PrivacyDashboardHybridScreenParams.PrivacyDashboardToggleReportScreen
 import com.duckduckgo.privacy.dashboard.api.ui.PrivacyDashboardHybridScreenResult
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.duckduckgo.privacy.dashboard.impl.databinding.ActivityPrivacyHybridDashboardBinding
 import com.duckduckgo.privacy.dashboard.impl.ui.PrivacyDashboardHybridViewModel.Command
 import com.duckduckgo.privacy.dashboard.impl.ui.PrivacyDashboardHybridViewModel.Command.FetchToggleData
@@ -53,6 +62,9 @@ import com.duckduckgo.privacy.dashboard.impl.ui.PrivacyDashboardHybridViewModel.
 import com.duckduckgo.privacy.dashboard.impl.ui.PrivacyDashboardHybridViewModel.Command.OpenSettings
 import com.duckduckgo.privacy.dashboard.impl.ui.PrivacyDashboardHybridViewModel.Command.OpenURL
 import com.duckduckgo.privacy.dashboard.impl.ui.PrivacyDashboardRenderer.InitialScreen
+import java.security.MessageDigest
+import java.text.DateFormat
+import com.duckduckgo.privacy.dashboard.impl.R
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -157,6 +169,8 @@ class PrivacyDashboardHybridActivity : DuckDuckGoActivity() {
 
     private val viewModel: PrivacyDashboardHybridViewModel by bindViewModel()
 
+    private var currentSite: Site? = null
+
     private val params: PrivacyDashboardHybridScreenParams?
         get() = intent.getActivityParams(PrivacyDashboardHybridScreenParams::class.java)
 
@@ -166,6 +180,8 @@ class PrivacyDashboardHybridActivity : DuckDuckGoActivity() {
         setContentView(binding.root)
         configureEdgeToEdgeInsets()
         configureWebView()
+        binding.siteCertificateButton.setOnClickListener { showCertificate() }
+        binding.siteCookiesButton.setOnClickListener { showCookies() }
 
         val initialScreen = when (params) {
             is PrivacyDashboardPrimaryScreen, null -> InitialScreen.PRIMARY
@@ -189,6 +205,7 @@ class PrivacyDashboardHybridActivity : DuckDuckGoActivity() {
         repository.retrieveSiteData(params!!.tabId).observe(
             this,
         ) {
+            currentSite = it
             viewModel.onSiteChanged(it)
         }
 
@@ -221,6 +238,66 @@ class PrivacyDashboardHybridActivity : DuckDuckGoActivity() {
                 }
             }
         }
+    }
+
+    private fun showCertificate() {
+        val certificate = currentSite?.certificate
+        showInfoDialog(R.string.dashboardViewCertificate, certificate?.let { describeCertificate(it) } ?: getString(R.string.dashboardNoCertificate))
+    }
+
+    private fun describeCertificate(certificate: SslCertificate): String {
+        val dateFormat = DateFormat.getDateTimeInstance()
+        val builder = StringBuilder()
+        builder.append(getString(R.string.dashboardCertIssuedTo)).append('\n')
+        builder.append(describeName(certificate.issuedTo.cName, certificate.issuedTo.oName)).append("\n\n")
+        builder.append(getString(R.string.dashboardCertIssuedBy)).append('\n')
+        builder.append(describeName(certificate.issuedBy.cName, certificate.issuedBy.oName)).append("\n\n")
+        certificate.validNotBeforeDate?.let {
+            builder.append(getString(R.string.dashboardCertValidFrom)).append('\n').append(dateFormat.format(it)).append("\n\n")
+        }
+        certificate.validNotAfterDate?.let {
+            builder.append(getString(R.string.dashboardCertValidUntil)).append('\n').append(dateFormat.format(it)).append("\n\n")
+        }
+        (if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) certificate.x509Certificate else null)?.let {
+            val digest = MessageDigest.getInstance("SHA-256").digest(it.encoded)
+            builder.append(getString(R.string.dashboardCertFingerprint)).append('\n')
+            builder.append(digest.joinToString(":") { byte -> "%02X".format(byte) })
+        }
+        return builder.toString().trim()
+    }
+
+    private fun describeName(
+        commonName: String?,
+        organization: String?,
+    ): String = listOfNotNull(commonName, organization).filter { it.isNotBlank() }.joinToString("\n")
+
+    private fun showCookies() {
+        val url = currentSite?.url
+        val cookies = url?.let { CookieManager.getInstance().getCookie(it) }.orEmpty()
+        val text = cookies.split(";")
+            .map { it.trim() }
+            .filter { it.isNotEmpty() }
+            .joinToString("\n\n")
+            .ifEmpty { getString(R.string.dashboardNoCookies) }
+        showInfoDialog(R.string.dashboardViewCookies, text)
+    }
+
+    private fun showInfoDialog(
+        title: Int,
+        text: String,
+    ) {
+        MaterialAlertDialogBuilder(this)
+            .setTitle(title)
+            .setMessage(text)
+            .setPositiveButton(R.string.dashboardCopy) { _, _ ->
+                val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+                clipboard.setPrimaryClip(ClipData.newPlainText(getString(title), text))
+                Toast.makeText(this, R.string.dashboardCopied, Toast.LENGTH_SHORT).show()
+            }
+            .setNegativeButton(R.string.dashboardClose, null)
+            .show()
+            .findViewById<android.widget.TextView>(android.R.id.message)
+            ?.setTextIsSelectable(true)
     }
 
     private fun fetchToggleData(data: String) {

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dashboardViewCertificate">查看证书</string>
+    <string name="dashboardViewCookies">查看 Cookies</string>
+    <string name="dashboardNoCertificate">没有证书信息，该网站可能不是 HTTPS。</string>
+    <string name="dashboardNoCookies">该网站没有 Cookie。</string>
+    <string name="dashboardCopy">复制</string>
+    <string name="dashboardClose">关闭</string>
+    <string name="dashboardCopied">已复制</string>
+    <string name="dashboardCertIssuedTo">颁发给</string>
+    <string name="dashboardCertIssuedBy">颁发者</string>
+    <string name="dashboardCertValidFrom">生效时间</string>
+    <string name="dashboardCertValidUntil">到期时间</string>
+    <string name="dashboardCertFingerprint">SHA-256 指纹</string>
+</resources>
