@@ -4109,7 +4109,7 @@ class BrowserTabFragment :
                 }
 
                 override fun onFireButtonPressed() {
-                    this@BrowserTabFragment.onFireButtonPressed()
+                    viewModel.onNavigationBarNewTabButtonClicked()
                 }
 
                 override fun onPlusButtonPressed(anchor: View) {

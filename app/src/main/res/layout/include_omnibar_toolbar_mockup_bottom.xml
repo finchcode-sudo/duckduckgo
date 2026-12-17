@@ -162,9 +162,9 @@
                     android:layout_width="@dimen/bottomNavIcon"
                     android:layout_height="@dimen/bottomNavIcon"
                     android:layout_gravity="center"
-                    android:contentDescription="@string/fireMenu"
+                    android:contentDescription="@string/newTabMenuItem"
                     android:scaleType="center"
-                    android:src="@drawable/ic_fire_24" />
+                    android:src="@drawable/ic_add_24" />
             </FrameLayout>
 
         </androidx.constraintlayout.widget.ConstraintLayout>
