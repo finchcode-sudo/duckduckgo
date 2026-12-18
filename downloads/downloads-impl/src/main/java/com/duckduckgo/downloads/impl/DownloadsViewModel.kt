@@ -97,7 +97,16 @@ class DownloadsViewModel @Inject constructor(
         flow2 = showNotifyMe,
         flow3 = filterText,
         flow4 = selectedKeys,
-    ) { items, showNotifyMe, filter, selected ->
+        flow5 = DownloadProgressStore.progress,
+    ) { rawItems, showNotifyMe, filter, selected, progress ->
+        val items = rawItems.map { item ->
+            val downloadProgress = (item as? Item)?.let { progress[it.downloadItem.downloadId] }
+            if (item is Item && item.downloadItem.downloadStatus != DownloadStatus.FINISHED && downloadProgress != null) {
+                item.copy(bytesDownloaded = downloadProgress.bytes, totalBytes = downloadProgress.total)
+            } else {
+                item
+            }
+        }
         val downloadItemsList = when {
             showNotifyMe -> if (items.isEmpty()) listOf(NotifyMe, Empty) else listOf(NotifyMe).plus(items)
             else -> items.ifEmpty { listOf(Empty) }

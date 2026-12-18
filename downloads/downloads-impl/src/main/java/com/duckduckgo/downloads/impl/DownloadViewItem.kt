@@ -25,5 +25,9 @@ sealed class DownloadViewItem {
     data object Empty : DownloadViewItem()
     data object NotifyMe : DownloadViewItem()
     data class Header(val text: String) : DownloadViewItem()
-    data class Item(val downloadItem: DownloadItem) : DownloadViewItem()
+    data class Item(
+        val downloadItem: DownloadItem,
+        val bytesDownloaded: Long = 0L,
+        val totalBytes: Long = 0L,
+    ) : DownloadViewItem()
 }

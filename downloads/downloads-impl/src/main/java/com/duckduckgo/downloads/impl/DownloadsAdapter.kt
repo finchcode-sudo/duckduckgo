@@ -32,6 +32,7 @@ import com.duckduckgo.downloads.impl.DownloadViewItem.Header
 import com.duckduckgo.downloads.impl.DownloadViewItem.Item
 import com.duckduckgo.downloads.impl.DownloadViewItem.NotifyMe
 import com.duckduckgo.downloads.impl.R.layout
+import com.duckduckgo.downloads.impl.databinding.ViewItemDownloadProgressBinding
 import com.duckduckgo.downloads.impl.databinding.ViewItemDownloadsEmptyBinding
 import com.duckduckgo.downloads.impl.databinding.ViewItemDownloadsHeaderBinding
 import com.duckduckgo.downloads.impl.databinding.ViewItemDownloadsNotifyMeBinding
@@ -63,6 +64,13 @@ class DownloadsAdapter @Inject constructor(
                 formatter = dataSizeFormatter,
             )
 
+            VIEW_TYPE_PROGRESS -> ProgressViewHolder(
+                layoutInflater = inflater,
+                binding = ViewItemDownloadProgressBinding.inflate(inflater, parent, false),
+                listener = downloadsItemListener,
+                formatter = dataSizeFormatter,
+            )
+
             VIEW_TYPE_NOTIFY_ME -> NotifyMeViewHolder(
                 binding = ViewItemDownloadsNotifyMeBinding.inflate(inflater, parent, false),
                 listener = downloadsItemListener,
@@ -80,15 +88,16 @@ class DownloadsAdapter @Inject constructor(
             VIEW_TYPE_EMPTY -> (holder as EmptyViewHolder)
             VIEW_TYPE_HEADER -> (holder as HeaderViewHolder).bind(items[position] as Header)
             VIEW_TYPE_ITEM -> (holder as ItemViewHolder).bind(items[position] as Item, selectedKeys)
+            VIEW_TYPE_PROGRESS -> (holder as ProgressViewHolder).bind(items[position] as Item)
             VIEW_TYPE_NOTIFY_ME -> (holder as NotifyMeViewHolder)
         }
     }
 
     override fun getItemViewType(position: Int): Int {
-        return when (items[position]) {
+        return when (val item = items[position]) {
             is Empty -> VIEW_TYPE_EMPTY
             is Header -> VIEW_TYPE_HEADER
-            is Item -> VIEW_TYPE_ITEM
+            is Item -> if (item.downloadItem.downloadStatus == FINISHED) VIEW_TYPE_ITEM else VIEW_TYPE_PROGRESS
             is NotifyMe -> VIEW_TYPE_NOTIFY_ME
         }
     }
@@ -213,6 +222,70 @@ class DownloadsAdapter @Inject constructor(
         }
     }
 
+    class ProgressViewHolder(
+        val layoutInflater: LayoutInflater,
+        val binding: ViewItemDownloadProgressBinding,
+        val listener: DownloadsItemListener,
+        val formatter: DataSizeFormatter,
+    ) : RecyclerView.ViewHolder(binding.root) {
+
+        private val context: Context = binding.root.context
+
+        fun bind(item: Item) {
+            val download = item.downloadItem
+            val stopped = download.downloadStatus == STOPPED
+            binding.downloadProgressName.text = download.fileName
+            binding.downloadProgressDetail.text = when {
+                item.totalBytes > 0 -> "${formatter.format(item.bytesDownloaded)} / ${formatter.format(item.totalBytes)}"
+                item.bytesDownloaded > 0 -> formatter.format(item.bytesDownloaded)
+                stopped -> context.getString(R.string.downloadsStateStopped)
+                else -> context.getString(R.string.downloadsStateInProgress)
+            }
+            val bar = binding.downloadProgressBar
+            if (item.totalBytes > 0) {
+                bar.isIndeterminate = false
+                bar.progress = (item.bytesDownloaded * PROGRESS_MAX / item.totalBytes).toInt().coerceIn(0, PROGRESS_MAX)
+            } else {
+                bar.isIndeterminate = !stopped
+                if (stopped) bar.progress = 0
+            }
+            val toggle = binding.downloadProgressToggle
+            toggle.setImageResource(if (stopped) R.drawable.ic_download_play_24 else R.drawable.ic_download_pause_24)
+            toggle.setOnClickListener {
+                if (stopped) listener.onResumeItemClicked(download) else listener.onCancelItemClicked(download)
+            }
+            binding.downloadProgressMore.contentDescription = context.getString(R.string.downloadsMoreOptionsContentDescription, download.fileName)
+            binding.downloadProgressMore.setOnClickListener { showPopupMenu(it, item) }
+        }
+
+        private fun showPopupMenu(
+            anchor: View,
+            item: Item,
+        ) {
+            val popupMenu = PopupMenu(layoutInflater, layout.popup_window_download_item_menu)
+            val view = popupMenu.contentView
+            val stopped = item.downloadItem.downloadStatus == STOPPED
+            view.findViewById<View>(R.id.share).gone()
+            view.findViewById<View>(R.id.rename).gone()
+            val deleteItemView = view.findViewById<View>(R.id.delete)
+            val cancelItemView = view.findViewById<View>(R.id.cancel)
+            val resumeItemView = view.findViewById<View>(R.id.resume)
+            deleteItemView.show().takeIf { stopped } ?: deleteItemView.gone()
+            cancelItemView.show().takeIf { !stopped } ?: cancelItemView.gone()
+            resumeItemView.show().takeIf { stopped } ?: resumeItemView.gone()
+            popupMenu.apply {
+                onMenuItemClicked(deleteItemView) { listener.onDeleteItemClicked(item.downloadItem) }
+                onMenuItemClicked(cancelItemView) { listener.onCancelItemClicked(item.downloadItem) }
+                onMenuItemClicked(resumeItemView) { listener.onResumeItemClicked(item.downloadItem) }
+            }
+            popupMenu.show(binding.root, anchor)
+        }
+
+        private companion object {
+            const val PROGRESS_MAX = 1000
+        }
+    }
+
     class NotifyMeViewHolder(
         val binding: ViewItemDownloadsNotifyMeBinding,
         val listener: DownloadsItemListener,
@@ -242,7 +315,10 @@ class DownloadsAdapter @Inject constructor(
             oldItemPosition: Int,
             newItemPosition: Int,
         ): Boolean {
-            return old[oldItemPosition] == new[newItemPosition]
+            val oldItem = old[oldItemPosition]
+            val newItem = new[newItemPosition]
+            if (oldItem is Item && newItem is Item) return oldItem.downloadItem.downloadId == newItem.downloadItem.downloadId
+            return oldItem == newItem
         }
 
         override fun getOldListSize(): Int {
@@ -266,5 +342,6 @@ class DownloadsAdapter @Inject constructor(
         const val VIEW_TYPE_HEADER = 1
         const val VIEW_TYPE_ITEM = 2
         const val VIEW_TYPE_NOTIFY_ME = 3
+        const val VIEW_TYPE_PROGRESS = 4
     }
 }

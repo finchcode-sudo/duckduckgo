@@ -362,6 +362,7 @@ class UrlFileDownloader @Inject constructor(
                 if (newProgress != progress) {
                     progress = newProgress
                     downloadCallback.onProgress(downloadId, fileName, progress)
+                    DownloadProgressStore.update(downloadId, totalRead, totalLength)
                 }
             }
             if (totalLength != null && totalRead < totalLength) WriteResult.NETWORK_ERROR else WriteResult.COMPLETE
